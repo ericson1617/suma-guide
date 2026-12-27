@@ -287,6 +287,10 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 .nat .s0{--c:#f05fdc}.nat .s1{--c:#3dbb33}.nat .s2{--c:#ee5a5a}.nat .s3{--c:#f7a531}.nat .s4{--c:#3aaee2}
 @media(min-width:760px){.natb{padding:0 20px 16px}.nat thead th{top:64px}.nat td{font-size:16px}.nat td i{height:12px;max-width:130px;margin-inline:auto}.nat tbody small{display:inline;margin-left:8px}.nat thead button{max-width:140px;display:block;margin:auto}}
 .nat thead th{box-shadow:0 2px 0 var(--line)}
+
+.rd{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}.rd img{width:30px;height:30px;flex:none}
+.rw{list-style:none;margin:12px 0 0;padding:0;display:grid}.rw li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:15px}.rw .rd img{width:26px;height:26px}
+#tasks{scroll-margin-top:76px}
 </style>
 </head>
 <body>
@@ -344,6 +348,14 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <div class="box"><h3>打完檢討</h3><p>記下輸的那場對手帶什麼。連輸 3 場就先停下來補特性。</p></div>
 </div>
 <section><h2>遇到這些對手怎麼打</h2><p class="lead">先從特性認出對手的類型，再決定派誰。</p><div class="foes" id="foes"></div></section>
+<section id="tasks"><h2>每週固定能拿 36 袋裝友誼</h2><p class="lead">在亂鬥競技場的畫面點左下角的「任務」。貼貼靠的就是袋裝友誼，所以先把有袋子的做完。</p>
+<div class="box tb" style="margin-top:14px"><table class="stack"><thead><tr><th>多久一次</th><th>任務</th><th>獎勵</th></tr></thead><tbody id="tk"></tbody></table></div>
+<p class="note" style="margin-top:10px">每日任務在 0 點刷新。每週的祈願要做滿 5 天才算完成，最好每天都去。</p>
+<div class="rules">
+<div class="box"><h3>每日祈願</h3><p>到地圖上的噴泉祈願，每天一次。小吉、中吉和大吉要看運氣。</p><ul class="rw" id="tkw"></ul></div>
+<div class="box"><h3>圖鑑解鎖，共 65 袋</h3><p>解鎖的種類越多，能領的越多，每一格只能領一次。缺袋子時，先養圖鑑裡還沒解鎖的蘇摩。</p><ul class="rw" id="tkb"></ul></div>
+<div class="box"><h3>生涯最高段位，共 35 袋</h3><p>第一次到達段位就能領，每個段位只有一次。</p><ul class="rw" id="tkr"></ul></div>
+</div></section>
 <section><h2>更新紀錄</h2><ul class="box" id="log" style="margin-top:12px;display:grid;gap:12px"></ul></section>
 </div>
 <div id="v-find" hidden>
@@ -405,6 +417,7 @@ const FAQ=[
 ['養出來的蘇摩沒有特性，要丟掉嗎？','性格對就先留著當父母。小孩的特性條數會跟條數比較少的那隻一樣，有機會多長一條，所以從 0 條也能慢慢貼到 4 條。'],
 ['配方上的「寶寶」是什麼？','要餵寶寶奶昔，不是把那一格空著。'],
 ['貼貼會把父母用掉嗎？','不會。父母都會留著，只消耗 1 份袋裝友誼。'],
+['袋裝友誼要去哪裡拿？','亂鬥競技場的任務每週固定給 36 袋：每天參加 3 次競技場拿 3 袋，每週祈願 5 次拿 10 袋，每週培養 20 隻成年蘇摩拿 5 袋。圖鑑解鎖和段位獎勵另外有 100 袋，各領一次。<a href="#tasks">看完整任務表</a>'],
 ['混種可以再跟混種貼貼嗎？','可以，混種能一代一代往下貼。'],
 ['世代越高越強嗎？','目前看不出來。實測同一種性格的低世代和高世代，血量都一樣。世代就是兩隻父母中較高的那隻再加 1。'],
 ['外表是空元行者，魂印為什麼不是？','外表看的是主要特徵來源，招式看的是魂印。魂印固定跟左邊那隻，所以挑父母時要點進去看魂印。'],
@@ -417,7 +430,12 @@ const VIDEO={id:'6mmOE0JgxG8',ch:[['0','從頭看',0],['site','認識五個按�
 // 照秒數出手的魂印：編號對應基礎秒數。遊戲顯示的秒數是基礎秒數除以性格的速度倍率，小數第二位直接捨去
 const IV={1:3,3:2,4:0.3,5:5.5,6:1.2,7:3.3,8:4.2,9:0.6,10:0.8,11:1.2,14:3,15:3.8,16:4.2,17:1.3,18:4.5,20:2.4,23:1.5,25:2.6,26:3.2,27:1.4,30:3.5,33:5,34:1,36:7.8,37:2.2,38:4.8,39:5,41:1.6,42:5,43:14.4,44:2.6,45:2.5,47:4.6,49:7.5,51:0.3,52:3.6,53:0.8,54:1.4,55:10,57:0.7,58:2,59:8.6,60:3.8,61:2.1,65:0.7,67:5.6,68:3.8};
 const SPD=[[19,1.9,'4 格半'],[17,1.62,'4 格'],[15,1.38,'3 格半'],[9,.85,'2 格'],[7,.72,'1 格半'],[5,.62,'1 格']];
-const LOG=[['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+// 任務獎勵：b 是袋裝友誼，g 是金色奇蹟
+const TASK=[['每日','參加 3 次亂鬥競技場','b','3'],['每日','每日祈願 1 次','g','3600'],['每日','培養 3 隻成年蘇摩','g','7200'],['每週','每日祈願 5 次','b','10'],['每週','培養 20 隻成年蘇摩','b','5'],['每週','參加 20 次亂鬥競技場','g','2.4 萬'],['每週','派遣 10 次模擬宇宙','g','2.4 萬']];
+const WISH=[['必得','g','8000'],['小吉','g','1.2 萬'],['中吉','g','2 萬'],['大吉','b','10']];
+const BOOK=[[6,1],[12,2],[18,3],[24,4],[32,5],[46,6],[52,7],[56,8],[60,9],[65,10],[68,10]];
+const RANK=[['青銅I','g','1 萬'],['青銅III','b','3'],['白銀I','g','1.2 萬'],['白銀III','b','4'],['黃金I','g','1.3 萬'],['黃金III','b','5'],['鉑金I','g','1.7 萬'],['鉑金III','b','6'],['鑽石I','g','2 萬'],['鑽石III','b','7'],['蘇摩大師','b','10']];
+const LOG=[['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -517,7 +535,7 @@ const drawRaise=()=>{const c=cur(),R=$('raise');
  ${step(2,'準備食物','每一隻要 6 份，建議先養 3 隻來挑',`<div class="row"><b>要養幾隻</b><span class="num"><button data-n="-1" aria-label="少一隻">−</button><output>${c.n}</output><button data-n="1" aria-label="多一隻">＋</button></span></div><ul class="mat">${Object.entries(fd).map(([x,n])=>`<li>${food(x)}<span><b>${n} 份</b>${FOOD[x][0]}</span></li>`).join('')}</ul><p class="note">用金色奇蹟買的話，一份 400，總共 ${(c.n*2400).toLocaleString()}。部分食物有購買次數限制，打工和派遣也會拿到。</p>`)}
  ${step(3,'領養第一隻','照順序餵六格，餵完馬上長大',`${recipe(c.sp)}<ul class="li"><li>最想要的性格：<b>${kN.map(n=>N[n]).join('、')}</b>。${s[8].some(n=>!kN.includes(n))?`其他可能出現的是${s[8].filter(n=>!kN.includes(n)).map(n=>N[n]).join('、')}，之後可以靠右邊的父母換掉。`:''}</li><li>${own.length?`看到<b>${list(own)}</b>就優先留。`:'牠自己洗不到這個打法的特性，所以第一隻只要看魂印和性格。'}</li><li>養到性格對、特性有 2 條以上就停。3 隻都沒有特性也不用重來，從 0 條也能靠貼貼長上去。</li><li>魂印名稱前面有「真·」的優先留，傷害比較高。</li></ul><div class="box" style="display:grid;gap:12px"><h3>填上你留下的那一隻</h3>${natSel('nat-me',c.nat)}${c.nat>=0?`<p class="note">${N[c.nat]}：${fitN(c.sp,c.nat)?'很適合牠。':'可以先用，下一代從右邊換成比較適合的性格。'}</p>`:''}${traitEd('me',c)}</div>`)}
  ${step(4,'貼貼補特性',m.length?`還缺 ${m.length} 條核心特性`:'核心特性齊了，補第四條',`<div class="pair">${nest(c.sp,'左邊放牠',esc(c.nick||nm(c.sp)))}<span class="plus">＋</span>${nest(so[0]?.[0],'右邊放這隻',so[0]?nm(so[0][0]):'好友的蘇摩')}</div><ul class="li"><li>小孩的<b>魂印跟左邊</b>，<b>性格跟右邊</b>，所以左邊一直放${nm(c.sp)}魂印的。</li><li>右邊要有<b>${list(want.slice(0,3))}</b>，性格最好是${bestN(c.sp).slice(0,4).map(n=>N[n]).join('、')}其中一種。</li><li>一次只追一條。先貼到有${T[want[0]??52][0]}就停，再換下一種右邊。</li><li>兩邊都有的特性比較容易留下來（推測），所以湊齊後可以拿兩隻好小孩互貼。</li><li>右邊的性格不合也沒關係。先把特性貼到手，最後一代再換性格對的放右邊。</li></ul><div><h3>右邊可以找誰</h3><p class="note" style="margin-bottom:8px">這幾種自己就洗得到你缺的特性。標「性格合」的可以同時把性格補好。</p><div class="src">${so.map(([i,t])=>`<button class="sp" data-sp="${i}">${sp(i)[8].some(n=>fitN(c.sp,n))?'<span class="fit">性格合</span>':''}<span class="im">${pic(i)}</span><b>${nm(i)}</b><small>${list(t)}</small></button>`).join('')}</div></div>
- <div class="box" style="display:grid;gap:12px"><h3>剛生出來的小孩要不要換？</h3><p class="note">填上小孩的性格和特性，馬上告訴你下一步。</p>${natSel('nat-kid',kid.nat)}${traitEd('kid',kid)}<div id="judge">${judge(c)}</div></div><p class="note">每一步先準備 5 到 10 份袋裝友誼比較安心，運氣差的時候會更多。</p>`)}
+ <div class="box" style="display:grid;gap:12px"><h3>剛生出來的小孩要不要換？</h3><p class="note">填上小孩的性格和特性，馬上告訴你下一步。</p>${natSel('nat-kid',kid.nat)}${traitEd('kid',kid)}<div id="judge">${judge(c)}</div></div><p class="note">每一步先準備 5 到 10 份袋裝友誼比較安心，運氣差的時候會更多。<a href="#tasks">袋裝友誼從哪裡拿</a></p>`)}
  ${step(5,'放進隊伍','5 隻組隊，三戰兩勝',`<ul class="li"><li>5 隻裡先養好 3 隻主力，其他 2 隻當替補。</li><li>最強的放第一個出，第二強的第二個出。同一隻一場只能出一次。</li><li>開打前可以長按看對手的特性。看到勢能守恆，先派血最多、有老頑摩的那隻。</li><li>同一種魂印可以放好幾隻。</li></ul><div class="show5">${fifth(cp(c,0))}<div><h3>平常對戰也看得到牠</h3><p>精靈對戰時，養好的蘇摩會站在第五技能的按鈕上陪你。</p></div></div><div class="row"><a class="btn s" href="#arena">看各種對手怎麼打</a></div>`)}
  ${step(6,'打完檢討',`目前 ${c.w} 勝 ${c.l} 敗`,`<div class="two"><div class="row"><b>贏</b><span class="num"><button data-wl="w,-1" aria-label="少一勝">−</button><output>${c.w}</output><button data-wl="w,1" aria-label="多一勝">＋</button></span></div><div class="row"><b>輸</b><span class="num"><button data-wl="l,-1" aria-label="少一敗">−</button><output>${c.l}</output><button data-wl="l,1" aria-label="多一敗">＋</button></span></div></div><label class="f" for="hurt">輸的那場，對手帶了什麼？<select id="hurt"><option value="">選擇對手的特性</option>${Object.keys(HURT).map(t=>`<option value="${t}"${+hurt===+t&&hurt!==''?' selected':''}>${T[t][0]}</option>`).join('')}</select></label>${hurt!==''?`<div class="ans"><h3>${T[hurt][0]}</h3><p>${HURT[hurt]}</p></div>`:''}<p class="note">打滿 10 場贏不到 4 場，就換打法或換一隻主力。連輸 3 場先停下來補特性。</p>`)}
  </div></div>
@@ -627,6 +645,10 @@ const drawDiy=()=>{$('dyp').innerHTML=mx(diy);paint($('dyp'));$('dys').innerHTML
 
 /* ── 上場 ── */
 $('foes').innerHTML=FOE.map(f=>`<article class="box"><h3>${f.n}</h3><dl><div><dt>怎麼認</dt><dd>${f.look}</dd></div><div><dt>為什麼會痛</dt><dd>${f.why}</dd></div><div><dt>怎麼打</dt><dd>${f.how}</dd></div></dl></article>`).join('');
+const rwd=(k,n)=>`<span class="rd"><img src="img/${k==='b'?'bag':'gold'}.webp" alt="" width="30" height="30" loading="lazy"><span>${k==='b'?`袋裝友誼 <b>${n}</b> 袋`:`金色奇蹟 <b>${n}</b>`}</span></span>`;
+$('tk').innerHTML=TASK.map(([w,t,k,n])=>`<tr><td data-l="多久一次"><b>${w}</b></td><td data-l="任務">${t}</td><td data-l="獎勵">${rwd(k,n)}</td></tr>`).join('');
+const rwl=a=>a.map(([t,k,n])=>`<li><b>${t}</b>${rwd(k,n)}</li>`).join('');
+$('tkw').innerHTML=rwl(WISH);$('tkb').innerHTML=rwl(BOOK.map(([t,n])=>[t+' 種','b',n]));$('tkr').innerHTML=rwl(RANK);
 $('log').innerHTML=LOG.map(([d,t])=>`<li><b>${d}</b><p>${t}</p></li>`).join('');
 
 /* ── 查詢 ── */
@@ -654,9 +676,9 @@ drawIv(65);
 $('ex').innerHTML=EX.map(([a,v])=>`<div class="bar"><span>左 ${a}%、右 ${100-a}%</span><i><i style="width:${v/31*100}%"></i></i><span>${v}% 的小孩</span></div>`).join('');
 
 /* ── 切換頁面 ── */
-const V=['pick','raise','breed','arena','find'],view=()=>{const h=location.hash.slice(1);return h==='nats'?'find':V.includes(h)?h:'pick'};
+const V=['pick','raise','breed','arena','find'],view=()=>{const h=location.hash.slice(1);return h==='nats'?'find':h==='tasks'?'arena':V.includes(h)?h:'pick'};
 const show=(top=1)=>{const v=view();V.forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('hero').hidden=v!=='pick';
- ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,arena(){}})[v]();const nt=location.hash==='#nats';if(nt)$('nats').scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
+ ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,arena(){}})[v]();const nt=['nats','tasks'].find(k=>location.hash==='#'+k);if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
 const enter=(n,ms=900)=>{if(CALM)return;n.classList.remove('in');void n.offsetWidth;n.classList.add('in');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('in'),ms)};
 const rv=CALM?null:new IntersectionObserver(r=>r.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');rv.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
 if(rv)document.querySelectorAll('.rules .box,.line,#v-pick section,#v-breed section,#v-find section,#v-arena section,.chan .tx,.chan img').forEach(n=>{n.classList.add('rv');rv.observe(n)});
