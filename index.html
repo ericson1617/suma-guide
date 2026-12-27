@@ -291,6 +291,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 .rd{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}.rd img{width:30px;height:30px;flex:none}
 .rw{list-style:none;margin:12px 0 0;padding:0;display:grid}.rw li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:15px}.rw .rd img{width:26px;height:26px}
 #tasks{scroll-margin-top:76px}
+.lg{border:0}details.q.lg summary{font-size:14px;color:var(--soft)}#log{list-style:none;margin:0;padding:0 4px 12px;display:grid;gap:10px;font-size:14px;color:var(--soft)}details.q #log p{padding:0}
 </style>
 </head>
 <body>
@@ -356,7 +357,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <div class="box"><h3>圖鑑解鎖，共 65 袋</h3><p>解鎖的種類越多，能領的越多，每一格只能領一次。缺袋子時，先養圖鑑裡還沒解鎖的蘇摩。</p><ul class="rw" id="tkb"></ul></div>
 <div class="box"><h3>生涯最高段位，共 35 袋</h3><p>第一次到達段位就能領，每個段位只有一次。</p><ul class="rw" id="tkr"></ul></div>
 </div></section>
-<section><h2>更新紀錄</h2><ul class="box" id="log" style="margin-top:12px;display:grid;gap:12px"></ul></section>
+<section><details class="q lg"><summary>更新紀錄</summary><ul id="log"></ul></details></section>
 </div>
 <div id="v-find" hidden>
 <div class="hv2"><h1 style="font-size:clamp(26px,4vw,36px)">查詢</h1><button class="btn s" data-vt="find" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.9l11-6.800a1 1 0 0 0 0-1.800l-11-6.800A1 1 0 0 0 8 5.200z" fill="currentColor"/></svg>看這一段影片</button></div>
