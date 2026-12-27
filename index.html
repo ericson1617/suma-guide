@@ -201,7 +201,7 @@ dialog::backdrop{background:rgba(8,30,28,.62)}
 .rc .im{width:64px;height:56px;display:grid;place-items:end center}.rc .im img,.rc .im svg{height:56px;margin:0}
 .rc .fd{display:flex;gap:2px;margin-top:3px}.rc .fd .fi{width:26px;height:26px}.rc button.nm{font-weight:800}
 .add{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--goldi);font-size:22px;font-weight:800;text-align:center;line-height:1}
-.nat td:nth-child(n+2){white-space:nowrap}.lvb{display:inline-block;height:9px;border-radius:5px;background:var(--teal);vertical-align:middle;margin-right:6px}
+.lvb{display:inline-block;height:9px;border-radius:5px;background:var(--teal);vertical-align:middle;margin-right:6px}
 details.q{border-bottom:2px solid var(--line)}details.q summary{cursor:pointer;padding:14px 4px;font-weight:800;min-height:48px}details.q p{padding:0 4px 16px;max-width:46em}
 /* 頻道 */
 .chan{background:var(--org);color:#fff;overflow:hidden;margin-top:30px}
@@ -278,6 +278,15 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 @media(prefers-reduced-motion:no-preference){.tip{animation:tip .55s var(--spr) backwards}@keyframes tip{from{opacity:0;transform:translateY(60px) scale(.9)}}}
 .vj{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto}.vj button{flex:none;min-height:44px;padding:4px 16px;border-radius:22px;background:var(--sub);box-shadow:inset 0 0 0 2px var(--line);font-weight:800}.vj button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
 .vj{scrollbar-width:none}@media(min-width:760px){.vj{flex-wrap:wrap}}
+/* 性格一覽 */
+.natb{margin-top:14px;padding:0 10px 12px;overflow:clip}.nat{table-layout:fixed}.nat th,.nat td{padding:8px 4px;vertical-align:middle}.nat thead th{position:sticky;top:0;z-index:1;background:var(--card);padding:10px 2px;border-bottom:2px solid var(--line)}
+.nat thead th:first-child{padding-left:6px;width:23%}.nat thead button{width:100%;min-height:44px;border-radius:14px;text-align:center;font-weight:800;font-size:15px;background:var(--sub);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.nat [aria-sort=descending] button{background:var(--tealf);color:#fff;box-shadow:none}
+.nat tbody th{color:var(--ink);font-size:16px;line-height:1.25;padding-left:6px}.nat tbody small{display:block;font-size:13px;font-weight:500;color:var(--soft)}.nat .gh th{padding:16px 6px 6px;color:var(--teal);font-size:15px}
+.nat td{text-align:center;font-weight:500;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--soft)}.nat td.on{background:var(--sub);font-weight:800;color:var(--ink)}
+.nat td i{display:block;height:9px;margin-top:3px;background:linear-gradient(90deg,var(--c) var(--v),var(--line) var(--v));-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(20% - 2px),#0000 calc(20% - 2px) 20%);mask:repeating-linear-gradient(90deg,#000 0 calc(20% - 2px),#0000 calc(20% - 2px) 20%)}
+.nat .s0{--c:#f05fdc}.nat .s1{--c:#3dbb33}.nat .s2{--c:#ee5a5a}.nat .s3{--c:#f7a531}.nat .s4{--c:#3aaee2}
+@media(min-width:760px){.natb{padding:0 20px 16px}.nat thead th{top:64px}.nat td{font-size:16px}.nat td i{height:12px;max-width:130px;margin-inline:auto}.nat tbody small{display:inline;margin-left:8px}.nat thead button{max-width:140px;display:block;margin:auto}}
+.nat thead th{box-shadow:0 2px 0 var(--line)}
 </style>
 </head>
 <body>
@@ -342,7 +351,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <section style="margin-top:16px"><h2>手上的食物能養誰</h2><p class="lead" id="beT"></p><div class="box" style="margin-top:12px;display:grid;gap:14px"><div class="bench" id="bench"></div><div class="shelf" id="shelf"></div><div class="row"><button class="btn s" data-bx>清空六格</button></div></div><div class="res" id="res" style="margin-top:12px"></div></section>
 <section><h2>材料清單</h2><div class="box" id="want" style="margin-top:12px"></div></section>
 <section><h2>這條特性去哪裡洗</h2><div class="box" style="margin-top:12px;display:grid;gap:14px"><label class="f" for="tsel">特性<select id="tsel"></select></label><div id="tout"></div></div></section>
-<section><h2>性格一覽</h2><p class="lead">同一類的四種性格，數值高的項目相同，只差在分配。</p><div class="box tb" style="margin-top:12px"><table class="stack nat"><thead><tr><th>類型</th><th>性格</th><th>最高的兩項</th></tr></thead><tbody id="nat"></tbody></table></div></section>
+<section id="nats"><h2>性格一覽</h2><p class="lead">點一項數值，40 種性格就會從高排到低。數字是遊戲裡的格數，最高 4 格半。</p><div class="box natb"><table class="nat"><thead><tr id="nath"></tr></thead><tbody id="nat"></tbody></table></div></section>
 </div>
 </main>
 <section class="chan" aria-label="頻道介紹"><div class="w"><div class="tx"><h2>軟Q的阿光</h2><p>想看更多蘇摩和《賽爾號：巔峰之戰》的影片，歡迎到 YouTube 頻道找我。</p><a class="btn" href="https://www.youtube.com/@ericson1617" target="_blank" rel="noopener">到 YouTube 看影片</a></div><img src="img/aguang.webp" alt="軟Q的阿光，綠色頭髮、黃色圍巾，頭上趴著一隻白貓" loading="lazy" width="500" height="525"></div></section>
@@ -404,7 +413,7 @@ const VIDEO={id:'6mmOE0JgxG8',ch:[['0','從頭看',0],['site','認識五個按�
 // 照秒數出手的魂印：編號對應基礎秒數。遊戲顯示的秒數是基礎秒數除以性格的速度倍率，小數第二位直接捨去
 const IV={1:3,3:2,4:0.3,5:5.5,6:1.2,7:3.3,8:4.2,9:0.6,10:0.8,11:1.2,14:3,15:3.8,16:4.2,17:1.3,18:4.5,20:2.4,23:1.5,25:2.6,26:3.2,27:1.4,30:3.5,33:5,34:1,36:7.8,37:2.2,38:4.8,39:5,41:1.6,42:5,43:14.4,44:2.6,45:2.5,47:4.6,49:7.5,51:0.3,52:3.6,53:0.8,54:1.4,55:10,57:0.7,58:2,59:8.6,60:3.8,61:2.1,65:0.7,67:5.6,68:3.8};
 const SPD=[[19,1.9,'4 格半'],[17,1.62,'4 格'],[15,1.38,'3 格半'],[9,.85,'2 格'],[7,.72,'1 格半'],[5,.62,'1 格']];
-const LOG=[['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+const LOG=[['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -628,7 +637,11 @@ const drawFind=()=>{const used=be.filter(Boolean),hit=S.map((_,x)=>x+1).filter(i
  $('tsel').innerHTML=T.map((t,k)=>k===4?'':`<option value="${k}"${k===tq?' selected':''}>${t[0]}</option>`).join('');
  const o=S.map((_,x)=>x+1).filter(i=>sp(i)[9].includes(tq));$('tout').innerHTML=`<p style="font-size:18px"><b>${T[tq][0]}</b>：${T[tq][1]}。</p><p class="note" style="margin:8px 0">${o.length?`這 ${o.length} 種蘇摩洗得到。`:'目前沒有整理到哪種蘇摩洗得到。'}</p><div class="src">${o.map(i=>`<button class="sp" data-sp="${i}"><span class="im">${pic(i)}</span><b>${nm(i)}</b></button>`).join('')}</div>`};
 $('shelf').innerHTML=FK.map(c=>`<button data-f="${c}">${food(c)}<b>${FOOD[c][1]}</b>${FOOD[c][0]}</button>`).join('');
-$('nat').innerHTML=NT.map((t,k)=>`<tr><td data-l="類型"><b>${t}</b></td><td data-l="性格" style="white-space:normal">${[0,1,2,3].map(j=>N[k*4+j]).join('、')}</td><td data-l="最高的兩項" style="white-space:normal">${['攻擊','防禦','生命','暴擊','速度'].map((x,z)=>[x,NL[k*4+3][z]]).filter(v=>v[1]>10).map(v=>v[0]).join('、')}</td></tr>`).join('');
+// 性格一覽：點一項數值就從高排到低，格數跟遊戲裡的長條一樣
+const ST=['攻擊','防禦','生命','暴擊','速度'],seg=l=>(l-1)/4,segT=l=>`${seg(l)|0} 格${seg(l)%1?'半':''}`;
+const drawNat=z=>{$('nath').innerHTML=`<th scope="col">性格</th>${ST.map((x,k)=>`<th scope="col" aria-sort="${k===z?'descending':'none'}"><button data-ns="${k}">${x}</button></th>`).join('')}`;
+ let last=0;$('nat').innerHTML=N.map((_,k)=>k).sort((a,b)=>NL[b][z]-NL[a][z]||a-b).map(k=>{const l=NL[k][z],h=l===last?'':`<tr class="gh"><th colspan="6" scope="colgroup">${ST[z]} ${segT(l)}</th></tr>`;last=l;return h+`<tr><th scope="row">${N[k]}<small>${NT[k>>2]}</small></th>${NL[k].map((v,q)=>`<td${q===z?' class="on"':''}>${seg(v)}<i class="s${q}" style="--v:${seg(v)*20}%"></i></td>`).join('')}</tr>`}).join('')};
+drawNat(0);
 $('faq').innerHTML=FAQ.map(([a,b])=>`<details class="q"><summary>${a}</summary><p>${b}</p></details>`).join('');
 // 魂印秒數對照
 const secs=(i,lv)=>(Math.floor(IV[i]/SPD.find(x=>x[0]===lv)[1]*10+1e-6)/10).toFixed(1);
@@ -637,9 +650,9 @@ drawIv(65);
 $('ex').innerHTML=EX.map(([a,v])=>`<div class="bar"><span>左 ${a}%、右 ${100-a}%</span><i><i style="width:${v/31*100}%"></i></i><span>${v}% 的小孩</span></div>`).join('');
 
 /* ── 切換頁面 ── */
-const V=['pick','raise','breed','arena','find'],view=()=>V.includes(location.hash.slice(1))?location.hash.slice(1):'pick';
+const V=['pick','raise','breed','arena','find'],view=()=>{const h=location.hash.slice(1);return h==='nats'?'find':V.includes(h)?h:'pick'};
 const show=(top=1)=>{const v=view();V.forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('hero').hidden=v!=='pick';
- ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,arena(){}})[v]();if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
+ ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,arena(){}})[v]();const nt=location.hash==='#nats';if(nt)$('nats').scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
 const enter=(n,ms=900)=>{if(CALM)return;n.classList.remove('in');void n.offsetWidth;n.classList.add('in');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('in'),ms)};
 const rv=CALM?null:new IntersectionObserver(r=>r.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');rv.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
 if(rv)document.querySelectorAll('.rules .box,.line,#v-pick section,#v-breed section,#v-find section,#v-arena section,.chan .tx,.chan img').forEach(n=>{n.classList.add('rv');rv.observe(n)});
@@ -688,6 +701,7 @@ document.addEventListener('click',e=>{let b;
  // 查詢
  if(b=D(e,'be')){const k=+b.dataset.be;if(k===bi)be[k]='';bi=k;return drawFind()}
  if(b=D(e,'f')){be[bi]=b.dataset.f;const n=be.findIndex(x=>!x);if(n>=0)bi=n;return drawFind()}
+ if(b=D(e,'ns')){const n=+b.dataset.ns;drawNat(n);$('nath').querySelector(`[data-ns="${n}"]`).focus({preventScroll:true});const y=$('nats').getBoundingClientRect().top;if(y<0)$('nats').scrollIntoView();return}
  if(D(e,'bx')){be=['','','','','',''];bi=0;return drawFind()}
  if(b=D(e,'w')){const [i,d]=b.dataset.w.split(',');st.want[i]=Math.max(0,Math.min(99,(st.want[i]||0)+ +d));if(!st.want[i])delete st.want[i];save();return drawFind()}
  if(D(e,'wx')){st.want={};save();return drawFind()}
