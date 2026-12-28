@@ -28,7 +28,7 @@ a{color:var(--teal)}
 [hidden]{display:none!important}
 /* 導覽 */
 nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding-inline:6px}
+nav .w{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding-inline:6px}
 nav .logo{display:none}
 nav a{display:grid;justify-items:center;gap:1px;padding:7px 2px 6px;min-height:58px;font-size:13px;line-height:1.3;color:var(--soft);text-decoration:none;border-radius:14px}
 nav a svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -302,6 +302,19 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 .tl{display:grid;gap:10px;padding:10px}.tl .box{display:grid;gap:8px;align-content:start}.tl .box p{line-height:1.6}.tl .box p b{color:var(--teal);margin-right:8px}
 .tm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tm .sp{border-radius:16px;padding:4px 2px 6px}.tl .btn{justify-self:start}
 @media(min-width:900px){.tier{grid-template-columns:110px minmax(0,1fr)}.tier>h2{justify-content:center}.tier>h2 b{font-size:44px}.tier>h2 span{font-size:16px}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 模擬對戰 */
+.simg{display:grid;gap:16px;margin-top:16px;align-items:start}.simg .side,.stg{display:grid;gap:12px;align-content:start}
+.simg .s0{border-top:6px solid #ee672a}.simg .s1{border-top:6px solid #1d7f6c}
+@media(min-width:680px){.simg{grid-template-columns:repeat(2,minmax(0,1fr))}.stg{grid-column:1/-1}}
+@media(min-width:1080px){.simg{grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,300px)}.stg{grid-column:2;grid-row:1;position:sticky;top:76px}.simg .s0{grid-column:1;grid-row:1}.simg .s1{grid-column:3;grid-row:1}}
+.sh{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}.sh .im{height:96px;display:grid;place-items:end center}.sh .im :is(img,svg,canvas){height:96px;margin:0}.sh h2{font-size:22px;margin-top:4px}
+.side .seg{display:grid;grid-template-columns:1fr 1fr}.side .seg button{text-align:center}.str{display:grid;gap:8px}
+.st5{display:grid;gap:5px}.st5 li{display:grid;grid-template-columns:2.4em minmax(0,1fr) 4.4em;gap:8px;align-items:center;font-size:14px}.st5 li>i{height:10px;border-radius:5px;background:var(--sub);overflow:hidden}.st5 i i{display:block;height:100%;border-radius:5px}.st5 b{text-align:right}
+.stg{justify-items:center}.stg canvas{width:100%;height:auto;max-width:min(670px,calc((100dvh - 250px)*1.047));min-width:min(100%,300px);aspect-ratio:670/640;border-radius:18px;background:#8fc65c}.stg .row{justify-content:center}.stg #simo{width:100%;display:grid;gap:12px}
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:670px}.hud p{display:flex;justify-content:space-between;gap:6px;font-size:15px;line-height:1.4}.hud p b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hud>div>i{display:flex;height:16px;border-radius:8px;background:light-dark(#d9e6dc,#0c2523);overflow:hidden}.hud i i{display:block;height:100%;background:#e0483c}.hud i i+i{background:#f3aca2}
+.rate{display:grid;gap:10px}.rb{display:flex;height:26px;border-radius:13px;overflow:hidden;background:var(--sub)}.rb i{display:block;transition:width .3s}.rn{display:flex;justify-content:space-between;text-align:center}.rn span{display:grid;font-size:14px;color:var(--soft)}.rn b{font-size:26px;line-height:1.2;color:var(--ink)}
+@media(min-width:1080px){.side .slot{gap:4px}.side .slot .btn{min-width:36px!important;min-height:36px;padding:0!important}.side .lv{gap:3px}.side .lv button{width:34px;height:34px;font-size:14px}}.side .slot b{line-height:1.3}
 </style>
 </head>
 <body>
@@ -310,6 +323,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <a href="#pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5 0 7.500 4 7.500 9s-2 6.500-7.500 6.500S4.500 19 4.500 14 7 5 12 5M7 7 5.500 3 9.500 5M17 7l1.500-4-4 2M9.500 13v1M14.500 13v1"/></svg>選蘇摩</a>
 <a href="#raise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>養成</a>
 <a href="#breed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11"/></svg>貼貼</a>
+<a href="#sim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M4 4v4M4 4h4M20 4l-9 9M20 4v4M20 4h-4M7 13l4 4M17 13l-4 4M8 16l-4 4M16 16l4 4"/></svg>模擬</a>
 <a href="#arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3 5M17 6h3c0 3-1 4.500-3 5M12 14v4M8 20h8"/></svg>上場</a>
 <a href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>查詢</a>
 </div></nav>
@@ -351,6 +365,11 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <div class="lab"><div class="box"><h3>一直跟別種貼</h3><div class="gens" style="margin-top:14px"><div>50%<i style="height:80px"></i>第 1 次</div><div>25%<i style="height:40px"></i>第 2 次</div><div>13%<i style="height:20px"></i>第 3 次</div><div>6%<i style="height:10px"></i>第 4 次</div></div></div><div class="box"><h3>第 2 次起跟純種本命貼</h3><div class="gens b" style="margin-top:14px"><div class="b">50%<i style="height:80px;background:var(--teal)"></i>第 1 次</div><div>75%<i style="height:120px;background:var(--teal)"></i>第 2 次</div><div>88%<i style="height:140px;background:var(--teal)"></i>第 3 次</div><div>94%<i style="height:150px;background:var(--teal)"></i>第 4 次</div></div></div></div><p class="note" style="margin-top:10px">這是平均值。蘇摩大多只有 5 到 7 個部位，單一隻小孩會差很多。</p></section>
 <section><h2>同一對父母，小孩可以差很多</h2><p class="lead">以兩隻純種、看得見的部位都是 5 個來算，小孩的外觀比例大概是這樣。遊戲畫面最多列出三種主要來源。</p><div class="box" style="margin-top:14px"><div class="bars mixb" id="ex"></div></div></section>
 </div>
+<div id="v-sim" hidden><h1 style="font-size:clamp(26px,4vw,36px)">模擬對戰</h1><p class="lead">選好兩隻蘇摩的種類、性格和四條特性，看牠們打一場，再看連打 320 場的勝率。</p>
+<div class="simg"><div class="box side s0" id="sim0"></div><div class="box side s1" id="sim1"></div>
+<div class="box stg" id="sims"><div class="hud"><div id="hp0"><p><b></b><span></span></p><i><i></i><i></i></i></div><div id="hp1"><p><b></b><span></span></p><i><i></i><i></i></i></div></div><canvas id="simc" width="670" height="640" role="img" aria-label="對戰畫面"></canvas>
+<div class="row"><button class="btn" id="simg" data-sg>開始對戰</button><button class="btn s" data-sr>直接看勝率</button><button class="btn s" data-sx>左右對調</button></div><div class="seg" role="group" aria-label="播放速度"><button data-sv="0.5" aria-pressed="false">慢</button><button data-sv="1" aria-pressed="true">正常</button><button data-sv="3" aria-pressed="false">快</button></div><div id="simo" aria-live="polite"></div></div></div>
+<section><h2>看懂模擬</h2><div class="rules"><div class="box"><h3>畫面怎麼看</h3><p>橘色是左邊的招式，綠色是右邊的。紅色大數字是有加成的重擊。血條淡色的部分，是老頑摩擋下來、還會慢慢扣的傷害。</p></div><div class="box"><h3>勝率怎麼來</h3><p>用 10 種大小的場地各打 32 場，起點每場都不同。一場最多 60 秒，時間到就比剩下的血量比例。</p></div><div class="box"><h3>可以相信多少</h3><p>血量、特性數值照遊戲說明。場地大小、招式範圍和勢能守恆的倍率遊戲沒有公布，是估計的。適合用來比較哪一套比較好，不代表實戰一定會贏。</p></div></div></section></div>
 <div id="v-arena" hidden>
 <section id="tier" style="margin-top:0"><h1 style="font-size:clamp(26px,4vw,36px)">蘇摩隊伍 T 度排行</h1><p class="lead">T0 最強，T4 最弱。數據截至 <b id="tierd"></b>。</p><div class="tiers" id="tiers"></div><p class="note" style="margin-top:10px">排行用電腦模擬各隊互打，再參考競技場常見的隊伍調整，不是官方排名。每一隊都假設性格對、四條特性湊齊而且等級夠高，沒養齊會掉一到兩階。遊戲更新或有新的數據時會再調整。</p></section>
 <div class="hv2"><h1 style="font-size:clamp(26px,4vw,36px)">競技場怎麼打</h1><button class="btn s" data-vt="arena" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.9l11-6.800a1 1 0 0 0 0-1.800l-11-6.800A1 1 0 0 0 8 5.200z" fill="currentColor"/></svg>看這一段影片</button></div><p class="lead">一隊 5 隻，三戰兩勝，同一隻一場只能出一次。</p>
@@ -476,7 +495,7 @@ const TIER=[
 ['T4','較弱',[
 ['感染吸血',[51,68,63],[6,26,23],'純種就能養，打護盾隊很穩。','派傷害最高的先打，不要拖時間。','leech'],
 ['護盾耐打',[40,39,35],[45,19,42],'撐得久，但傷害太低，常常拖到最後還是輸。','照平常的順序打就好。']]]];
-const LOG=[['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+const LOG=[['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -723,10 +742,80 @@ const drawIv=i=>{$('ivs').innerHTML=Object.keys(IV).map(k=>`<option value="${k}"
 drawIv(65);
 $('ex').innerHTML=EX.map(([a,v])=>`<div class="bar"><span>左 ${a}%、右 ${100-a}%</span><i><i style="width:${v/31*100}%"></i></i><span>${v}% 的小孩</span></div>`).join('');
 
+/* ── 模擬對戰 ── */
+// 對戰程式編成 sim.wasm，第一次打開這頁才下載。輸入兩隻的種類、性格、特性，回傳整場過程
+let SM=null,sp1=1,run=0,pend=0;const SZ=[670,640],SC=['#ee672a','#1d7f6c'],SN=['左邊','右邊'],STN=['攻擊','減傷','生命','暴擊','速度'];
+const okSim=o=>o&&S[o.sp-1]&&N[o.nat]&&Array.isArray(o.tr)&&o.tr.length<=4&&o.tr.every(([t,l])=>T[t]&&l>0&&l<4);
+const preset=(i,k)=>({sp:i,mix:0,nat:sp(i)[8][0],tr:sp(i)[9].slice(0,k||4).map(t=>[t,2])});
+if(!Array.isArray(st.sim)||!st.sim.every(okSim)||st.sim.length!==2)st.sim=[preset(10),preset(11)];
+const simLoad=()=>SM||(SM=(async()=>{const r=await fetch('sim.wasm');if(!r.ok)throw 0;const m=await WebAssembly.compile(await r.arrayBuffer()),im={};for(const i of WebAssembly.Module.imports(m))(im[i.module]??={})[i.name]=()=>0;const e=(await WebAssembly.instantiate(m,im)).exports;e._initialize?.();e.init();return e})().catch(e=>{SM=null;throw e}));
+const simSet=e=>{const I=new Int32Array(e.memory.buffer,e.inp(),32);I.fill(0);st.sim.forEach((o,k)=>I.set([o.sp,o.nat,o.tr.length,...o.tr.flat()],k*16))},simRes=e=>new Float64Array(e.memory.buffer,e.res(),8);
+const grid5=l=>{const g=(l-1)/4;return`${Math.floor(g)} 格${g%1?'半':''}`};
+const simSide=k=>{const o=st.sim[k],s=sp(o.sp),pool=o.mix?T.map((_,i)=>i):s[9],free=pool.filter(t=>!o.tr.some(x=>x[0]===t)),op=l=>l.map(t=>`<option value="${t}">${T[t][0]}</option>`).join(''),ns=NT.map((t,g)=>[t,[0,1,2,3].map(j=>g*4+j).filter(n=>o.mix||s[8].includes(n))]).filter(x=>x[1].length);
+ return `<div class="sh"><div class="im">${pic(o.sp,0)}</div><div><span class="tag" style="background:${SC[k]};border-color:${SC[k]};color:#fff">${SN[k]}</span><h2>${s[0]}</h2><p class="note">${s[6]}</p></div></div>
+ <label class="f" for="ss${k}">種類（決定招式）<select id="ss${k}">${Object.keys(TYPE).map(t=>`<optgroup label="${t}">${op2(t,o.sp)}</optgroup>`).join('')}</select></label>
+ <div class="seg" role="group" aria-label="${SN[k]}的來源"><button data-smx="${k},0" aria-pressed="${!o.mix}">純種</button><button data-smx="${k},1" aria-pressed="${!!o.mix}">混種</button></div><p class="note">${o.mix?'貼貼過的小孩，性格和 65 條特性都可以選。':'剛領養的樣子，只能選牠自己洗得到的性格和特性。'}</p>
+ <label class="f" for="sn${k}">性格<select id="sn${k}">${ns.map(([t,l])=>`<optgroup label="${t}型">${l.map(n=>`<option value="${n}"${n===o.nat?' selected':''}>${N[n]}</option>`).join('')}</optgroup>`).join('')}</select></label>
+ <ul class="st5">${NL[o.nat].map((l,j)=>`<li><span>${STN[j]}</span><i><i style="width:${(l-1)/.2}%;background:${SC[k]}"></i></i><b>${grid5(l)}</b></li>`).join('')}</ul>
+ <div class="str">${o.tr.map(([t,l],x)=>`<div class="slot"><div class="row" style="gap:8px;flex-wrap:nowrap"><button class="btn s" style="min-width:44px;padding:0 12px" data-sdl="${k},${x}" aria-label="移除${T[t][0]}">✕</button><b>${T[t][0]}</b></div><div class="lv" role="group" aria-label="${T[t][0]}等級">${LV.map((v,z)=>`<button data-slv="${k},${x},${z+1}" aria-pressed="${l===z+1}">${v}</button>`).join('')}</div></div>`).join('')}
+ ${o.tr.length<4&&free.length?`<label class="f" for="sa${k}">加一條特性（目前 ${o.tr.length} 條，最多 4 條）<select id="sa${k}"><option value="">選擇特性</option>${op(free)}</select></label>`:''}</div>
+ <div class="row"><button class="btn s" data-srd="${k}">隨機一隻</button>${st.cards.length?`<label class="f" for="sc${k}" style="flex:1 1 170px"><select id="sc${k}" aria-label="帶入我養的蘇摩"><option value="">帶入我養的蘇摩</option>${st.cards.map(c=>`<option value="${c.id}">${esc(c.nick||nm(c.sp))}</option>`).join('')}</select></label>`:''}</div>`};
+const op2=(t,cur)=>S.map((s,i)=>i+1).filter(i=>sp(i)[5]===t).map(i=>`<option value="${i}"${i===cur?' selected':''}>${nm(i)}</option>`).join('');
+const drawSim=()=>{for(const k of[0,1])$('sim'+k).innerHTML=simSide(k);if(!run)simIdle()};
+// 改了設定就停掉正在打的那場，舊的勝率也不留
+const simEdit=(k,f)=>{const o=st.sim[k];f(o);if(!o.mix){const s=sp(o.sp),n=o.tr.length;o.tr=o.tr.filter(x=>s[9].includes(x[0]));if(!s[8].includes(o.nat))o.nat=s[8][0];if(o.tr.length<n)toast('已拿掉純種洗不到的特性')}save();run=0;pend++;$('simo').innerHTML='';drawSim()};
+let bgI=null;const simBg=()=>bgI||(bgI=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='img/arena.webp'}));
+// 對戰用的會動蘇摩，跟其他頁共用同一套骨架動作
+const actor=async i=>{const k=String(i);if(!(k in rigs))await rig(k);const o=rigs[k];if(!o){const im=new Image();im.src=HAS.has(sp(i)[2])?src(i):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(blob(i));await im.decode().catch(()=>{});return{cv:im,w:im.width||1,h:im.height||1}}
+ const[,,W,H]=o.move,s=Math.min(1,240/Math.max(W,H)),cv=document.createElement('canvas');cv.width=Math.ceil(W*s);cv.height=Math.ceil(H*s);const e={cv,x:cv.getContext('2d'),o,act:'move',s,ph:0,bl:3.1,joy:0,v:1,w:cv.width,h:cv.height};draw(e,0);return e};
+const cvx=()=>{const c=$('simc'),z=Math.min(2,devicePixelRatio||1),w=Math.round(Math.min(SZ[0],c.clientWidth||SZ[0])*z);if(c.width!==w){c.width=w;c.height=Math.round(w*SZ[1]/SZ[0])}const x=c.getContext('2d');x.setTransform(w/SZ[0],0,0,w/SZ[0],0,0);return x};
+const label=(x,s,X,Y,z,col,o)=>{x.font=`800 ${z}px "Chiron GoRound TC",sans-serif`;x.textAlign='center';x.textBaseline='middle';if(o){x.lineWidth=z/6;x.lineJoin='round';x.strokeStyle=o;x.strokeText(s,X,Y)}x.fillStyle=col;x.fillText(s,X,Y)};
+const hud=(k,h,m,sh,p)=>{const n=$('hp'+k);n.querySelector('b').textContent=nm(st.sim[k].sp);n.querySelector('span').textContent=m?`${Math.ceil(h)}/${Math.round(m)}`:'';const[a,b]=n.querySelectorAll('i>i');a.style.width=(m?Math.max(0,h-p)/m*100:100)+'%';b.style.width=(m?Math.min(h,p)/m*100:0)+'%'};
+const body=(x,A,X,Y,R,flip,ice,dead)=>{const h=R*2.9,w=h*A.w/A.h,q=Math.min(1,R*3.6/w);x.save();x.translate(X,Y);x.fillStyle='rgba(70,50,10,.2)';x.beginPath();x.ellipse(0,R*.95,R*.95,R*.26,0,0,7);x.fill();if(flip)x.scale(-1,1);x.globalAlpha=dead?.45:1;if(ice)x.filter='saturate(.35) hue-rotate(150deg) brightness(1.15)';x.drawImage(A.cv,-w*q/2,R*1.05-h*q,w*q,h*q);x.restore();if(ice){x.save();x.fillStyle='rgba(120,205,255,.42)';x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=2;x.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3+.5;x.lineTo(X+Math.cos(a)*R*1.35,Y-R*.25+Math.sin(a)*R*1.4)}x.closePath();x.fill();x.stroke();x.restore()}};
+const simIdle=async()=>{const my=++pend,[b,A,B]=await Promise.all([simBg(),actor(st.sim[0].sp),actor(st.sim[1].sp)]);if(my!==pend||run||view()!=='sim')return;const x=cvx();x.clearRect(0,0,...SZ);if(b)x.drawImage(b,0,0,...SZ);label(x,'準備中',336,34,27,'#fff');body(x,A,215,320,34,1);body(x,B,455,320,34,0);label(x,SN[0],215,382,20,SC[0],'#fff');label(x,SN[1],455,382,20,SC[1],'#fff');hud(0,0,0,0,0);hud(1,0,0,0,0)};
+const ITEM=(x,[c,X,Y,r])=>{const s=c>=10?1:0,k=c%10,col=SC[s];x.save();x.fillStyle=x.strokeStyle=col;x.lineWidth=2.5;
+ if(k===8){x.globalAlpha=.3;x.setLineDash([6,7]);x.beginPath();x.arc(X,Y,r,0,7);x.stroke()}
+ else if(k===2){x.globalAlpha=.24;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.globalAlpha=.8;x.stroke()}
+ else if(k===3){x.globalAlpha=.85;x.beginPath();for(let a=0;a<8;a++){const q=a*Math.PI/4,z=a%2?r*.38:r*.8;x.lineTo(X+Math.cos(q)*z,Y+Math.sin(q)*z)}x.closePath();x.fill()}
+ else if(k===4||k===6){x.globalAlpha=.9;const z=k===6?14:r;x.beginPath();x.roundRect(X-z*.8,Y-z*.8,z*1.6,z*1.6,6);x.fill();x.strokeStyle='#fff';x.stroke()}
+ else if(k===5){x.globalAlpha=.35;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.globalAlpha=.9;x.setLineDash([r,r*.6]);x.stroke()}
+ else{x.globalAlpha=.95;x.beginPath();x.arc(X,Y,Math.max(4,r),0,7);x.fill();x.strokeStyle='#fff';x.stroke()}
+ x.restore()};
+const simPlay=async()=>{const my=run=++pend,go1=$('simg');go1.disabled=true;$('simo').innerHTML='';let e,b,A;
+ try{[e,b,...A]=await Promise.all([simLoad(),simBg(),actor(st.sim[0].sp),actor(st.sim[1].sp)])}catch{go1.disabled=false;run=0;return toast('模擬程式下載失敗，檢查網路後再試一次')}
+ go1.disabled=false;if(run!==my)return;simSet(e);const n=e.play(rnd(10),rnd(1e5)),R=[...simRes(e)],B=new Float32Array(e.memory.buffer,e.buf(),n).slice(),F=[];for(let p=0;p<n;p+=B[p])F.push(p);
+ const[W,H]=R,s=Math.min(400/W,370/H),px=(X,Y)=>[336+(X-W/2)*s,300+(Y-H/2)*s],sum=[0,0],top=[0,0],pops=[];let seen=0,t=0,last=0,i=0;go1.textContent='重打一場';
+ F.forEach(p=>{const c=p+26,m=B[c];for(let k=0;k<m;k++){const a=B[c+1+k*3],d=B[c+2+k*3];sum[a]+=d;top[a]=Math.max(top[a],d)}});
+ const end=()=>{run=0;const w=R[6],o=w>1?'':nm(st.sim[w].sp);$('simo').innerHTML=`<div class="ans"><h3>${w>1?'這場平手':`${SN[w]}的${o}贏了`}</h3><p>打了 ${R[7].toFixed(1)} 秒。最痛的一下，左邊打出 ${Math.round(top[0])}，右邊打出 ${Math.round(top[1])}。</p></div><div id="simw"></div>`;simRate()};
+ const frame=ts=>{if(run!==my)return;if(view()!=='sim'){run=0;return}const dt=last?Math.min(.08,(ts-last)/1000):0;last=ts;t+=dt*sp1;while(i<F.length-1&&B[F[i+1]+1]<=t)i++;const p=F[i],q=F[Math.min(F.length-1,i+1)],u=q>p?Math.max(0,Math.min(1,(t-B[p+1])/Math.max(.001,B[q+1]-B[p+1]))):0,x=cvx(),P=[0,1].map(k=>{const a=p+2+k*12,c=q+2+k*12;return px(B[a]+(B[c]-B[a])*u,B[a+1]+(B[c+1]-B[a+1])*u)});
+  for(;seen<=i;seen++){const c=F[seen]+26;for(let k=0;k<B[c];k++){const a=B[c+1+k*3];pops.push([t,1-a,Math.round(B[c+2+k*3]),B[c+3+k*3]>1.6,P[1-a][0]+(Math.random()-.5)*50,P[1-a][1]])}}
+  x.clearRect(0,0,...SZ);if(b)x.drawImage(b,0,0,...SZ);label(x,`第 ${Math.min(t,R[7]).toFixed(1)} 秒`,336,34,27,'#fff');
+  const c=p+27+B[p+26]*3;for(let k=0;k<B[c];k++){const a=c+1+k*4,[X,Y]=px(B[a+1],B[a+2]);ITEM(x,[B[a],X,Y,B[a+3]*s])}
+  for(const k of P[0][1]<P[1][1]?[0,1]:[1,0]){const a=p+2+k*12,[X,Y]=P[k],r=R[2+k]*s,ice=B[a+6]>0,dead=B[a+3]<=0,slp=B[a+8]>0;if(A[k].o&&!ice&&!dead&&!slp&&!CALM)draw(A[k],t*1.5+k);body(x,A[k],X,Y,r,B[a+2]>0,ice,dead);
+   if(B[a+5]>0){x.save();x.globalAlpha=.75;x.strokeStyle='#ffe28a';x.lineWidth=4;x.beginPath();x.arc(X,Y-r*.2,r*1.5,0,7);x.stroke();x.restore()}label(x,SN[k],X,Y+r*1.5,18,SC[k],'#fff');
+   const f=B[a+11],tg=dead?'倒下':ice?'冰封':slp?'睡著':f&64?'蓄力完成':B[a+7]?`凍傷 ${B[a+7]}`:f&2?'燃燒':f&1?'中毒':f&4?'流血':f&8?'傷口':f&16?'寄生':f&32?'感染':'';if(tg)label(x,tg,X,Y-r*2.25,18,'#17322f','#fff');hud(k,B[a+3],R[4+k],B[a+5],B[a+4])}
+  for(const g of pops){const a=(t-g[0])/sp1**.5;if(a>.9)continue;x.save();x.globalAlpha=Math.min(1,1.8-a*2);label(x,'-'+g[2],g[4],g[5]-60-a*40,g[3]?34:23,g[3]?'#d2281e':'#6b5a2a','#fff');x.restore()}
+  if(t>R[7]+.6)return end();requestAnimationFrame(frame)};
+ const y=$('simc').getBoundingClientRect();if(y.top<60||y.bottom>innerHeight)$('sims').scrollIntoView({block:'start',behavior:CALM?'instant':'smooth'});requestAnimationFrame(frame)};
+// 十種場地各打 32 場，左右輪流換邊，再依可信程度加權
+const simRate=async()=>{const my=pend;let e;try{e=await simLoad()}catch{return toast('模擬程式下載失敗，檢查網路後再試一次')}if(!$('simw'))$('simo').innerHTML='<div id="simw"></div>';let a=0,b=0,w=0,tm=0,n=0;simSet(e);
+ for(let j=0;j<32;j+=8){for(let k=0;k<10;k++){e.batch(k,j,8);const r=simRes(e);a+=r[4]*r[0]/8;b+=r[4]*r[1]/8;w+=r[4];tm+=r[4]*r[3]/8;n+=8}const x=$('simw');if(my!==pend||!x)return;const L=Math.round(a/w*100),Q=Math.round(b/w*100),D0=100-L-Q;
+  x.innerHTML=`<div class="box rate"><h3>連打 ${n} 場的勝率</h3><div class="rb"><i style="width:${L}%;background:${SC[0]}"></i><i style="width:${Q}%;background:${SC[1]}"></i></div><div class="rn"><span><b>${L>99?'99% 以上':L+'%'}</b>${SN[0]}</span>${D0>0?`<span><b>${D0}%</b>平手</span>`:''}<span><b>${Q>99?'99% 以上':Q+'%'}</b>${SN[1]}</span></div><p class="note">${Math.abs(L-Q)<=10?'兩邊差不多，換一條特性就可能翻盤。':`${SN[L>Q?0:1]}比較有利。`}平均一場打 ${(tm/w).toFixed(0)} 秒。</p></div>`;await new Promise(r=>setTimeout(r,16))}};
+const simClick=e=>{let b;
+ if(D(e,'sg')){simPlay();return 1}
+ if(D(e,'sr')){run=0;pend++;simIdle();$('simo').innerHTML='';simRate();return 1}
+ if(b=D(e,'sv')){sp1=+b.dataset.sv;document.querySelectorAll('[data-sv]').forEach(n=>n.setAttribute('aria-pressed',n===b));return 1}
+ if(D(e,'sx')){st.sim.reverse();simEdit(0,()=>{});return 1}
+ if(b=D(e,'smx')){const[k,v]=b.dataset.smx.split(',').map(Number);simEdit(k,o=>o.mix=v);return 1}
+ if(b=D(e,'sdl')){const[k,x]=b.dataset.sdl.split(',').map(Number);simEdit(k,o=>o.tr.splice(x,1));return 1}
+ if(b=D(e,'slv')){const[k,x,l]=b.dataset.slv.split(',').map(Number);simEdit(k,o=>o.tr[x][1]=l);return 1}
+ if(b=D(e,'srd')){simEdit(+b.dataset.srd,o=>{o.sp=1+rnd(S.length);const s=sp(o.sp);o.nat=o.mix?rnd(40):s[8][rnd(s[8].length)];const p=o.mix?T.map((_,i)=>i):[...s[9]];o.tr=[];while(o.tr.length<4&&p.length)o.tr.push([p.splice(rnd(p.length),1)[0],1+rnd(3)])});return 1}};
+const simChange=t=>{const m=/^s([snac])([01])$/.exec(t.id);if(!m||t.value==='')return m;const k=+m[2],v=+t.value;simEdit(k,o=>{if(m[1]==='s'){if(o.mix)o.sp=v;else Object.assign(o,preset(v))}if(m[1]==='n')o.nat=v;if(m[1]==='a'&&o.tr.length<4&&!o.tr.some(x=>x[0]===v))o.tr.push([v,2]);if(m[1]==='c'){const c=st.cards.find(c=>c.id===v);if(c)Object.assign(o,{sp:c.sp,mix:1,nat:c.nat>=0?c.nat:sp(c.sp)[8][0],tr:c.tr.map(x=>[...x])})}});return 1};
+
 /* ── 切換頁面 ── */
-const V=['pick','raise','breed','arena','find'],view=()=>{const h=location.hash.slice(1);return ['nats','caps','vals'].includes(h)?'find':h==='tasks'||h==='tier'?'arena':V.includes(h)?h:'pick'};
+const V=['pick','raise','breed','sim','arena','find'],view=()=>{const h=location.hash.slice(1);return ['nats','caps','vals'].includes(h)?'find':h==='tasks'||h==='tier'?'arena':V.includes(h)?h:'pick'};
 const show=(top=1)=>{const v=view();V.forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('hero').hidden=v!=='pick';
- ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,arena(){}})[v]();const nt=['nats','caps','vals','tasks','tier'].find(k=>location.hash==='#'+k);if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
+ ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,sim:drawSim,arena(){}})[v]();const nt=['nats','caps','vals','tasks','tier'].find(k=>location.hash==='#'+k);if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
 const enter=(n,ms=900)=>{if(CALM)return;n.classList.remove('in');void n.offsetWidth;n.classList.add('in');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('in'),ms)};
 const rv=CALM?null:new IntersectionObserver(r=>r.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');rv.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
 if(rv)document.querySelectorAll('.rules .box,.line,#v-pick section,#v-breed section,#v-find section,#v-arena section,.chan .tx,.chan img').forEach(n=>{n.classList.add('rv');rv.observe(n)});
@@ -748,6 +837,7 @@ document.addEventListener('click',e=>{let b;
  if(b=D(e,'m')){mode=b.dataset.m;drawPick();return enter(mode==='sp'?$('grid'):$('lines'),1500)}
  if(b=D(e,'ty')){ty=b.dataset.ty;drawPick();return enter($('grid'),1500)}
  if(D(e,'clr')){q=$('q').value='';ty='全部';return drawPick()}
+ if(view()==='sim'&&simClick(e))return;
  // 養成
  const c=cur();
  if(b=D(e,'card')){st.cur=+b.dataset.card;kid={nat:-1,tr:[]};openS=null;save();return drawRaise()}
@@ -781,7 +871,7 @@ document.addEventListener('click',e=>{let b;
  if(D(e,'wx')){st.want={};save();return drawFind()}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset?.st){if(d.open){openS=+d.dataset.st;document.querySelectorAll('.step[open]').forEach(x=>x!==d&&(x.open=false))}else if(openS===+d.dataset.st)openS=0}},true);
-document.addEventListener('change',e=>{const t=e.target,v=+t.value,c=cur();if(t.id==='ivs')return drawIv(v);
+document.addEventListener('change',e=>{const t=e.target,v=+t.value,c=cur();if(t.id==='ivs')return drawIv(v);if(simChange(t))return;
  if(t.id==='nat-me')return trEdit('me',o=>o.nat=v);if(t.id==='nat-kid')return trEdit('kid',o=>o.nat=v);
  if(t.id.startsWith('add-')&&t.value!=='')return trEdit(t.id.slice(4),o=>{if(!o.tr.some(x=>x[0]===v)&&o.tr.length<4)o.tr.push([v,2])});
  if(t.id==='hurt'){hurt=t.value;return drawRaise()}
