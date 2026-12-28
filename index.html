@@ -296,12 +296,6 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 
 .vt td{color:var(--ink)}.vt td small{display:block;font-size:13px;color:var(--soft);margin:0!important}.v4 thead th:first-child{width:40%}.vt tbody th small{display:block!important;margin-left:0!important}.vt tbody tr:not(.gh)+tr:not(.gh)>*{border-top:1px solid var(--line)}
 .vt thead th+th{text-align:center}
-.tiers{display:grid;gap:14px;margin-top:16px}.tier{display:grid;grid-template-columns:64px minmax(0,1fr);border-radius:24px;overflow:hidden;background:var(--sub);border:2px solid var(--line)}
-.tier>h2{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:18px 4px;background:var(--tc);color:var(--ti);text-align:center;line-height:1.2;margin:0}.tier>h2 b{font-size:30px}.tier>h2 span{font-size:14px;font-weight:700}
-.t0{--tc:#e23d3d;--ti:#fff}.t1{--tc:#ff9d2e;--ti:#3a1f00}.t2{--tc:#ffd447;--ti:#3f2a00}.t3{--tc:#8fd06a;--ti:#12300a}.t4{--tc:#8fb4c4;--ti:#0d2733}
-.tl{display:grid;gap:10px;padding:10px}.tl .box{display:grid;gap:8px;align-content:start}.tl .box p{line-height:1.6}.tl .box p b{color:var(--teal);margin-right:8px}
-.tm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tm .sp{border-radius:16px;padding:4px 2px 6px}.tl .btn{justify-self:start}
-@media(min-width:900px){.tier{grid-template-columns:110px minmax(0,1fr)}.tier>h2{justify-content:center}.tier>h2 b{font-size:44px}.tier>h2 span{font-size:16px}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -352,7 +346,6 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <section><h2>同一對父母，小孩可以差很多</h2><p class="lead">以兩隻純種、看得見的部位都是 5 個來算，小孩的外觀比例大概是這樣。遊戲畫面最多列出三種主要來源。</p><div class="box" style="margin-top:14px"><div class="bars mixb" id="ex"></div></div></section>
 </div>
 <div id="v-arena" hidden>
-<section id="tier" style="margin-top:0"><h1 style="font-size:clamp(26px,4vw,36px)">蘇摩隊伍 T 度排行</h1><p class="lead">T0 最強，T4 最弱。數據截至 <b id="tierd"></b>。</p><div class="tiers" id="tiers"></div><p class="note" style="margin-top:10px">排行用電腦模擬各隊互打，再參考競技場常見的隊伍調整，不是官方排名。每一隊都假設性格對、四條特性湊齊而且等級夠高，沒養齊會掉一到兩階。遊戲更新或有新的數據時會再調整。</p></section>
 <div class="hv2"><h1 style="font-size:clamp(26px,4vw,36px)">競技場怎麼打</h1><button class="btn s" data-vt="arena" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.9l11-6.800a1 1 0 0 0 0-1.800l-11-6.800A1 1 0 0 0 8 5.200z" fill="currentColor"/></svg>看這一段影片</button></div><p class="lead">一隊 5 隻，三戰兩勝，同一隻一場只能出一次。</p>
 <div class="rules">
 <div class="box"><h3>先排順序</h3><p>最強的放第一個，第二強的放第二個。先養好 3 隻主力，另外 2 隻當替補。</p></div>
@@ -458,24 +451,7 @@ const VAL=[
 ['有條件才加的能力','條件成立時加的格數',[[38,'暴擊','+0.25','+0.75','+1.25'],[39,'暴擊','+0.25','+0.75','+1.25'],[40,'暴擊','+0.25','+0.75','+1.25'],[41,'暴擊','+0.25','+0.75','+1.25'],[34,'速度','+0.25','+0.75','+1.25'],[35,'速度','+0.25','+0.75','+1.25'],[36,'速度','+0.25','+0.75','+1.25'],[37,'速度','+0.25','+0.75','+1.25']]],
 ['加傷害','符合條件時多出的傷害',[[24,'每種負面狀態','+15%','+25%','+40%'],[27,'對手凍傷時','+30%','+60%','+90%'],[25,'對手中毒時','+30%','+60%','+90%'],[26,'對手感染時','+30%','+60%','+90%'],[28,'對手燃燒時','+30%','+60%','+90%'],[29,'對手有傷口時','+30%','+60%','+90%'],[30,'對手流血時','+30%','+60%','+90%'],[31,'對手有護盾時','+45%','+90%','+135%'],[60,'對手不動時','+30%','+60%','+90%'],[44,'對手最大血量，每 3 秒','3%','5%','7%']]],
 ['撐得更久','',[[42,'血量變成','1.1 倍','1.25 倍','1.4 倍'],[23,'傷害變回血','14%','23%','34%'],[32,'傷害變護盾','13%','24%','33%'],[43,'彈回傷害，每 3 秒','43%','64%','85%'],[33,'閃避機率','10%','17%','21%'],[52,'傷害分幾秒扣','5 秒','8 秒','11 秒']]]];
-// T 度排行：[階級, 一句話, [[隊名, 代表蘇摩, 特性, 強在哪, 怎麼對付, 陣容鍵]…]]
-const TIERD='2026/12/28';
-const TIER=[
-['T0','最強',[
-['高速衝撞',[50,28,62],[2,53,7],'速度拉開後，幾下就能結束回合，競技場前段也常見。','用凍傷攻擊拖慢牠，再配老頑摩和反傷甲。','ram'],
-['反衝鋒',[51,28,35],[7,52,53,43],'模擬時打衝撞大約九成勝率，打大多數隊伍也有優勢。','四條特性很難湊齊，先看對手缺哪一條。缺凍傷攻擊時最好打。','anti']]],
-['T1','很強',[
-['凍傷追擊',[53,30,65],[7,27,52],'對手越打越慢，追擊的傷害又高，打 T2 以下的隊伍都有優勢。','搶先讓對方凍傷，再用老頑摩撐過追擊。','frost']]],
-['T2','可以一戰',[
-['蓄力一擊',[38,30,57],[15,46,52],'存滿蓄力的那一下很痛，打 T3 以下的隊伍都有優勢。','打得快一點，不要讓牠一直存滿。'],
-['老頑摩燃燒',[53,65,54],[52,8,13],'只要兩條核心特性就能上場，新手最快成形。','帶凍傷攻擊的隊伍很好打。','burn']]],
-['T3','看對手',[
-['傷口尖塔',[30,53,65],[9,24,44],'尖塔越多，對手撞牆越頻繁，扣的血也越多。','快點打完，不要派靠撞牆出招的隊員。'],
-['燒毒減速',[65,10,37],[8,5,24],'燃燒和中毒會繞過老頑摩，打護盾和吸血隊不錯。','先讓牠慢下來，少被打中就少掛狀態。','dot']]],
-['T4','較弱',[
-['感染吸血',[51,68,63],[6,26,23],'純種就能養，打護盾隊很穩。','派傷害最高的先打，不要拖時間。','leech'],
-['護盾耐打',[40,39,35],[45,19,42],'撐得久，但傷害太低，常常拖到最後還是輸。','照平常的順序打就好。']]]];
-const LOG=[['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+const LOG=[['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -686,8 +662,6 @@ const openDiy=c=>{diy=okSl(c.sl)?[...c.sl]:base(c.sp);dlg.innerHTML=`<div class=
 const drawDiy=()=>{$('dyp').innerHTML=mx(diy);paint($('dyp'));$('dys').innerHTML=PN.map((n,z)=>`<label class="f" for="dy${z}">${n}<select id="dy${z}">${z>1?`<option value="0">沒有</option>`:''}${S.map((s,x)=>s[13]>>z&1?`<option value="${x+1}"${diy[z]===x+1?' selected':''}>${s[0]}</option>`:'').join('')}</select></label>`).join('')};
 
 /* ── 上場 ── */
-$('tierd').textContent=TIERD;
-$('tiers').innerHTML=TIER.map(([k,w,r])=>`<div class="tier ${k.toLowerCase()}"><h2><b>${k}</b><span>${w}</span></h2><div class="tl">${r.map(([n,m,t,g,h,l])=>`<article class="box"><div class="tm">${m.map(i=>`<button class="sp" data-sp="${i}"><span class="im">${pic(i)}</span><small>${nm(i)}</small></button>`).join('')}</div><h3>${n}</h3><div class="ts">${t.map(x=>chip(x,0)).join('')}</div><p>${g}</p><p><b>怎麼對付</b>${h}</p>${l?`<button class="btn s" data-ln="${LINEUP.findIndex(x=>x.k===l)}">照這隊開始養</button>`:''}</article>`).join('')}</div></div>`).join('');
 $('foes').innerHTML=FOE.map(f=>`<article class="box"><h3>${f.n}</h3><dl><div><dt>怎麼認</dt><dd>${f.look}</dd></div><div><dt>為什麼會痛</dt><dd>${f.why}</dd></div><div><dt>怎麼打</dt><dd>${f.how}</dd></div></dl></article>`).join('');
 const rwd=(k,n)=>`<span class="rd"><img src="img/${k==='b'?'bag':'gold'}.webp" alt="" width="30" height="30" loading="lazy"><span>${k==='b'?`袋裝友誼 <b>${n}</b> 袋`:`金色奇蹟 <b>${n}</b>`}</span></span>`;
 $('tk').innerHTML=TASK.map(([w,t,k,n])=>`<tr><td data-l="多久一次"><b>${w}</b></td><td data-l="任務">${t}</td><td data-l="獎勵">${rwd(k,n)}</td></tr>`).join('');
@@ -723,9 +697,9 @@ drawIv(65);
 $('ex').innerHTML=EX.map(([a,v])=>`<div class="bar"><span>左 ${a}%、右 ${100-a}%</span><i><i style="width:${v/31*100}%"></i></i><span>${v}% 的小孩</span></div>`).join('');
 
 /* ── 切換頁面 ── */
-const V=['pick','raise','breed','arena','find'],view=()=>{const h=location.hash.slice(1);return ['nats','caps','vals'].includes(h)?'find':h==='tasks'||h==='tier'?'arena':V.includes(h)?h:'pick'};
+const V=['pick','raise','breed','arena','find'],view=()=>{const h=location.hash.slice(1);return ['nats','caps','vals'].includes(h)?'find':h==='tasks'?'arena':V.includes(h)?h:'pick'};
 const show=(top=1)=>{const v=view();V.forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('hero').hidden=v!=='pick';
- ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,arena(){}})[v]();const nt=['nats','caps','vals','tasks','tier'].find(k=>location.hash==='#'+k);if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
+ ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,arena(){}})[v]();const nt=['nats','caps','vals','tasks'].find(k=>location.hash==='#'+k);if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
 const enter=(n,ms=900)=>{if(CALM)return;n.classList.remove('in');void n.offsetWidth;n.classList.add('in');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('in'),ms)};
 const rv=CALM?null:new IntersectionObserver(r=>r.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');rv.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
 if(rv)document.querySelectorAll('.rules .box,.line,#v-pick section,#v-breed section,#v-find section,#v-arena section,.chan .tx,.chan img').forEach(n=>{n.classList.add('rv');rv.observe(n)});
