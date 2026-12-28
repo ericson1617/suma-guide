@@ -292,6 +292,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 .rw{list-style:none;margin:12px 0 0;padding:0;display:grid}.rw li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:15px}.rw .rd img{width:26px;height:26px}
 #tasks{scroll-margin-top:76px}
 .lg{border:0}details.q.lg summary{font-size:14px;color:var(--soft)}#log{list-style:none;margin:0;padding:0 4px 12px;display:grid;gap:10px;font-size:14px;color:var(--soft)}details.q #log p{padding:0}
+.rs{margin-left:8px;color:var(--soft);font-size:13px}
 </style>
 </head>
 <body>
@@ -324,7 +325,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <div class="box"><h3>新特性的顏色</h3><p>實測 77 條全新特性：綠色 30%、藍色 47%、粉色 23%。繼承來的會保留原本的顏色。</p></div>
 <div class="box"><h3>世代只加不減</h3><p>小孩的世代是父母中較高的加 1。世代不影響血量，所以不用為了低世代重養。</p></div>
 </div>
-<section><h2>魂印的秒數看性格的速度</h2><p class="lead">同一個魂印，性格的速度越高，秒數越短。性格一定跟右邊一樣，所以想要出手快，右邊就放速度高的那隻。</p><div class="box tb" style="margin-top:14px"><label class="f" for="ivs" style="max-width:360px;margin-bottom:8px">魂印<select id="ivs"></select></label><table class="stack"><thead><tr><th>性格的速度</th><th>幾秒一次</th><th>有哪些性格</th></tr></thead><tbody id="ivt"></tbody></table></div><p class="note" style="margin-top:10px">魂印說明裡，秒數旁邊有閃電圖示的才會跟著速度變。撞牆、環繞和部分衝撞類不是照秒數出手，所以選單裡沒有。實際秒數以遊戲畫面為準。</p></section>
+<section><h2>魂印的秒數看性格的速度</h2><p class="lead">同一個魂印，性格的速度越高，秒數越短。性格一定跟右邊一樣，所以想要出手快，右邊就放速度高的那隻。</p><div class="box tb" style="margin-top:14px"><label class="f" for="ivs" style="max-width:360px;margin-bottom:8px">魂印<select id="ivs"></select></label><table class="stack"><thead><tr><th>性格的速度</th><th>幾秒一次</th><th>有哪些性格</th></tr></thead><tbody id="ivt"></tbody></table></div><p class="note" style="margin-top:10px">魂印說明裡，秒數旁邊有閃電圖示的才會跟著速度變。撞牆、環繞和部分衝撞類不是照秒數出手，所以選單裡沒有。遊戲只顯示到小數第一位，所以秒數很短的魂印看起來會一樣，實際快慢看旁邊的小字。</p></section>
 <section><h2>配種時，每隻都有自己的工作</h2><div class="rules">
 <div class="box"><h3>本命</h3><p>你最喜歡的那隻，負責招式，永遠放左邊。每一代都用最新、最好的小孩接班。</p></div>
 <div class="box"><h3>特性父母</h3><p>放右邊，負責帶來你缺的特性。牠的魂印和外觀都不重要，好友的蘇摩也可以當。</p></div>
@@ -381,7 +382,7 @@ burn:{n:'老頑摩燃燒',core:[52,8],plus:[5,13,7,14],t:'只要兩條核心特�
 dot:{n:'燒毒減速',core:[8,5,24],plus:[13,14,11],t:'對手身上掛越多負面狀態，趁勝追擊打得越痛。'},
 leech:{n:'感染吸血',core:[6,26],plus:[23,44,52],t:'感染讓下一擊多扣一大段血，吸血再把自己補回來。'},
 wound:{n:'傷口爆發',core:[9,24],plus:[43,44,52],t:'對手每撞一次牆就扣血，場地裡牆越多越有效。'},
-ram:{n:'高速衝撞',core:[2,53],plus:[7,52,18],t:'加速步伐拉開速度，勢能守恆把速度差變成傷害。缺了勢能守恆就打不痛，第三條先補凍傷攻擊。'},
+ram:{n:'高速衝撞',core:[2,53],plus:[7,52,18],t:'加速步伐拉開速度，勢能守恆把速度差變成傷害。缺了勢能守恆就打不痛，第三條先補凍傷攻擊。性格選認真或靈巧，速度最高。'},
 anti:{n:'反衝鋒',core:[7,52,53],plus:[43,27,58],t:'凍傷攻擊拖慢對手，老頑摩分攤重擊，勢能守恆把速度差變成自己的傷害。第四條補反傷甲。'},
 crit:{n:'蓄力一擊',core:[15,46],plus:[17,52,38],t:'快速存滿蓄力，讓下一擊的傷害大幅增加。'},
 tank:{n:'護盾耐打',core:[45,19],plus:[42,52,43,58],t:'用護盾和血量撐時間，傷害比較低。'}};
@@ -436,7 +437,7 @@ const TASK=[['每日','參加 3 次亂鬥競技場','b','3'],['每日','每日�
 const WISH=[['必得','g','8000'],['小吉','g','1.2 萬'],['中吉','g','2 萬'],['大吉','b','10']];
 const BOOK=[[6,1],[12,2],[18,3],[24,4],[32,5],[46,6],[52,7],[56,8],[60,9],[65,10],[68,10]];
 const RANK=[['青銅I','g','1 萬'],['青銅III','b','3'],['白銀I','g','1.2 萬'],['白銀III','b','4'],['黃金I','g','1.3 萬'],['黃金III','b','5'],['鉑金I','g','1.7 萬'],['鉑金III','b','6'],['鑽石I','g','2 萬'],['鑽石III','b','7'],['蘇摩大師','b','10']];
-const LOG=[['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+const LOG=[['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -499,8 +500,10 @@ const start=(i,b)=>{const c={id:Date.now(),sp:i,b:b||best(i)[0],nick:'',own:st.c
 
 /* ── 養成 ── */
 let kid={nat:-1,tr:[]},openS=null;
-const fitN=(i,n)=>sp(i)[10].includes(n>>2);
-const bestN=i=>sp(i)[10].flatMap(t=>[0,1,2,3].map(k=>t*4+k));
+// 衝撞類的魂印靠速度差打傷害，改推薦速度最高的性格
+const RAMN=[11,35,10,32],ramS=i=>LINEUP.find(l=>l.k==='ram')?.m.some(x=>x[0]===i&&x[1]==='ram');
+const fitN=(i,n)=>ramS(i)?RAMN.includes(n):sp(i)[10].includes(n>>2);
+const bestN=i=>ramS(i)?RAMN:sp(i)[10].flatMap(t=>[0,1,2,3].map(k=>t*4+k));
 const miss=c=>BUILD[c.b].core.filter(t=>!c.tr.some(x=>x[0]===t));
 const pct=c=>{const k=BUILD[c.b].core;return Math.round((c.nat>=0?15:0)+60*(k.length-miss(c).length)/k.length+(c.tr.length>=4?15:0)+(c.w?10:0))};
 const srcOf=(ts,c)=>S.map((s,x)=>x+1).filter(i=>i!==c.sp||true).map(i=>[i,ts.filter(t=>sp(i)[9].includes(t))]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length||(b[0]===c.sp)-(a[0]===c.sp)||sp(b[0])[8].some(n=>fitN(c.sp,n))-sp(a[0])[8].some(n=>fitN(c.sp,n))||sp(a[0])[4].replace(/-/g,'').length-sp(b[0])[4].replace(/-/g,'').length);
@@ -534,7 +537,7 @@ const drawRaise=()=>{const c=cur(),R=$('raise');
  <div class="steps">
  ${step(1,'決定打法',`目前選擇：${b.n}`,`<div class="pick">${opts.map((k,x)=>`<button class="opt" data-bd="${k}" aria-pressed="${k===c.b}"><b>${BUILD[k].n}</b><span class="d">${BUILD[k].t}</span><span class="ts">${BUILD[k].core.map(t=>chip(t,0)).join('')}</span><span class="d">牠自己洗得到其中 ${BUILD[k].core.filter(t=>s[9].includes(t)).length} 條。</span></button>`).join('')}</div>${moreB?'':'<button class="btn s" data-more>看其他打法</button>'}<div><h3>第四條特性可以選</h3><div class="ts" style="margin-top:6px">${b.plus.map(t=>chip(t,0)).join('')}</div></div>`)}
  ${step(2,'準備食物','每一隻要 6 份，建議先養 3 隻來挑',`<div class="row"><b>要養幾隻</b><span class="num"><button data-n="-1" aria-label="少一隻">−</button><output>${c.n}</output><button data-n="1" aria-label="多一隻">＋</button></span></div><ul class="mat">${Object.entries(fd).map(([x,n])=>`<li>${food(x)}<span><b>${n} 份</b>${FOOD[x][0]}</span></li>`).join('')}</ul><p class="note">用金色奇蹟買的話，一份 400，總共 ${(c.n*2400).toLocaleString()}。部分食物有購買次數限制，打工和派遣也會拿到。</p>`)}
- ${step(3,'領養第一隻','照順序餵六格，餵完馬上長大',`${recipe(c.sp)}<ul class="li"><li>最想要的性格：<b>${kN.map(n=>N[n]).join('、')}</b>。${s[8].some(n=>!kN.includes(n))?`其他可能出現的是${s[8].filter(n=>!kN.includes(n)).map(n=>N[n]).join('、')}，之後可以靠右邊的父母換掉。`:''}</li><li>${own.length?`看到<b>${list(own)}</b>就優先留。`:'牠自己洗不到這個打法的特性，所以第一隻只要看魂印和性格。'}</li><li>養到性格對、特性有 2 條以上就停。3 隻都沒有特性也不用重來，從 0 條也能靠貼貼長上去。</li><li>魂印名稱前面有「真·」的優先留，傷害比較高。</li></ul><div class="box" style="display:grid;gap:12px"><h3>填上你留下的那一隻</h3>${natSel('nat-me',c.nat)}${c.nat>=0?`<p class="note">${N[c.nat]}：${fitN(c.sp,c.nat)?'很適合牠。':'可以先用，下一代從右邊換成比較適合的性格。'}</p>`:''}${traitEd('me',c)}</div>`)}
+ ${step(3,'領養第一隻','照順序餵六格，餵完馬上長大',`${recipe(c.sp)}<ul class="li"><li>${gN.length?'最想要的性格':'領養只會出現這幾種，先留'}：<b>${kN.map(n=>N[n]).join('、')}</b>。${gN.length?'':`之後從右邊換成<b>${bestN(c.sp).slice(0,2).map(n=>N[n]).join('、')}</b>。`}${s[8].some(n=>!kN.includes(n))?`其他可能出現的是${s[8].filter(n=>!kN.includes(n)).map(n=>N[n]).join('、')}，之後可以靠右邊的父母換掉。`:''}</li><li>${own.length?`看到<b>${list(own)}</b>就優先留。`:'牠自己洗不到這個打法的特性，所以第一隻只要看魂印和性格。'}</li><li>養到性格對、特性有 2 條以上就停。3 隻都沒有特性也不用重來，從 0 條也能靠貼貼長上去。</li><li>魂印名稱前面有「真·」的優先留，傷害比較高。</li></ul><div class="box" style="display:grid;gap:12px"><h3>填上你留下的那一隻</h3>${natSel('nat-me',c.nat)}${c.nat>=0?`<p class="note">${N[c.nat]}：${fitN(c.sp,c.nat)?'很適合牠。':'可以先用，下一代從右邊換成比較適合的性格。'}</p>`:''}${traitEd('me',c)}</div>`)}
  ${step(4,'貼貼補特性',m.length?`還缺 ${m.length} 條核心特性`:'核心特性齊了，補第四條',`<div class="pair">${nest(c.sp,'左邊放牠',esc(c.nick||nm(c.sp)))}<span class="plus">＋</span>${nest(so[0]?.[0],'右邊放這隻',so[0]?nm(so[0][0]):'好友的蘇摩')}</div><ul class="li"><li>小孩的<b>魂印跟左邊</b>，<b>性格跟右邊</b>，所以左邊一直放${nm(c.sp)}魂印的。</li><li>右邊要有<b>${list(want.slice(0,3))}</b>，性格最好是${bestN(c.sp).slice(0,4).map(n=>N[n]).join('、')}其中一種。</li><li>一次只追一條。先貼到有${T[want[0]??52][0]}就停，再換下一種右邊。</li><li>兩邊都有的特性比較容易留下來（推測），所以湊齊後可以拿兩隻好小孩互貼。</li><li>右邊的性格不合也沒關係。先把特性貼到手，最後一代再換性格對的放右邊。</li></ul><div><h3>右邊可以找誰</h3><p class="note" style="margin-bottom:8px">這幾種自己就洗得到你缺的特性。標「性格合」的可以同時把性格補好。</p><div class="src">${so.map(([i,t])=>`<button class="sp" data-sp="${i}">${sp(i)[8].some(n=>fitN(c.sp,n))?'<span class="fit">性格合</span>':''}<span class="im">${pic(i)}</span><b>${nm(i)}</b><small>${list(t)}</small></button>`).join('')}</div></div>
  <div class="box" style="display:grid;gap:12px"><h3>剛生出來的小孩要不要換？</h3><p class="note">填上小孩的性格和特性，馬上告訴你下一步。</p>${natSel('nat-kid',kid.nat)}${traitEd('kid',kid)}<div id="judge">${judge(c)}</div></div><p class="note">每一步先準備 5 到 10 份袋裝友誼比較安心，運氣差的時候會更多。<a href="#tasks">袋裝友誼從哪裡拿</a></p>`)}
  ${step(5,'放進隊伍','5 隻組隊，三戰兩勝',`<ul class="li"><li>5 隻裡先養好 3 隻主力，其他 2 隻當替補。</li><li>最強的放第一個出，第二強的第二個出。同一隻一場只能出一次。</li><li>開打前可以長按看對手的特性。看到勢能守恆，先派血最多、有老頑摩的那隻。</li><li>同一種魂印可以放好幾隻。</li></ul><div class="show5">${fifth(cp(c,0))}<div><h3>平常對戰也看得到牠</h3><p>精靈對戰時，養好的蘇摩會站在第五技能的按鈕上陪你。</p></div></div><div class="row"><a class="btn s" href="#arena">看各種對手怎麼打</a></div>`)}
@@ -672,7 +675,7 @@ drawNat(0);
 $('faq').innerHTML=FAQ.map(([a,b])=>`<details class="q"><summary>${a}</summary><p>${b}</p></details>`).join('');
 // 魂印秒數對照
 const secs=(i,lv)=>(Math.floor(IV[i]/SPD.find(x=>x[0]===lv)[1]*10+1e-6)/10).toFixed(1);
-const drawIv=i=>{$('ivs').innerHTML=Object.keys(IV).map(k=>`<option value="${k}"${+k===i?' selected':''}>${sp(k)[0]}・${sp(k)[7]}</option>`).join('');$('ivt').innerHTML=SPD.map(([lv,,g])=>`<tr><td data-l="速度"><b>${g}</b></td><td data-l="幾秒一次"><b>${secs(i,lv)} 秒</b></td><td data-l="性格" style="white-space:normal">${N.filter((_,k)=>NL[k][4]===lv).join('、')}</td></tr>`).join('')};
+const drawIv=i=>{$('ivs').innerHTML=Object.keys(IV).map(k=>`<option value="${k}"${+k===i?' selected':''}>${sp(k)[0]}・${sp(k)[7]}</option>`).join('');$('ivt').innerHTML=SPD.map(([lv,,g])=>`<tr><td data-l="速度"><b>${g}</b></td><td data-l="幾秒一次"><b>${secs(i,lv)} 秒<small class="rs">約 ${(IV[i]/SPD.find(x=>x[0]===lv)[1]).toFixed(2)}</small></b></td><td data-l="性格" style="white-space:normal">${N.filter((_,k)=>NL[k][4]===lv).join('、')}</td></tr>`).join('')};
 drawIv(65);
 $('ex').innerHTML=EX.map(([a,v])=>`<div class="bar"><span>左 ${a}%、右 ${100-a}%</span><i><i style="width:${v/31*100}%"></i></i><span>${v}% 的小孩</span></div>`).join('');
 
