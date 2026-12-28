@@ -372,7 +372,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <div class="simg"><div class="box side s0" id="sim0"></div><div class="box side s1" id="sim1"></div>
 <div class="box stg" id="sims"><div class="hud"><div id="hp0"><p><b></b><span></span></p><i><i></i><i></i></i></div><div id="hp1"><p><b></b><span></span></p><i><i></i><i></i></i></div></div><canvas id="simc" width="670" height="640" role="img" aria-label="對戰畫面"></canvas>
 <div class="row"><button class="btn" id="simg" data-sg>開始對戰</button><button class="btn s" data-sr>直接看勝率</button><button class="btn s" data-sx>左右對調</button></div><div class="seg" role="group" aria-label="播放速度"><button data-sv="0.5" aria-pressed="false">慢</button><button data-sv="1" aria-pressed="true">正常</button><button data-sv="3" aria-pressed="false">快</button></div><div id="simo" aria-live="polite"></div></div></div>
-<section><h2>看懂模擬</h2><div class="rules"><div class="box"><h3>畫面怎麼看</h3><p>橘色是左邊的招式，綠色是右邊的。紅色大數字是有加成的重擊。血條淡色的部分，是老頑摩擋下來、還會慢慢扣的傷害。</p></div><div class="box"><h3>勝率怎麼來</h3><p>用 10 種大小的場地各打 32 場，起點每場都不同。一場最多 60 秒，時間到就比剩下的血量比例。</p></div><div class="box"><h3>可以相信多少</h3><p>血量、特性數值照遊戲說明。場地大小、招式範圍和勢能守恆的倍率遊戲沒有公布，是估計的。適合用來比較哪一套比較好，不代表實戰一定會贏。</p></div></div></section></div>
+<section><h2>看懂模擬</h2><div class="rules"><div class="box"><h3>畫面怎麼看</h3><p>紅色半透明的範圍是出招預告，待在裡面會被打到。紅色大數字是有加成的重擊。血條淡色的部分，是老頑摩擋下來、還會慢慢扣的傷害。</p></div><div class="box"><h3>勝率怎麼來</h3><p>用 10 種大小的場地各打 32 場，起點每場都不同。一場最多 60 秒，時間到就比剩下的血量比例。</p></div><div class="box"><h3>可以相信多少</h3><p>血量、特性數值照遊戲說明。場地大小、招式範圍和勢能守恆的倍率遊戲沒有公布，是估計的。適合用來比較哪一套比較好，不代表實戰一定會贏。</p></div></div></section></div>
 <div id="v-arena" hidden>
 <section id="tier" style="margin-top:0"><h1 style="font-size:clamp(26px,4vw,36px)">蘇摩隊伍 T 度排行</h1><p class="lead">T0 最強，T4 最弱。數據截至 <b id="tierd"></b>。</p><div class="tiers" id="tiers"></div><p class="note" style="margin-top:10px">排行用電腦模擬各隊互打，再參考競技場常見的隊伍調整，不是官方排名。每一隊都假設性格對、四條特性湊齊而且等級夠高，沒養齊會掉一到兩階。遊戲更新或有新的數據時會再調整。</p></section>
 <div class="hv2"><h1 style="font-size:clamp(26px,4vw,36px)">競技場怎麼打</h1><button class="btn s" data-vt="arena" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.9l11-6.800a1 1 0 0 0 0-1.800l-11-6.800A1 1 0 0 0 8 5.200z" fill="currentColor"/></svg>看這一段影片</button></div><p class="lead">一隊 5 隻，三戰兩勝，同一隻一場只能出一次。</p>
@@ -498,7 +498,7 @@ const TIER=[
 ['T4','較弱',[
 ['感染吸血',[51,68,63],[6,26,23],'純種就能養，打護盾隊很穩。','派傷害最高的先打，不要拖時間。','leech'],
 ['護盾耐打',[40,39,35],[45,19,42],'撐得久，但傷害太低，常常拖到最後還是輸。','照平常的順序打就好。']]]];
-const LOG=[['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+const LOG=[['2026/12/29','模擬對戰改為 Beta 測試版，招式大修：範圍招式改成遊戲裡的大小，出招前會有紅色預告；魯斯王、霍德爾、格斯塔絲、聖諭邪魘、英卡洛斯、聖甲·蓋亞、莫伊萊、至序聖華、列奧尼達換成遊戲裡的特效；譜尼的雷射線會顯示了。蓋亞和其他種類先依遊戲說明畫，之後再對照。'],['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -751,7 +751,7 @@ let SM=null,sp1=1,run=0,pend=0;const SZ=[670,640],SC=['#ee672a','#1d7f6c'],SN=['
 const okSim=o=>o&&S[o.sp-1]&&N[o.nat]&&Array.isArray(o.tr)&&o.tr.length<=4&&o.tr.every(([t,l])=>T[t]&&l>0&&l<4);
 const preset=(i,k)=>({sp:i,mix:0,nat:sp(i)[8][0],tr:sp(i)[9].slice(0,k||4).map(t=>[t,2])});
 if(!Array.isArray(st.sim)||!st.sim.every(okSim)||st.sim.length!==2)st.sim=[preset(10),preset(11)];
-const simLoad=()=>SM||(SM=(async()=>{const r=await fetch('sim.wasm');if(!r.ok)throw 0;const m=await WebAssembly.compile(await r.arrayBuffer()),im={};for(const i of WebAssembly.Module.imports(m))(im[i.module]??={})[i.name]=()=>0;const e=(await WebAssembly.instantiate(m,im)).exports;e._initialize?.();e.init();return e})().catch(e=>{SM=null;throw e}));
+const simLoad=()=>SM||(SM=(async()=>{const r=await fetch('sim.wasm?2');if(!r.ok)throw 0;const m=await WebAssembly.compile(await r.arrayBuffer()),im={};for(const i of WebAssembly.Module.imports(m))(im[i.module]??={})[i.name]=()=>0;const e=(await WebAssembly.instantiate(m,im)).exports;e._initialize?.();e.init();return e})().catch(e=>{SM=null;throw e}));
 const simSet=e=>{const I=new Int32Array(e.memory.buffer,e.inp(),32);I.fill(0);st.sim.forEach((o,k)=>I.set([o.sp,o.nat,o.tr.length,...o.tr.flat()],k*16))},simRes=e=>new Float64Array(e.memory.buffer,e.res(),8);
 const grid5=l=>{const g=(l-1)/4;return`${Math.floor(g)} 格${g%1?'半':''}`};
 const simSide=k=>{const o=st.sim[k],s=sp(o.sp),pool=o.mix?T.map((_,i)=>i):s[9],free=pool.filter(t=>!o.tr.some(x=>x[0]===t)),op=l=>l.map(t=>`<option value="${t}">${T[t][0]}</option>`).join(''),ns=NT.map((t,g)=>[t,[0,1,2,3].map(j=>g*4+j).filter(n=>o.mix||s[8].includes(n))]).filter(x=>x[1].length);
@@ -767,10 +767,10 @@ const op2=(t,cur)=>S.map((s,i)=>i+1).filter(i=>sp(i)[5]===t).map(i=>`<option val
 const drawSim=()=>{for(const k of[0,1])$('sim'+k).innerHTML=simSide(k);if(!run)simIdle()};
 // 改了設定就停掉正在打的那場，舊的勝率也不留
 const simEdit=(k,f)=>{const o=st.sim[k];f(o);if(!o.mix){const s=sp(o.sp),n=o.tr.length;o.tr=o.tr.filter(x=>s[9].includes(x[0]));if(!s[8].includes(o.nat))o.nat=s[8][0];if(o.tr.length<n)toast('已拿掉純種洗不到的特性')}save();run=0;pend++;$('simo').innerHTML='';drawSim()};
-// 招式特效：從遊戲畫面擷取，全部放在 fx.webp，[x, 寬, 高]
-let fxI=null;const FX={orb:[0,128,128],spike:[130,60,60],ring:[258,176,176],glow:[436,160,160],ice:[598,110,136],hit:[710,88,88]};
-const simFx=()=>new Promise(r=>{if(fxI)return r();const i=new Image();i.onload=()=>{fxI=i;r()};i.onerror=()=>r();i.src='img/fx.webp'});
-const fx=(x,n,X,Y,w,a=1,rot=0)=>{if(!fxI)return 0;const[l,W,H]=FX[n],h=w*H/W;x.save();x.globalAlpha=a;x.translate(X,Y);if(rot)x.rotate(rot);x.drawImage(fxI,l,0,W,H,-w/2,-h/2,w,h);x.restore();return 1};
+// 招式特效：從遊戲畫面擷取，全部放在 fx.webp，[x, 寬, 高, y]
+let fxI=null;const FX={orb:[0,128,128,0],spike:[130,60,60,0],ring:[258,176,176,0],glow:[436,160,160,0],ice:[598,110,136,0],hit:[710,88,88,0],dot:[800,23,23,0],drone:[830,31,42,0],gem:[865,42,34,0],gem2:[910,41,33,0],sword:[955,21,37,0],blade:[800,56,14,50],wave:[860,123,47,50],disc:[800,108,92,100],swirl:[0,241,242,180],tear:[245,196,373,180],cut:[445,150,315,180],chain:[600,78,244,180],beam:[0,511,60,565]};
+const simFx=()=>new Promise(r=>{if(fxI)return r();const i=new Image();i.onload=()=>{fxI=i;r()};i.onerror=()=>r();i.src='img/fx.webp?2'});
+const fx=(x,n,X,Y,w,a=1,rot=0)=>{if(!fxI)return 0;const[l,W,H,V]=FX[n],h=w*H/W;x.save();x.globalAlpha=a;x.translate(X,Y);if(rot)x.rotate(rot);x.drawImage(fxI,l,V,W,H,-w/2,-h/2,w,h);x.restore();return 1};
 let bgI=null;const simBg=()=>bgI||(bgI=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='img/arena.webp'}));
 // 對戰用的會動蘇摩，跟其他頁共用同一套骨架動作
 const actor=async i=>{const k=String(i);if(!(k in rigs))await rig(k);const o=rigs[k];if(!o){const im=new Image();im.src=HAS.has(sp(i)[2])?src(i):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(blob(i));await im.decode().catch(()=>{});return{cv:im,w:im.width||1,h:im.height||1}}
@@ -782,16 +782,59 @@ const body=(x,A,X,Y,R,flip,ice,dead,cold)=>{const h=R*2.9,w=h*A.w/A.h,q=Math.min
  if((cold||ice)&&A.w>1){const c=A.tc||(A.tc=document.createElement('canvas')),y=c.getContext('2d');c.width=A.w;c.height=A.h;y.drawImage(A.cv,0,0,A.w,A.h);y.globalCompositeOperation='source-atop';const g=y.createLinearGradient(0,0,0,A.h);g.addColorStop(0,'rgba(40,150,255,.12)');g.addColorStop(.75,'rgba(30,150,255,.72)');g.addColorStop(1,'rgba(120,225,255,.8)');y.fillStyle=g;y.fillRect(0,0,A.w,A.h);im=c}
  x.save();x.translate(X,Y);x.fillStyle='rgba(70,50,10,.2)';x.beginPath();x.ellipse(0,R*.95,R*.95,R*.26,0,0,7);x.fill();if(flip)x.scale(-1,1);x.globalAlpha=dead?.45:1;x.drawImage(im,-w*q/2,R*1.05-h*q,w*q,h*q);x.restore();if(ice)fx(x,'ice',X,Y-R*.25,R*2.7)};
 const simIdle=async()=>{const my=++pend,[b,A,B]=await Promise.all([simBg(),actor(st.sim[0].sp),actor(st.sim[1].sp)]);if(my!==pend||run||view()!=='sim')return;const x=cvx();x.clearRect(0,0,...SZ);if(b)x.drawImage(b,0,0,...SZ);label(x,'準備中',336,34,27,'#fff');body(x,A,215,320,34,1);body(x,B,455,320,34,0);label(x,SN[0],215,382,20,SC[0],'#fff');label(x,SN[1],455,382,20,SC[1],'#fff');hud(0,0,0,0,0);hud(1,0,0,0,0)};
-const ITEM=(x,[c,X,Y,r],t)=>{const s=c>=10?1:0,k=c%10,col=SC[s],id=st.sim[s].sp;
- if(k===5&&id===53&&fx(x,'orb',X,Y,r*2.3,.82+.18*Math.sin(t*9),t*.8))return;if(k===4&&id===30&&fx(x,'spike',X,Y-r*.35,r*3))return;if(k===1&&id===53&&fx(x,'hit',X,Y,Math.max(22,r*3)))return;
- x.save();x.fillStyle=x.strokeStyle=col;x.lineWidth=2.5;
- if(k===8){x.globalAlpha=.3;x.setLineDash([6,7]);x.beginPath();x.arc(X,Y,r,0,7);x.stroke()}
- else if(k===2){x.globalAlpha=.24;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.globalAlpha=.8;x.stroke()}
- else if(k===3){x.globalAlpha=.85;x.beginPath();for(let a=0;a<8;a++){const q=a*Math.PI/4,z=a%2?r*.38:r*.8;x.lineTo(X+Math.cos(q)*z,Y+Math.sin(q)*z)}x.closePath();x.fill()}
- else if(k===4||k===6){x.globalAlpha=.9;const z=k===6?14:r;x.beginPath();x.roundRect(X-z*.8,Y-z*.8,z*1.6,z*1.6,6);x.fill();x.strokeStyle='#fff';x.stroke()}
- else if(k===5){x.globalAlpha=.35;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.globalAlpha=.9;x.setLineDash([r,r*.6]);x.stroke()}
- else{x.globalAlpha=.95;x.beginPath();x.arc(X,Y,Math.max(4,r),0,7);x.fill();x.strokeStyle='#fff';x.stroke()}
+// 每種招式的顏色和樣子。有遊戲擷圖的用擷圖，沒有的依遊戲說明畫成單純的光效
+const SHUE='#5ec8ff #6fbf3a #f3b25a #7cc04a #35c3ea #ff6a1a #7fd66a #d9f27a #6ad1c4 #ffe14a #ff4b2e #ffb13a #7a4be0 #ffd93a #8fe6ff #fff3b0 #ffd36a #7fb4ff #ffc24a #ffd36a #ffcf5a #7b6cff #ffd36a #3a6cff #b98cff #ff5a4a #8a5be8 #8a5be8 #ffe02e #9a6bff #ffd84a #ff5a6e #ffe9a0 #bfe8a0 #4fb8ff #ffb0d0 #8fe0b0 #35c3ea #c79a5a #ff5a7a #6a3ab0 #ff8a2a #a8ecff #ffe14a #9a6bff #7fd6ff #8a2be2 #a8e6ff #b0e06a #ffffff #33ef66 #8a4be0 #7a5bff #ffb13a #6ad17a #6a3ab0 #b08a4a #b7a58a #3a2a5a #ff9ecb #ffe07a #a06ad0 #6a3ab0 #ffb53a #ff4bd0 #ffb0d0 #fff0a0 #7a2be2'.split(' ');
+const SLOOK={1:'b',7:'disc',8:'c',10:'z',15:'s',19:'o',20:'l',23:'sword',27:'l',31:'i',32:'c',33:'o',34:'dot',35:'b',37:'t',41:'h',43:'ice',44:'z',45:'c',48:'t',52:'h',56:'h',57:'g',59:'h',60:'p',62:'blade',63:'h',64:'i',65:'drone',66:'gem',4:'dot',2:'v',40:'v'};
+const fx_path=(x,p)=>{x.beginPath();p.forEach(([a,b])=>x.lineTo(a,b));x.closePath()},fx_star=(n,a,b)=>Array.from({length:n*2},(_,i)=>{const q=i*Math.PI/n,z=i%2?b:a;return[Math.cos(q)*z,Math.sin(q)*z]});
+// 一顆彈、一個環繞物或一個地雷。r 是半徑，q 是朝向
+const fx_bit=(x,id,X,Y,r,q,t,edge)=>{const k=SLOOK[id]||'o',c=SHUE[id-1];
+ if(k==='disc'&&fx(x,k,X,Y,78,1,q-1.57))return;if(k==='drone'&&fx(x,k,X,Y,24,1,q-1.57))return;if(k==='dot'&&fx(x,k,X,Y,Math.max(17,r*1.5)))return;if(k==='sword'&&fx(x,k,X,Y,20))return;
+ if(k==='gem'&&fx(x,Math.floor(q*7)%2?'gem':'gem2',X,Y,31,1,0))return;if(k==='ice'&&fx(x,k,X,Y,Math.max(26,r*2.4),1,q+1.57))return;if(k==='h'&&fx(x,'swirl',X,Y,Math.max(30,r*2.7),.95,t*3))return;
+ r=Math.max(9,r);if(id===44){x.save();x.globalAlpha=.16+.08*Math.sin(t*11);x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.globalAlpha=.9;x.strokeStyle='#fff6b0';x.lineWidth=2.5;x.lineJoin='round';for(let i=0;i<3;i++){const z=Math.floor(t*12)*1.7+i*2.1;x.beginPath();for(let j=0;j<5;j++){const w=r*j/4.4,v=z+(j%2?.28:-.2);x.lineTo(X+Math.cos(v)*w,Y+Math.sin(v)*w)}x.stroke()}x.restore();r=15}x.save();x.translate(X,Y);x.lineJoin='round';x.fillStyle=c;x.strokeStyle=edge;x.lineWidth=1.6;
+ if(k==='b'){x.globalAlpha=.5;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.globalAlpha=.95;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(-r*.35,-r*.35,r*.22,0,7);x.fill()}
+ else if(k==='g'||k==='i'){x.rotate(t*2);fx_path(x,k==='g'?fx_star(8,r,r*.72):fx_star(5,r*1.15,r*.5));x.fill();x.stroke();if(k==='g'){x.fillStyle='#fff';x.beginPath();x.arc(0,0,r*.3,0,7);x.fill()}}
+ else if(k==='t'){x.strokeStyle=c;x.lineCap='round';for(let i=0;i<4;i++){x.lineWidth=3.5;x.beginPath();x.ellipse(Math.sin(t*9+i)*2,r*(1-i*.62),r*(.35+i*.28),r*.26,0,0,7);x.stroke()}}
+ else if(k==='v'){fx_path(x,[[-r*.7,r*.6],[-r*.3,-r*1.1],[0,r*.1],[r*.35,-r*1.25],[r*.75,r*.6]]);x.fill();x.stroke()}
+ else{x.rotate(q);if(k==='z'){fx_path(x,[[r*1.7,0],[r*.1,-r*.8],[r*.25,-r*.15],[-r*1.6,-r*.25],[-r*.15,r*.8],[-r*.2,r*.15]])}
+  else if(k==='s'||k==='l'){const l=k==='l'?r*3:r*1.9,w=k==='l'?r*.38:r*.6;fx_path(x,[[l,0],[l*.25,-w],[-l*.8,0],[l*.25,w]])}
+  else if(k==='c'){x.beginPath();x.arc(0,0,r*1.3,-1.2,1.2);x.quadraticCurveTo(r*.35,0,r*1.3*Math.cos(-1.2),r*1.3*Math.sin(-1.2));x.closePath()}
+  else if(k==='p'){x.beginPath();x.ellipse(0,0,r*1.3,r*.65,0,0,7)}
+  else{const g=x.createRadialGradient(0,0,0,0,0,r*1.5);g.addColorStop(0,'#fff');g.addColorStop(.35,c);g.addColorStop(.7,c+'99');g.addColorStop(1,c+'00');x.fillStyle=g;x.beginPath();x.arc(0,0,r*1.5,0,7);x.fill();x.restore();return}
+  x.fill();x.stroke()}
  x.restore()};
+const fx_burst=(x,X,Y,r,u,c,n=10)=>{if(u<0||u>1)return;if(n&&u<.55)fx(x,'hit',X,Y,r*(1.1+u),1-u*1.8);x.save();x.translate(X,Y);x.globalAlpha=1-u*u;x.strokeStyle='#fff';x.lineWidth=9*(1-u)+2;x.beginPath();x.arc(0,0,r*(.25+.75*u),0,7);x.stroke();x.strokeStyle=c;x.lineWidth=5*(1-u)+1.5;x.stroke();x.fillStyle=c;x.globalAlpha=.32*(1-u);x.fill();x.globalAlpha=1-u;x.lineCap='round';x.lineWidth=4;for(let i=0;i<n;i++){const q=i*6.283/n+.3,a=r*(.35+.4*u),b=r*(.55+.45*u);x.beginPath();x.moveTo(Math.cos(q)*a,Math.sin(q)*a);x.lineTo(Math.cos(q)*b,Math.sin(q)*b);x.stroke()}x.restore()};
+const fx_bar=(x,X,Y,q,l,w,c,a)=>{x.save();x.translate(X,Y);x.rotate(q);x.globalAlpha=a;x.lineCap='round';for(const[k,z]of[[c+'55',2.4],[c,1.2],['#fff',.5]]){x.strokeStyle=k;x.lineWidth=w*z;x.beginPath();x.moveTo(0,0);x.lineTo(l,0);x.stroke()}x.restore()};
+// 出招前的紅色預告範圍
+const fx_warn=(x,X,Y,r,p,q,s)=>{x.save();x.translate(X,Y);x.rotate(q);x.lineWidth=2;x.strokeStyle='rgba(255,150,130,.8)';if(p<0){const L=-p*s,g=x.createLinearGradient(0,0,L,0);g.addColorStop(0,'rgba(235,70,50,.42)');g.addColorStop(.5,'rgba(235,70,50,.16)');g.addColorStop(1,'rgba(235,70,50,.42)');x.fillStyle=g;x.fillRect(0,-r,L,r*2);x.strokeRect(0,-r,L,r*2)}else{x.fillStyle='rgba(235,70,50,.24)';x.beginPath();x.arc(0,0,r,0,7);x.fill();x.stroke();x.fillStyle='rgba(235,70,50,.24)';x.beginPath();x.arc(0,0,r*Math.min(1,Math.max(0,p)),0,7);x.fill()}x.restore()};
+// 範圍招式出手後的樣子。g 是出手後幾秒，L 是長度，life 是招式總長
+const fx_blast=(x,id,X,Y,r,g,q,L,life)=>{const c=SHUE[id-1],T=life-.6;
+ if(id===5||id===38){const u=g/.6;if(u<1)fx(x,'wave',X+Math.cos(q)*L*(1-u),Y+Math.sin(q)*L*(1-u),r*2.3,Math.min(1,3-u*3),q+1.57);return}
+ if(id===26){if(g<.85)fx_bar(x,X,Y,q,L,r*.9*(.85+.15*Math.sin(g*50)),c,Math.min(1,(.85-g)*6));return}
+ if(id===16){const u=g/.6;fx(x,'beam',X,Y,r*4.8*Math.min(1,.4+u*4),Math.min(1,2-u*2),q+.75);return}
+ if(id===68){if(g<1.2)fx(x,'cut',X,Y,r*1.7,Math.min(1,g*8)*.95);else{fx(x,'tear',X,Y,r*2.1*(1+Math.max(0,.12-(g-1.2))),Math.min(1,(life-g)*4));fx_burst(x,X,Y,r*1.4,(g-1.2)/.3,'#ffffff',14)}return}
+ if(id===11){for(let k=0;k<4;k++)fx_burst(x,X,Y,r,(g-k*.3)/.42,k%2?'#ffb02e':c,12);return}
+ if(id===42){for(let k=0;k<5;k++){const z=k*2.4;fx_burst(x,X+Math.cos(z)*r*.45,Y+Math.sin(z)*r*.45,r*.62,(g-.4*(k+1))/.38,k%2?'#ffd23a':c,9)}if(g<2.1){x.save();x.globalAlpha=.5;x.strokeStyle=c;x.lineWidth=2.5;x.setLineDash([9,7]);x.beginPath();x.arc(X,Y,r,g,g+6.283);x.stroke();x.restore()}return}
+ if(id===22){const u=Math.min(1,g/T),d=r*(1.35-1.15*u*u*u);x.save();x.translate(X,Y);x.globalAlpha=Math.min(1,(life-g)*3);for(const m of[-1,1]){x.fillStyle=c;x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.roundRect(m*d-r*.17,-r*.8,r*.34,r*1.6,8);x.fill();x.stroke()}x.restore();fx_burst(x,X,Y,r,(g-T)/.4,c);return}
+ if(id===24){if(g<T)fx(x,'swirl',X,Y,r*2.4*(1-.35*g/T),.9,g*5);fx_burst(x,X,Y,r,(g-T)/.45,c,12);return}
+ fx_burst(x,X,Y,r,g/.5,c,14);fx_burst(x,X,Y,r*.7,(g-.12)/.45,'#ffe9a0',0)};
+// 近身招式：從自己身上揮出去
+const fx_swing=(x,id,X,Y,r,g,q)=>{const c=SHUE[id-1],u=g/.45,a=Math.min(1,2-u*2);if(u>1)return;
+ if(id===51){fx(x,'chain',X+Math.cos(q)*r*.5,Y+Math.sin(q)*r*.5,r*.42,a,q+1.57);return}
+ x.save();x.translate(X,Y);x.rotate(q);x.globalAlpha=a;x.fillStyle=c;x.strokeStyle='#fff';x.lineWidth=2;
+ if(id===14){for(const m of[-5,5]){fx_path(x,[[r*1.1,m*.4],[r*.5,m-5],[r*.1,m],[r*.5,m+5]]);x.fill();x.stroke()}}
+ else if(id===6){x.restore();const k=Math.floor(g*14)%2?-.35:.35;fx(x,'hit',X+Math.cos(q+k)*r*.75,Y+Math.sin(q+k)*r*.75,r*.95,a);x.save();x.globalAlpha=a*.8;x.strokeStyle=c;x.lineWidth=6;x.beginPath();x.arc(X+Math.cos(q+k)*r*.75,Y+Math.sin(q+k)*r*.75,r*.3*(.5+u),0,7);x.stroke()}
+ else{const w=id===67?1.5:.85,n=id===9?3:1,m=-w+2*w*Math.min(1,u*1.8);for(let i=0;i<n;i++){const z=r*(1-i*.17),h=n>1?r*.08:r*.24;x.beginPath();x.arc(0,0,z,-w,m);x.arc(-h,0,z-h*.35,m,-w,true);x.closePath();x.fill();x.stroke()}}
+ x.restore()};
+const ITEM=(x,[c,X,Y,r,p,q],t,nx,P,s)=>{const d=c>=20?1:0,k=c%20,id=st.sim[d].sp,h=SHUE[id-1],edge='rgba(45,28,12,.8)';
+ if(k===10)return fx_warn(x,X,Y,r,p,q,s);if(k===11)return fx_blast(x,id,X,Y,r,p,q,nx[1]*s,nx[2]);if(k===12)return fx_swing(x,id,...P[d],r,p,q);
+ if(k===2)return fx(x,'swirl',X,Y,r*2.5,.95,t*2.2);
+ if(k===9)return q===0&&nx&&r===0?(z=>fx_bar(x,X-Math.cos(z)*24,Y-Math.sin(z)*24,z,Math.hypot(nx[1]-X,nx[2]-Y)+48,id===29?2.6:4,h,.95))(Math.atan2(nx[2]-Y,nx[1]-X)):0;
+ if(k===3)return fx_bit(x,id,X,Y,r,0,id===57?t:0,edge);
+ if(k===4){if(id===30&&fx(x,'spike',X,Y-r*.35,r*3))return;x.save();x.translate(X,Y);x.fillStyle='rgba(70,50,10,.22)';x.beginPath();x.ellipse(0,r*.7,r*1.05,r*.3,0,0,7);x.fill();x.lineJoin='round';x.fillStyle=h;x.strokeStyle='#5a4326';x.lineWidth=2.5;fx_path(x,[[-r,r*.1],[-r*.6,r*.75],[r*.6,r*.8],[r,r*.1],[r*.55,-r*.35],[-r*.5,-r*.4]]);x.fill();x.stroke();x.fillStyle=id===39?'#8fcb58':'#d8cbb4';fx_path(x,[[-r,r*.1],[-r*.5,-r*.4],[r*.55,-r*.35],[r,r*.1],[r*.3,r*.28],[-r*.4,r*.25]]);x.fill();x.stroke();x.restore();return}
+ if(k===6){if(id===33&&fx(x,'sword',X,Y,30))return;return fx_bit(x,id,X,Y,15,0,t,edge)}
+ if(k===5&&id===53&&fx(x,'orb',X,Y,r*2.3,.82+.18*Math.sin(t*9),t*.8))return;if(k===1&&id===53&&fx(x,'hit',X,Y,Math.max(22,r*3)))return;
+ if(k===7&&id===62){const[a,b]=P[d],l=Math.hypot(X-a,Y-b)*1.15;for(const m of[0,Math.PI])fx(x,'blade',a+Math.cos(p+m)*l*.75,b+Math.sin(p+m)*l*.75,l*.95,1,p+m+Math.PI);return}
+ fx_bit(x,id,X,Y,k===7&&SLOOK[id]==='t'?r*.8:r,k===7?q:p,t,edge)};
 const simPlay=async()=>{const my=run=++pend,go1=$('simg');go1.disabled=true;$('simo').innerHTML='';let e,b,A;
  try{[e,b,,...A]=await Promise.all([simLoad(),simBg(),simFx(),actor(st.sim[0].sp),actor(st.sim[1].sp)])}catch{go1.disabled=false;run=0;return toast('模擬程式下載失敗，檢查網路後再試一次')}
  go1.disabled=false;if(run!==my)return;simSet(e);const n=e.play(rnd(10),rnd(1e5)),R=[...simRes(e)],B=new Float32Array(e.memory.buffer,e.buf(),n).slice(),F=[];for(let p=0;p<n;p+=B[p])F.push(p);
@@ -801,10 +844,13 @@ const simPlay=async()=>{const my=run=++pend,go1=$('simg');go1.disabled=true;$('s
  const frame=ts=>{if(run!==my)return;if(view()!=='sim'){run=0;return}const dt=last?Math.min(.08,(ts-last)/1000):0;last=ts;t+=dt*sp1;while(i<F.length-1&&B[F[i+1]+1]<=t)i++;const p=F[i],q=F[Math.min(F.length-1,i+1)],u=q>p?Math.max(0,Math.min(1,(t-B[p+1])/Math.max(.001,B[q+1]-B[p+1]))):0,x=cvx(),P=[0,1].map(k=>{const a=p+2+k*12,c=q+2+k*12;return px(B[a]+(B[c]-B[a])*u,B[a+1]+(B[c+1]-B[a+1])*u)});
   for(;seen<=i;seen++){const c=F[seen]+26;for(let k=0;k<B[c];k++){const a=B[c+1+k*3];pops.push([t,1-a,Math.round(B[c+2+k*3]),B[c+3+k*3]>1.6,P[1-a][0]+(Math.random()-.5)*50,P[1-a][1]])}}
   x.clearRect(0,0,...SZ);if(b)x.drawImage(b,0,0,...SZ);label(x,`第 ${Math.min(t,R[7]).toFixed(1)} 秒`,336,34,27,'#fff');
-  const c=p+27+B[p+26]*3;for(let k=0;k<B[c];k++){const a=c+1+k*4,[X,Y]=px(B[a+1],B[a+2]);ITEM(x,[B[a],X,Y,B[a+3]*s],t)}
-  for(const k of P[0][1]<P[1][1]?[0,1]:[1,0]){const a=p+2+k*12,[X,Y]=P[k],r=R[2+k]*s,ice=B[a+6]>0,dead=B[a+3]<=0,slp=B[a+8]>0;if(A[k].o&&!ice&&!dead&&!slp&&!CALM)draw(A[k],t*1.5+k);if(B[a+11]&128&&!dead)fx(x,'glow',X,Y-r*.2,r*3.6,.85+.15*Math.sin(t*12));body(x,A[k],X,Y,r,B[a+2]>0,ice,dead,B[a+7]>0&&!dead);
+  const c=p+27+B[p+26]*3;const its=[];for(let k=0;k<B[c];k++){const a=c+1+k*6,z=B[a]%20,[X,Y]=z===13?[B[a+1],B[a+2]]:px(B[a+1],B[a+2]);its.push([B[a],X,Y,z===9?B[a+3]:B[a+3]*s,B[a+4],B[a+5]])}
+  // 地上的東西先畫，飛行物和揮擊蓋在蘇摩上面
+  const lay=o=>its.forEach((e,k)=>{const z=e[0]%20,id=st.sim[e[0]>=20?1:0].sp,up=z===1||z===5||z===7||z===12||z===11&&(id===16||id===68||id===5||id===38);if(z!==13&&up===o)ITEM(x,e,t,its[k+1],P,s)});lay(false);
+  for(const k of P[0][1]<P[1][1]?[0,1]:[1,0]){const a=p+2+k*12,[X,Y]=P[k],r=R[2+k]*s,ice=B[a+6]>0,dead=B[a+3]<=0,slp=B[a+8]>0;if(A[k].o&&!ice&&!dead&&!slp&&!CALM)draw(A[k],t*1.5+k);if(B[a+11]&128&&!dead)fx(x,'glow',X,Y-r*.2,r*3.6,.85+.15*Math.sin(t*12));if(B[a+9]===2&&!dead&&q>p){const[z,w]=px(B[q+2+k*12],B[q+3+k*12]),[z0,w0]=px(B[a],B[a+1]),v=Math.atan2(w-w0,z-z0);x.save();x.translate(X,Y);x.rotate(v);x.lineCap='round';for(const[o,l,n]of[[-.6,2.2,5],[0,3,8],[.6,2.4,5]]){const g=x.createLinearGradient(-r*l,0,0,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.95)');x.strokeStyle=g;x.lineWidth=n;x.beginPath();x.moveTo(-r*l,o*r);x.lineTo(-r*.3,o*r);x.stroke()}x.restore()}body(x,A[k],X,Y,r,B[a+2]>0,ice,dead,B[a+7]>0&&!dead);
    if(B[a+5]>0){fx(x,'ring',X,Y-r*.2,r*3.5)}label(x,SN[k],X,Y+r*1.5,18,SC[k],'#fff');
-   const f=B[a+11],tg=dead?'倒下':ice?'冰封':slp?'睡著':f&64?'蓄力完成':B[a+7]?`凍傷 ${B[a+7]}`:f&2?'燃燒':f&1?'中毒':f&4?'流血':f&8?'傷口':f&16?'寄生':f&32?'感染':'';if(tg)label(x,tg,X,Y-r*2.25,18,'#17322f','#fff');hud(k,B[a+3],R[4+k],B[a+5],B[a+4])}
+   const f=B[a+11],tg=dead?'倒下':ice?'冰封':slp?'睡著':B[a+9]===1?'引導中':f&64?'蓄力完成':B[a+7]?`凍傷 ${B[a+7]}`:f&2?'燃燒':f&1?'中毒':f&4?'流血':f&8?'傷口':f&16?'寄生':f&32?'感染':'';if(tg)label(x,tg,X,Y-r*2.25,18,'#17322f','#fff');hud(k,B[a+3],R[4+k],B[a+5],B[a+4])}
+  lay(true);
   for(const g of pops){const a=(t-g[0])/sp1**.5;if(a>.9)continue;if(a<.3)fx(x,'hit',g[4],g[5]-8,(g[3]?70:44)*(.6+a*2),1-a*3);x.save();x.globalAlpha=Math.min(1,1.8-a*2);label(x,'-'+g[2],g[4],g[5]-60-a*40,g[3]?34:23,g[3]?'#d2281e':'#6b5a2a','#fff');x.restore()}
   if(t>R[7]+.6)return end();requestAnimationFrame(frame)};
  const y=$('simc').getBoundingClientRect();if(y.top<60||y.bottom>innerHeight)$('sims').scrollIntoView({block:'start',behavior:CALM?'instant':'smooth'});requestAnimationFrame(frame)};
