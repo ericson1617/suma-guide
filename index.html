@@ -495,7 +495,7 @@ const TIER=[
 ['T4','較弱',[
 ['感染吸血',[51,68,63],[6,26,23],'純種就能養，打護盾隊很穩。','派傷害最高的先打，不要拖時間。','leech'],
 ['護盾耐打',[40,39,35],[45,19,42],'撐得久，但傷害太低，常常拖到最後還是輸。','照平常的順序打就好。']]]];
-const LOG=[['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+const LOG=[['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -764,6 +764,10 @@ const op2=(t,cur)=>S.map((s,i)=>i+1).filter(i=>sp(i)[5]===t).map(i=>`<option val
 const drawSim=()=>{for(const k of[0,1])$('sim'+k).innerHTML=simSide(k);if(!run)simIdle()};
 // 改了設定就停掉正在打的那場，舊的勝率也不留
 const simEdit=(k,f)=>{const o=st.sim[k];f(o);if(!o.mix){const s=sp(o.sp),n=o.tr.length;o.tr=o.tr.filter(x=>s[9].includes(x[0]));if(!s[8].includes(o.nat))o.nat=s[8][0];if(o.tr.length<n)toast('已拿掉純種洗不到的特性')}save();run=0;pend++;$('simo').innerHTML='';drawSim()};
+// 招式特效：從遊戲畫面擷取，全部放在 fx.webp，[x, 寬, 高]
+let fxI=null;const FX={orb:[0,128,128],spike:[130,60,60],ring:[258,176,176],glow:[436,160,160],ice:[598,110,136],hit:[710,88,88]};
+const simFx=()=>new Promise(r=>{if(fxI)return r();const i=new Image();i.onload=()=>{fxI=i;r()};i.onerror=()=>r();i.src='img/fx.webp'});
+const fx=(x,n,X,Y,w,a=1,rot=0)=>{if(!fxI)return 0;const[l,W,H]=FX[n],h=w*H/W;x.save();x.globalAlpha=a;x.translate(X,Y);if(rot)x.rotate(rot);x.drawImage(fxI,l,0,W,H,-w/2,-h/2,w,h);x.restore();return 1};
 let bgI=null;const simBg=()=>bgI||(bgI=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='img/arena.webp'}));
 // 對戰用的會動蘇摩，跟其他頁共用同一套骨架動作
 const actor=async i=>{const k=String(i);if(!(k in rigs))await rig(k);const o=rigs[k];if(!o){const im=new Image();im.src=HAS.has(sp(i)[2])?src(i):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(blob(i));await im.decode().catch(()=>{});return{cv:im,w:im.width||1,h:im.height||1}}
@@ -771,9 +775,13 @@ const actor=async i=>{const k=String(i);if(!(k in rigs))await rig(k);const o=rig
 const cvx=()=>{const c=$('simc'),z=Math.min(2,devicePixelRatio||1),w=Math.round(Math.min(SZ[0],c.clientWidth||SZ[0])*z);if(c.width!==w){c.width=w;c.height=Math.round(w*SZ[1]/SZ[0])}const x=c.getContext('2d');x.setTransform(w/SZ[0],0,0,w/SZ[0],0,0);return x};
 const label=(x,s,X,Y,z,col,o)=>{x.font=`800 ${z}px "Chiron GoRound TC",sans-serif`;x.textAlign='center';x.textBaseline='middle';if(o){x.lineWidth=z/6;x.lineJoin='round';x.strokeStyle=o;x.strokeText(s,X,Y)}x.fillStyle=col;x.fillText(s,X,Y)};
 const hud=(k,h,m,sh,p)=>{const n=$('hp'+k);n.querySelector('b').textContent=nm(st.sim[k].sp);n.querySelector('span').textContent=m?`${Math.ceil(h)}/${Math.round(m)}`:'';const[a,b]=n.querySelectorAll('i>i');a.style.width=(m?Math.max(0,h-p)/m*100:100)+'%';b.style.width=(m?Math.min(h,p)/m*100:0)+'%'};
-const body=(x,A,X,Y,R,flip,ice,dead)=>{const h=R*2.9,w=h*A.w/A.h,q=Math.min(1,R*3.6/w);x.save();x.translate(X,Y);x.fillStyle='rgba(70,50,10,.2)';x.beginPath();x.ellipse(0,R*.95,R*.95,R*.26,0,0,7);x.fill();if(flip)x.scale(-1,1);x.globalAlpha=dead?.45:1;if(ice)x.filter='saturate(.35) hue-rotate(150deg) brightness(1.15)';x.drawImage(A.cv,-w*q/2,R*1.05-h*q,w*q,h*q);x.restore();if(ice){x.save();x.fillStyle='rgba(120,205,255,.42)';x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=2;x.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3+.5;x.lineTo(X+Math.cos(a)*R*1.35,Y-R*.25+Math.sin(a)*R*1.4)}x.closePath();x.fill();x.stroke();x.restore()}};
+const body=(x,A,X,Y,R,flip,ice,dead,cold)=>{const h=R*2.9,w=h*A.w/A.h,q=Math.min(1,R*3.6/w);let im=A.cv;
+ if((cold||ice)&&A.w>1){const c=A.tc||(A.tc=document.createElement('canvas')),y=c.getContext('2d');c.width=A.w;c.height=A.h;y.drawImage(A.cv,0,0,A.w,A.h);y.globalCompositeOperation='source-atop';const g=y.createLinearGradient(0,0,0,A.h);g.addColorStop(0,'rgba(40,150,255,.12)');g.addColorStop(.75,'rgba(30,150,255,.72)');g.addColorStop(1,'rgba(120,225,255,.8)');y.fillStyle=g;y.fillRect(0,0,A.w,A.h);im=c}
+ x.save();x.translate(X,Y);x.fillStyle='rgba(70,50,10,.2)';x.beginPath();x.ellipse(0,R*.95,R*.95,R*.26,0,0,7);x.fill();if(flip)x.scale(-1,1);x.globalAlpha=dead?.45:1;x.drawImage(im,-w*q/2,R*1.05-h*q,w*q,h*q);x.restore();if(ice)fx(x,'ice',X,Y-R*.25,R*2.7)};
 const simIdle=async()=>{const my=++pend,[b,A,B]=await Promise.all([simBg(),actor(st.sim[0].sp),actor(st.sim[1].sp)]);if(my!==pend||run||view()!=='sim')return;const x=cvx();x.clearRect(0,0,...SZ);if(b)x.drawImage(b,0,0,...SZ);label(x,'準備中',336,34,27,'#fff');body(x,A,215,320,34,1);body(x,B,455,320,34,0);label(x,SN[0],215,382,20,SC[0],'#fff');label(x,SN[1],455,382,20,SC[1],'#fff');hud(0,0,0,0,0);hud(1,0,0,0,0)};
-const ITEM=(x,[c,X,Y,r])=>{const s=c>=10?1:0,k=c%10,col=SC[s];x.save();x.fillStyle=x.strokeStyle=col;x.lineWidth=2.5;
+const ITEM=(x,[c,X,Y,r],t)=>{const s=c>=10?1:0,k=c%10,col=SC[s],id=st.sim[s].sp;
+ if(k===5&&id===53&&fx(x,'orb',X,Y,r*2.3,.82+.18*Math.sin(t*9),t*.8))return;if(k===4&&id===30&&fx(x,'spike',X,Y-r*.35,r*3))return;if(k===1&&id===53&&fx(x,'hit',X,Y,Math.max(22,r*3)))return;
+ x.save();x.fillStyle=x.strokeStyle=col;x.lineWidth=2.5;
  if(k===8){x.globalAlpha=.3;x.setLineDash([6,7]);x.beginPath();x.arc(X,Y,r,0,7);x.stroke()}
  else if(k===2){x.globalAlpha=.24;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.globalAlpha=.8;x.stroke()}
  else if(k===3){x.globalAlpha=.85;x.beginPath();for(let a=0;a<8;a++){const q=a*Math.PI/4,z=a%2?r*.38:r*.8;x.lineTo(X+Math.cos(q)*z,Y+Math.sin(q)*z)}x.closePath();x.fill()}
@@ -782,7 +790,7 @@ const ITEM=(x,[c,X,Y,r])=>{const s=c>=10?1:0,k=c%10,col=SC[s];x.save();x.fillSty
  else{x.globalAlpha=.95;x.beginPath();x.arc(X,Y,Math.max(4,r),0,7);x.fill();x.strokeStyle='#fff';x.stroke()}
  x.restore()};
 const simPlay=async()=>{const my=run=++pend,go1=$('simg');go1.disabled=true;$('simo').innerHTML='';let e,b,A;
- try{[e,b,...A]=await Promise.all([simLoad(),simBg(),actor(st.sim[0].sp),actor(st.sim[1].sp)])}catch{go1.disabled=false;run=0;return toast('模擬程式下載失敗，檢查網路後再試一次')}
+ try{[e,b,,...A]=await Promise.all([simLoad(),simBg(),simFx(),actor(st.sim[0].sp),actor(st.sim[1].sp)])}catch{go1.disabled=false;run=0;return toast('模擬程式下載失敗，檢查網路後再試一次')}
  go1.disabled=false;if(run!==my)return;simSet(e);const n=e.play(rnd(10),rnd(1e5)),R=[...simRes(e)],B=new Float32Array(e.memory.buffer,e.buf(),n).slice(),F=[];for(let p=0;p<n;p+=B[p])F.push(p);
  const[W,H]=R,s=Math.min(400/W,370/H),px=(X,Y)=>[336+(X-W/2)*s,300+(Y-H/2)*s],sum=[0,0],top=[0,0],pops=[];let seen=0,t=0,last=0,i=0;go1.textContent='重打一場';
  F.forEach(p=>{const c=p+26,m=B[c];for(let k=0;k<m;k++){const a=B[c+1+k*3],d=B[c+2+k*3];sum[a]+=d;top[a]=Math.max(top[a],d)}});
@@ -790,11 +798,11 @@ const simPlay=async()=>{const my=run=++pend,go1=$('simg');go1.disabled=true;$('s
  const frame=ts=>{if(run!==my)return;if(view()!=='sim'){run=0;return}const dt=last?Math.min(.08,(ts-last)/1000):0;last=ts;t+=dt*sp1;while(i<F.length-1&&B[F[i+1]+1]<=t)i++;const p=F[i],q=F[Math.min(F.length-1,i+1)],u=q>p?Math.max(0,Math.min(1,(t-B[p+1])/Math.max(.001,B[q+1]-B[p+1]))):0,x=cvx(),P=[0,1].map(k=>{const a=p+2+k*12,c=q+2+k*12;return px(B[a]+(B[c]-B[a])*u,B[a+1]+(B[c+1]-B[a+1])*u)});
   for(;seen<=i;seen++){const c=F[seen]+26;for(let k=0;k<B[c];k++){const a=B[c+1+k*3];pops.push([t,1-a,Math.round(B[c+2+k*3]),B[c+3+k*3]>1.6,P[1-a][0]+(Math.random()-.5)*50,P[1-a][1]])}}
   x.clearRect(0,0,...SZ);if(b)x.drawImage(b,0,0,...SZ);label(x,`第 ${Math.min(t,R[7]).toFixed(1)} 秒`,336,34,27,'#fff');
-  const c=p+27+B[p+26]*3;for(let k=0;k<B[c];k++){const a=c+1+k*4,[X,Y]=px(B[a+1],B[a+2]);ITEM(x,[B[a],X,Y,B[a+3]*s])}
-  for(const k of P[0][1]<P[1][1]?[0,1]:[1,0]){const a=p+2+k*12,[X,Y]=P[k],r=R[2+k]*s,ice=B[a+6]>0,dead=B[a+3]<=0,slp=B[a+8]>0;if(A[k].o&&!ice&&!dead&&!slp&&!CALM)draw(A[k],t*1.5+k);body(x,A[k],X,Y,r,B[a+2]>0,ice,dead);
-   if(B[a+5]>0){x.save();x.globalAlpha=.75;x.strokeStyle='#ffe28a';x.lineWidth=4;x.beginPath();x.arc(X,Y-r*.2,r*1.5,0,7);x.stroke();x.restore()}label(x,SN[k],X,Y+r*1.5,18,SC[k],'#fff');
+  const c=p+27+B[p+26]*3;for(let k=0;k<B[c];k++){const a=c+1+k*4,[X,Y]=px(B[a+1],B[a+2]);ITEM(x,[B[a],X,Y,B[a+3]*s],t)}
+  for(const k of P[0][1]<P[1][1]?[0,1]:[1,0]){const a=p+2+k*12,[X,Y]=P[k],r=R[2+k]*s,ice=B[a+6]>0,dead=B[a+3]<=0,slp=B[a+8]>0;if(A[k].o&&!ice&&!dead&&!slp&&!CALM)draw(A[k],t*1.5+k);if(B[a+11]&128&&!dead)fx(x,'glow',X,Y-r*.2,r*3.6,.85+.15*Math.sin(t*12));body(x,A[k],X,Y,r,B[a+2]>0,ice,dead,B[a+7]>0&&!dead);
+   if(B[a+5]>0){fx(x,'ring',X,Y-r*.2,r*3.5)}label(x,SN[k],X,Y+r*1.5,18,SC[k],'#fff');
    const f=B[a+11],tg=dead?'倒下':ice?'冰封':slp?'睡著':f&64?'蓄力完成':B[a+7]?`凍傷 ${B[a+7]}`:f&2?'燃燒':f&1?'中毒':f&4?'流血':f&8?'傷口':f&16?'寄生':f&32?'感染':'';if(tg)label(x,tg,X,Y-r*2.25,18,'#17322f','#fff');hud(k,B[a+3],R[4+k],B[a+5],B[a+4])}
-  for(const g of pops){const a=(t-g[0])/sp1**.5;if(a>.9)continue;x.save();x.globalAlpha=Math.min(1,1.8-a*2);label(x,'-'+g[2],g[4],g[5]-60-a*40,g[3]?34:23,g[3]?'#d2281e':'#6b5a2a','#fff');x.restore()}
+  for(const g of pops){const a=(t-g[0])/sp1**.5;if(a>.9)continue;if(a<.3)fx(x,'hit',g[4],g[5]-8,(g[3]?70:44)*(.6+a*2),1-a*3);x.save();x.globalAlpha=Math.min(1,1.8-a*2);label(x,'-'+g[2],g[4],g[5]-60-a*40,g[3]?34:23,g[3]?'#d2281e':'#6b5a2a','#fff');x.restore()}
   if(t>R[7]+.6)return end();requestAnimationFrame(frame)};
  const y=$('simc').getBoundingClientRect();if(y.top<60||y.bottom>innerHeight)$('sims').scrollIntoView({block:'start',behavior:CALM?'instant':'smooth'});requestAnimationFrame(frame)};
 // 十種場地各打 32 場，左右輪流換邊，再依可信程度加權
