@@ -323,6 +323,10 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 .rd{color:light-dark(#c4261d,#ff7d70)}.pk{color:light-dark(#c22a78,#ff8cc6)}.dfs{margin-top:12px;display:grid;gap:8px}.dfs p>b{margin-right:10px}@media(min-width:760px){.dfs{grid-template-columns:1fr 1fr}}
 .sg dl{margin:4px 0 0}.sg dl>div{padding:10px 0;border-top:1px solid var(--line)}.sg dt{font-weight:800}.sg dd{margin:2px 0 0;line-height:1.75}.v3n{font-variant-numeric:tabular-nums}.v3n i{font-style:normal;color:var(--soft);font-weight:500;margin:0 2px}.sln{margin-top:6px;line-height:1.75}
 @media(min-width:760px){.sg dl>div{display:grid;grid-template-columns:150px 1fr;gap:14px}.sg dd{margin:0}#dmg,#seer,#vals,#caps,#nats{scroll-margin-top:92px}}
+.dm0 b,.dm1 b,.dm2 .gw{font-size:20px;line-height:1.2}.dm2 .gw{display:inline-grid;place-items:center;min-width:44px;min-height:36px;text-decoration:none;color:var(--soft);font-weight:800}
+.gw{cursor:help;color:var(--teal);font-weight:700;text-decoration:underline dotted 1.5px;text-underline-offset:4px;border-radius:4px;-webkit-tap-highlight-color:transparent}.rd .gw,.pk .gw{color:inherit;font-weight:inherit}.gw.on{background:light-dark(#ffe9a8,#4a4212)}
+#gpop{position:fixed;inset:auto;margin:0;z-index:70;width:max-content;max-width:min(300px,calc(100vw - 20px));padding:10px 14px 11px;border:2px solid var(--gold);border-radius:16px;background:light-dark(#17322f,#081a19);color:#f3faf4;font-size:15px;line-height:1.6;box-shadow:0 8px 24px rgba(8,30,28,.28);pointer-events:none;visibility:hidden}#gpop.on{visibility:visible}#gpop b{color:var(--gold)}#gpop small{display:block;font-size:13px;color:#a9c9c0;margin-top:2px}
+.gw.gc{color:inherit;text-decoration:none;font-weight:inherit;border-radius:99px}.t.gw.gc.on{background:var(--gold);color:var(--goldi)}.t.g.gc,.t.b.gc,.t.p.gc{color:var(--chip)}
 </style>
 </head>
 <body>
@@ -405,12 +409,13 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <section id="nats"><h2>性格一覽</h2><p class="lead">點一項數值，40 種性格就會從高排到低。數字是遊戲裡的格數，最高 4 格半。</p><div class="box natb"><table class="nat"><thead><tr id="nath"></tr></thead><tbody id="nat"></tbody></table></div></section>
 <section id="caps"><h2>能力上限</h2><p class="lead">五項能力最高都是 5 格。性格最高給到 4 格半，所以再疊特性，最多只能多半格。</p><div class="box natb vt"><table class="nat"><thead><tr><th scope="col">格數</th><th scope="col">攻擊</th><th scope="col">減傷</th><th scope="col">生命</th><th scope="col">暴擊</th><th scope="col">速度</th></tr></thead><tbody id="capt"></tbody></table></div><p class="note" style="margin-top:10px">暴擊那一欄上面是機率，下面是傷害倍數。機率到 4 格半就是最高的 20%。性格已經有 4 格半的能力，不必再帶同一項的加成特性，拿去補 2 到 3 格的能力比較划算。</p></section>
 <section id="vals"><h2>特性數值</h2><p class="lead">同一條特性的綠、藍、粉三個等級差多少，可以直接對照。</p><div class="box natb vt"><table class="nat v4"><thead><tr><th scope="col">特性</th><th scope="col">I 級</th><th scope="col">II 級</th><th scope="col">III 級</th></tr></thead><tbody id="valt"></tbody></table></div></section>
-<section id="dmg"><h2>傷害判定</h2><p class="lead">先分清楚紅傷和粉傷，就知道老頑摩和反傷甲擋得住什麼。</p><div class="box dfs"><p><b class="rd">紅傷</b>攻擊打中的傷害。</p><p><b class="pk">粉傷</b>中毒、燃燒這類效果扣的血。</p><p><b>真實傷害</b>無法減免的傷害，蘇摩的特性裡沒有這一種。</p><p><b>減傷</b>防禦越高，受到的紅傷越低。屏障會減少下一次紅傷。</p></div><div class="box natb vt"><table class="nat v3"><thead><tr><th scope="col">傷害種類</th><th scope="col">老頑摩<small>會分攤嗎</small></th><th scope="col">反傷甲<small>會反彈嗎</small></th></tr></thead><tbody id="dmgt"></tbody></table></div><p class="note" style="margin-top:10px">反傷甲每 3 秒最多彈一次。和老頑摩一起帶時，彈回去的傷害會變少。</p></section>
+<section id="dmg"><h2>傷害判定</h2><p class="lead">先分清楚紅傷和粉傷，就知道老頑摩和反傷甲擋得住什麼。</p><div class="box dfs"><p><b class="rd">紅傷</b>攻擊打中的傷害。</p><p><b class="pk">粉傷</b>中毒、燃燒這類效果扣的血。</p><p><b>真實傷害</b>無法減免的傷害，蘇摩的特性裡沒有這一種。</p><p><b>減傷</b>防禦越高，受到的紅傷越低。屏障會減少下一次紅傷。</p></div><div class="box natb vt"><table class="nat v3"><thead><tr><th scope="col">傷害種類</th><th scope="col">老頑摩<small>會分攤嗎</small></th><th scope="col">反傷甲<small>會反彈嗎</small></th></tr></thead><tbody id="dmgt"></tbody></table></div><p class="note" style="margin-top:10px">○ 會　✕ 不會　？ 測試中</p><p class="note">反傷甲每 3 秒最多彈一次。和老頑摩一起帶時，彈回去的傷害會變少。</p></section>
 <section id="seer"><h2>特性效果詳解</h2><p class="lead">三個數字依序是 I、II、III 級。</p><div id="seerl" style="margin-top:12px"></div></section>
 </div>
 </main>
 <section class="chan" aria-label="頻道介紹"><div class="w"><div class="tx"><h2>軟Q的阿光</h2><p>想看更多蘇摩和《賽爾號：巔峰之戰》的影片，歡迎到 YouTube 頻道找我。</p><a class="btn" href="https://www.youtube.com/@ericson1617" target="_blank" rel="noopener">到 YouTube 看影片</a></div><img src="img/aguang.webp" alt="軟Q的阿光，綠色頭髮、黃色圍巾，頭上趴著一隻白貓" loading="lazy" width="500" height="525"></div></section>
 <footer><div class="w"><p>玩家自製的非官方攻略，不營利。《賽爾號：巔峰之戰》與蘇摩的角色、圖片版權屬原權利人所有。</p><p>配方整理自玩家圖鑑。打法建議來自電腦試算，遊戲更新後可能改變。</p></div></footer>
+<div id="gpop" role="tooltip" popover="manual"></div>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
 <dialog id="vdlg" class="vd" aria-label="網站介紹影片"></dialog>
 <aside class="tip" id="tip" aria-label="網站介紹" hidden></aside>
@@ -488,8 +493,8 @@ const VAL=[
 ['有條件才加的能力','條件成立時加的格數',[[38,'暴擊','+0.25','+0.75','+1.25'],[39,'暴擊','+0.25','+0.75','+1.25'],[40,'暴擊','+0.25','+0.75','+1.25'],[41,'暴擊','+0.25','+0.75','+1.25'],[34,'速度','+0.25','+0.75','+1.25'],[35,'速度','+0.25','+0.75','+1.25'],[36,'速度','+0.25','+0.75','+1.25'],[37,'速度','+0.25','+0.75','+1.25']]],
 ['加傷害','符合條件時多出的傷害',[[24,'每種負面狀態','+15%','+25%','+40%'],[27,'對手凍傷時','+30%','+60%','+90%'],[25,'對手中毒時','+30%','+60%','+90%'],[26,'對手感染時','+30%','+60%','+90%'],[28,'對手燃燒時','+30%','+60%','+90%'],[29,'對手有傷口時','+30%','+60%','+90%'],[30,'對手流血時','+30%','+60%','+90%'],[31,'對手有護盾時','+45%','+90%','+135%'],[60,'對手不動時','+30%','+60%','+90%'],[44,'對手最大血量，每 3 秒','3%','5%','7%']]],
 ['撐得更久','',[[42,'血量變成','1.1 倍','1.25 倍','1.4 倍'],[23,'傷害變回血','14%','23%','34%'],[32,'傷害變護盾','13%','24%','33%'],[43,'彈回攻擊傷害，每 3 秒','43%','64%','85%'],[33,'閃避機率','10%','17%','21%'],[52,'攻擊傷害分幾秒扣','5 秒','8 秒','11 秒']]]];
-// 傷害判定：[種類, 說明, 樣式, 老頑摩, 反傷甲]，1 會、0 不會
-const DMG=[['紅傷','攻擊、追擊、暴擊、勢能守恆','rd',1,1],['粉傷，每秒扣','中毒、燃燒、流血、寄生','pk',0,0],['粉傷，撞牆扣','傷口','pk',0,0]];
+// 傷害判定：[種類, 說明, 樣式, 老頑摩, 反傷甲]，1 會、0 不會、2 測試中
+const DMG=[['紅傷','攻擊、追擊、暴擊、勢能守恆','rd',1,1],['粉傷，每秒扣','中毒、燃燒、流血、寄生','pk',0,0],['粉傷，撞牆扣','傷口','pk',0,0],['粉傷，隨紅傷附加','感染、生命侵蝕、碎盾者','pk',2,2],['反彈傷害','反傷甲彈回去的','',2,2]];
 // T 度排行：[階級, 一句話, [[隊名, 代表蘇摩, 特性, 強在哪, 怎麼對付, 陣容鍵]…]]
 const TIERD='2026/12/29';
 const TIER=[
@@ -508,7 +513,7 @@ const TIER=[
 ['T4','較弱',[
 ['感染吸血',[51,68,63],[6,26,23],'純種就能養，打護盾隊很穩。','派傷害最高的先打，不要拖時間。','leech'],
 ['護盾耐打',[40,39,35],[45,19,42],'撐得久，但傷害太低，常常拖到最後還是輸。','照平常的順序打就好。']]]];
-const LOG=[['2026/12/29','查詢頁加入傷害判定和 65 條特性的效果詳解，可以查老頑摩和反傷甲擋得住哪些傷害。模擬對戰改為 Beta 測試版，招式大修：範圍招式改成遊戲裡的大小，出招前會有紅色預告；魯斯王、霍德爾、格斯塔絲、聖諭邪魘、英卡洛斯、聖甲·蓋亞、莫伊萊、至序聖華、列奧尼達換成遊戲裡的特效；譜尼的雷射線會顯示了。'],['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+const LOG=[['2026/12/29','查詢頁加入傷害判定和 65 條特性的效果詳解，可以查老頑摩和反傷甲擋得住哪些傷害。狀態和特性名稱加上說明，指到或點一下就會彈出來。模擬對戰改為 Beta 測試版，招式大修：範圍招式改成遊戲裡的大小，出招前會有紅色預告；魯斯王、霍德爾、格斯塔絲、聖諭邪魘、英卡洛斯、聖甲·蓋亞、莫伊萊、至序聖華、列奧尼達換成遊戲裡的特效；譜尼的雷射線會顯示了。'],['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -581,8 +586,34 @@ const SEER=[
 '攻擊命中時，若對手當前生命高於 {90/80/70}%，則R增加 {50/60/70}%。'];
 const SGRP=[['負面狀態',[5,6,7,8,9,10,11,12,13,14]],['自身強化',[15,16,17,18,19,20,21,22,45,46,54,55,56,57]],['追擊與增傷',[24,25,26,27,28,29,30,31,44,53,60,64]],['條件提升能力',[34,35,36,37,38,39,40,41]],['生存與減傷',[42,43,52,58,23,32,33,47]],['步伐',[0,1,2,3,4]],['控制與其他',[59,62,61,48,49,50,51,63]]];
 const SST=[['中毒、燃燒、流血、傷口、感染','各只有 1 層，再次施加會刷新持續時間。感染觸發後清除。'],['凍傷','可疊加，上限 5 層，疊滿轉為【冰封】。'],['冰封','無法移動，速度 -1 格。冰封中不能再次施加。'],['寄生、睡眠、屏障','持續期間不能再次施加。屏障觸發後消失。'],['堅固、狂暴、迅捷祝福','各可疊加，上限 6 層，每層對應能力 +0.25 格。'],['致命、虛弱、遲鈍詛咒','各可疊加，上限 6 層，每層對應能力 -0.25 格。'],['抑制','記錄受到的傷害，在持續時間內不斷扣除。再次受到R時延長。'],['致命一擊','下次造成的R大幅提升，觸發後清除。']];
-const seerT=s=>s.replace(/R/g,'<b class="rd">紅傷</b>').replace(/F/g,'<b class="pk">粉傷</b>').replace(/\{([^}]+)\}/g,(_,v)=>`<b class="v3n">${v.split('/').every((x,_,a)=>x===a[0])?v.split('/')[0]:v.replace(/\//g,'<i>/</i>')}</b>`);
+const seerT=s=>s.replace(/(百分比|固定)F/g,'<b class="pk">$1粉傷</b>').replace(/R/g,'<b class="rd">紅傷</b>').replace(/F/g,'<b class="pk">粉傷</b>').replace(/\{([^}]+)\}/g,(_,v)=>`<b class="v3n">${v.split('/').every((x,_,a)=>x===a[0])?v.split('/')[0]:v.replace(/\//g,'<i>/</i>')}</b>`);
 $('seerl').innerHTML=SGRP.map(([g,l],k)=>`<details class="q sg"${k?'':' open'}><summary>${g}</summary><dl>${l.map(i=>`<div><dt>${T[i][0]}</dt><dd>${seerT(SEER[i])}</dd></div>`).join('')}</dl></details>`).join('')+`<details class="q sg"><summary>狀態的疊加規則</summary><dl>${SST.map(([a,b])=>`<div><dt>${a}</dt><dd>${seerT(b)}</dd></div>`).join('')}</dl></details>`;
+// 詞彙說明：滑鼠指到、手機點到就彈出
+const GL={紅傷:'攻擊打中的傷害。老頑摩會分攤，反傷甲會反彈。',粉傷:'中毒、燃燒這類效果扣的血。',百分比粉傷:'依生命比例計算的粉傷，血越厚扣越多。',固定粉傷:'不看對手血量的粉傷。',真實傷害:'無法減免的傷害。',減傷:'讓受到的傷害變少。防禦越高，減得越多。',
+護盾:'替自己抵擋傷害，用完才會扣血。',屏障:'減少下一次受到的攻擊傷害，觸發後消失。',中毒:'每秒損失一部分最大生命。只有 1 層，再次中毒會重新計時。',感染:'下次受到攻擊時，額外損失一部分當前生命，然後解除。',凍傷:'每層速度 -0.25 格。最多 5 層，疊滿會變成冰封。',冰封:'無法移動，速度 -1 格。',燃燒:'每秒受到傷害，施加者的攻擊越高越痛。',傷口:'每次撞牆都會扣血。',流血:'在短時間內持續扣血，扣的是固定數字。',寄生:'每秒受到傷害，對手會恢復同樣的生命。',抑制:'受到的傷害先記下來，在幾秒內慢慢扣。',睡眠:'不能移動也不能攻擊，每秒恢復生命。',
+蓄力:'累積到 100 層，變成致命一擊。',致命一擊:'下一次攻擊的傷害大幅提升，打完就消失。',忍耐:'每層暴擊率 +1%。',輕盈:'每層閃避率 +1%。',堅固祝福:'每層防禦 +0.25 格，最多 6 層。',狂暴祝福:'每層攻擊 +0.25 格，最多 6 層。',迅捷祝福:'每層速度 +0.25 格，最多 6 層。',致命詛咒:'每層防禦 -0.25 格，最多 6 層。',虛弱詛咒:'每層攻擊 -0.25 格，最多 6 層。',遲鈍詛咒:'每層速度 -0.25 格，最多 6 層。',
+負面狀態:'中毒、凍傷、燃燒這類對自己不利的效果。',冷卻:'觸發一次後，要等這段時間才會再觸發。',可疊加:'同一種效果可以累積好幾層。',引導:'出招前的準備動作，被打斷就放不出來。',魂印:'每種蘇摩自己的招式，會自動出手。','？':'這一項還在測試。'};
+T.forEach((t,i)=>GL[t[0]]=SEER[i].replace(/R/g,'紅傷').replace(/F/g,'粉傷').replace(/\{([^}]+)\}/g,(_,v)=>new Set(v.split('/')).size<2?v.split('/')[0]:v));
+const GR=new RegExp(Object.keys(GL).filter(k=>k!=='？').sort((a,b)=>b.length-a.length).join('|'),'g');
+const gw=(k,t=k)=>{const e=document.createElement('span');e.className='gw';e.dataset.g=k;e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-describedby','gpop');e.textContent=t;return e};
+const TN=T.map(t=>t[0]),glScan=()=>{document.querySelectorAll('.t:not(.gw,button,button *,a *,#v-sim *)').forEach(n=>{const k=TN.find(x=>n.textContent.startsWith(x));if(!k||n.querySelector('button'))return;n.classList.add('gw','gc');n.dataset.g=k;n.tabIndex=0;n.setAttribute('role','button');n.setAttribute('aria-describedby','gpop')});document.querySelectorAll('#v-pick p,#v-pick li,#v-raise p,#v-raise li,#v-breed p,#v-breed li,#v-arena p,#v-arena li,#v-arena dd,#v-find p,#v-find dd,#v-find td small,#dmgt small,#valt th[scope=row],#dlg p,#dlg li,#dlg dd').forEach(n=>{
+ if(n.dataset.gl||n.closest('#log,#hero,.chan,button,a,label,summary'))return;n.dataset.gl=1;
+ const sc=n.closest('dd,.sln,article,details,section,dialog')||n,seen=new Set([...sc.querySelectorAll('.gw')].map(x=>x.dataset.g)),own=n.closest('dd')?.previousElementSibling?.textContent;
+ const w=document.createTreeWalker(n,4),L=[];while(w.nextNode())if(!w.currentNode.parentElement.closest('a,button,label,select,.gw,.t,h2,h3,.dfs b'))L.push(w.currentNode);
+ L.forEach(t=>{const s=t.data,f=document.createDocumentFragment();let p=0,m;GR.lastIndex=0;while(m=GR.exec(s)){if(seen.has(m[0])||m[0]===own)continue;seen.add(m[0]);f.append(s.slice(p,m.index),gw(m[0]));p=m.index+m[0].length}if(p){f.append(s.slice(p));t.replaceWith(f)}})})};
+let glT=0;const glSoon=()=>{glT||(glT=requestAnimationFrame(()=>{glT=0;glScan()}))},glO=new MutationObserver(glSoon);
+['v-pick','v-raise','v-breed','v-arena','v-find','dlg'].forEach(i=>$(i)&&glO.observe($(i),{childList:true,subtree:true}));glSoon();
+const gp=$('gpop');let gA=null;
+const gHide=()=>{if(!gA)return;gA.classList.remove('on');gA=null;try{gp.hidePopover()}catch{}gp.classList.remove('on')};
+const gShow=e=>{if(gA===e)return;gHide();gA=e;e.classList.add('on');const k=e.dataset.g,lv=/\d\/\d/.test(GL[k]);gp.innerHTML=`<b>${k==='？'?'測試中':k}</b><p>${GL[k]}</p>${lv?'<small>數字依序是 I、II、III 級</small>':''}`;try{gp.showPopover()}catch{}gp.classList.add('on');
+ const r=e.getClientRects()[0],w=gp.offsetWidth,h=gp.offsetHeight,W=document.documentElement.clientWidth;gp.style.left=Math.max(10,Math.min(W-w-10,r.left+r.width/2-w/2))+'px';gp.style.top=(r.top-h-10>66?r.top-h-10:r.bottom+10)+'px'};
+const gE=e=>e.target.closest?.('.gw');
+document.addEventListener('pointerover',e=>{const g=gE(e);if(g&&e.pointerType==='mouse')gShow(g)});
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&gE(e))gHide()});
+document.addEventListener('click',e=>{const g=gE(e);if(!g)return gHide();e.stopPropagation();if(e.pointerType==='mouse')gShow(g);else gA===g?gHide():gShow(g)},true);
+document.addEventListener('focusin',e=>{const g=gE(e);if(g&&g.matches(':focus-visible'))gShow(g)});document.addEventListener('focusout',e=>{if(gE(e)===gA)gHide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gA){e.preventDefault();return gHide()}const g=gE(e);if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();gA===g?gHide():gShow(g)}});
+addEventListener('scroll',gHide,{passive:true,capture:true});
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sp=i=>S[i-1],nm=i=>sp(i)[0],HAS=new Set(IMGS);
@@ -819,7 +850,7 @@ const drawNat=z=>{$('nath').innerHTML=`<th scope="col">性格</th>${ST.map((x,k)
 drawNat(0);
 // 能力上限、特性數值
 $('capt').innerHTML=CAP.map(([g,a,d,h,c,x,v])=>`<tr><th scope="row">${g|0} 格${g%1?'半':''}</th><td>${a}</td><td>${d}%</td><td>${h}</td><td>${c}%<small>${x} 倍</small></td><td>${v}</td></tr>`).join('');
-$('dmgt').innerHTML=DMG.map(([a,b,c,...v])=>`<tr><th scope="row"><b class="${c}">${a}</b><small>${b}</small></th>${v.map(x=>`<td class="dm${x}"><b>${['不會','會'][x]}</b></td>`).join('')}</tr>`).join('');
+$('dmgt').innerHTML=DMG.map(([a,b,c,...v])=>`<tr><th scope="row"><b class="${c}">${a}</b><small>${b}</small></th>${v.map(x=>`<td class="dm${x}">${x>1?'<span class="gw" data-g="？" tabindex="0" role="button" aria-label="測試中" aria-describedby="gpop">？</span>':`<b role="img" aria-label="${x?'會':'不會'}">${x?'○':'✕'}</b>`}</td>`).join('')}</tr>`).join('');
 $('valt').innerHTML=VAL.map(([g,n,r])=>`<tr class="gh"><th colspan="4" scope="colgroup">${g}${n?`<small>${n}</small>`:''}</th></tr>`+r.map(([i,w,...v])=>`<tr><th scope="row">${T[i][0]}<small>${w}</small></th>${[0,1,2].map(k=>`<td><b>${v[k]}</b>${v[k+3]?`<small>${v[k+3]}</small>`:''}</td>`).join('')}</tr>`).join('')).join('');
 $('faq').innerHTML=FAQ.map(([a,b])=>`<details class="q"><summary>${a}</summary><p>${b}</p></details>`).join('');
 // 魂印秒數對照
