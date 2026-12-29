@@ -346,7 +346,8 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 .lib{margin-top:18px;scroll-margin-top:12px}.lib>.bkh{margin-top:6px}@media(min-width:760px){.lib{scroll-margin-top:80px}}@media(max-width:759px){.bk{max-width:calc(100%/var(--n))}}
 @media(min-width:760px){.books[style*="--n:6"] .bk{max-width:122px}}
 .fch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.fch button{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 10px 4px 6px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:15px;line-height:1.35;transition:background-color .25s}.fch .im{width:44px;height:44px;flex:none;display:grid;place-items:center}.fch button[aria-pressed=true]{background:var(--tealf);border-color:var(--tealf);color:#fff}@media(min-width:760px){.fch{grid-template-columns:repeat(3,1fr)}.fch button{font-size:16px}}
-.lib .foes{grid-template-columns:1fr;margin-top:12px}.lib .foes dd{max-width:46em}@media(min-width:760px){.r2{grid-template-columns:1fr 1fr}.books[style*="--n:5"] .bk{max-width:122px}}#logs #log{margin-top:12px;font-size:15px}
+.lib .foes{grid-template-columns:1fr;margin-top:12px}.lib .foes dd{max-width:46em}@media(min-width:760px){.r2{grid-template-columns:1fr 1fr}.books[style*="--n:4"] .bk{max-width:122px}}
+.lgf{margin-top:6px}.lgf summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}.lgf #log{padding:4px 0 8px;max-width:60em}@media(max-width:759px){.books[style*="--n:4"] .bk{max-width:78px}}
 </style>
 </head>
 <body>
@@ -426,7 +427,6 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <div class="box"><h3>圖鑑解鎖，共 65 袋</h3><p>解鎖的種類越多，能領的越多，每一格只能領一次。缺袋子時，先養圖鑑裡還沒解鎖的蘇摩。</p><ul class="rw" id="tkb"></ul></div>
 <div class="box"><h3>生涯最高段位，共 35 袋</h3><p>第一次到達段位就能領，每個段位只有一次。</p><ul class="rw" id="tkr"></ul></div>
 </div></section>
-<section id="logs" hidden><h2>更新紀錄</h2><ul id="log"></ul></section>
 </div>
 </div>
 <div id="v-find" hidden>
@@ -444,7 +444,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 </div>
 </main>
 <section class="chan" aria-label="頻道介紹"><div class="w"><div class="tx"><h2>軟Q的阿光</h2><p>想看更多蘇摩和《賽爾號：巔峰之戰》的影片，歡迎到 YouTube 頻道找我。</p><a class="btn" href="https://www.youtube.com/@ericson1617" target="_blank" rel="noopener">到 YouTube 看影片</a></div><img src="img/aguang.webp" alt="軟Q的阿光，綠色頭髮、黃色圍巾，頭上趴著一隻白貓" loading="lazy" width="500" height="525"></div></section>
-<footer><div class="w"><p>玩家自製的非官方攻略，不營利。《賽爾號：巔峰之戰》與蘇摩的角色、圖片版權屬原權利人所有。</p><p>配方整理自玩家圖鑑。打法建議來自電腦試算，遊戲更新後可能改變。</p></div></footer>
+<footer><div class="w"><p>玩家自製的非官方攻略，不營利。《賽爾號：巔峰之戰》與蘇摩的角色、圖片版權屬原權利人所有。</p><p>配方整理自玩家圖鑑。打法建議來自電腦試算，遊戲更新後可能改變。</p><details class="lgf"><summary>更新紀錄</summary><ul id="log"></ul></details></div></footer>
 <div id="gpop" role="tooltip" popover="manual"></div>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
 <dialog id="vdlg" class="vd" aria-label="網站介紹影片"></dialog>
@@ -1016,7 +1016,7 @@ const simChange=t=>{const m=/^s([snac])([01])$/.exec(t.id);if(!m||t.value==='')r
 // 書櫃：每一頁一座。[編號, 書名, 這本寫什麼, 書皮顏色, 書背圖, 高度]
 const W5='#fff',SHF={find:{sit:1,hint:'想查什麼，就抽哪一本。',b:[['food','食物配方','手上的食物能養誰',['#e4572e',W5],()=>food('J'),.94],['mats','材料清單','想養的蘇摩總共要多少食物',['#f2a93b','#3a2400'],()=>'<img src="img/bag.webp" alt="">',.86],['wash','特性出處','一條特性去哪裡洗',['#3f9d5a',W5],()=>pic(9,0),1],['nats','性格一覽','40 種性格的五項數值',['#2f8fb3',W5],()=>pic(35,0),.9],['caps','能力上限','每一格加多少',['#6d5bb8',W5],()=>pic(28,0),.97],['vals','特性數值','三個等級差多少',['#d2568b',W5],()=>pic(50,0),.88],['dmg','傷害判定','老頑摩、反傷甲擋得住什麼',['#b23a3a',W5],()=>pic(11,0),1],['seer','特性詳解','65 條特性的完整效果',['#1f6f64',W5],()=>pic(30,0),.92]]},
 breed:{sit:15,hint:'想多了解哪一件事，就抽哪一本。',b:[['steps','配種步驟','一代一代怎麼排，什麼時候停',['#e4572e',W5],()=>pic(10,0),1],['jobs','父母分工','本命、特性父母、性格父母',['#2f8fb3',W5],()=>pic(3,0),.9],['gene','條數世代','條數、新特性的顏色和世代',['#3f9d5a',W5],()=>pic(9,0),.95],['secs','魂印秒數','每種性格幾秒出手一次',['#6d5bb8',W5],()=>pic(11,0),.88],['looks','留住外觀','怎麼貼才會像本命',['#d2568b',W5],()=>pic(1,0),.98],['ratio','外觀比例','同一對父母，小孩差多少',['#f2a93b','#3a2400'],()=>pic(35,0),.91]]},
-arena:{sit:28,hint:'排行、對手和獎勵都在這裡，點一本打開。',b:[['tier','T 度排行','哪一隊強，怎麼對付',['#e03c3c',W5],()=>pic(TIER[0][2][0][1][0],0),1],['foe','對手打法','遇到六種對手怎麼打',['#2f8fb3',W5],()=>pic(30,0),.92],['tasks','每週任務','每週固定拿 36 袋裝友誼',['#3f9d5a',W5],()=>'<img src="img/bag.webp" alt="">',.97],['once','一次獎勵','圖鑑和段位，共 100 袋',['#f2a93b','#3a2400'],()=>'<img src="img/gold.webp" alt="">',.88],['logs','更新紀錄','網站最近改了什麼',['#6d5bb8',W5],()=>pic(3,0),.94]]}};
+arena:{sit:28,hint:'排行、對手和獎勵都在這裡，點一本打開。',b:[['tier','T 度排行','哪一隊強，怎麼對付',['#e03c3c',W5],()=>pic(TIER[0][2][0][1][0],0),1],['foe','對手打法','遇到六種對手怎麼打',['#2f8fb3',W5],()=>pic(30,0),.92],['tasks','每週任務','每週固定拿 36 袋裝友誼',['#3f9d5a',W5],()=>'<img src="img/bag.webp" alt="">',.97],['once','一次獎勵','圖鑑和段位，共 100 袋',['#f2a93b','#3a2400'],()=>'<img src="img/gold.webp" alt="">',.88]]}};
 const BV={};Object.entries(SHF).forEach(([v,s])=>s.b.forEach(b=>BV[b[0]]=v));
 const lib=v=>document.querySelector('#v-'+v+' .lib'),qs=(v,s)=>lib(v).querySelector(s);
 Object.entries(SHF).forEach(([v,s])=>{const L=lib(v);L.insertAdjacentHTML('afterbegin',`<p class="lead bkh"></p><div class="case"><div class="books" style="--n:${s.b.length}">${s.b.map(([k,n,d,[c,t],im,h])=>`<button class="bk" data-bk="${k}" aria-expanded="false" aria-controls="${k}" aria-label="${n}，${d}" style="--c:${c};--t:${t}${t===W5?"":";--o:"+t};--h:${h}"><b>${n.replace(" ","")}</b><span class="em">${im()}</span></button>`).join('')}<span class="sit" aria-hidden="true">${pic(s.sit,0)}</span></div></div><ul class="bkn">${s.b.map(([k,n,d,[c]])=>`<li><button data-bk="${k}" style="--c:${c}"><b>${n}</b><span>${d}</span></button></li>`).join('')}</ul>`);L.insertAdjacentHTML('beforeend','<button class="btn bkup" hidden>回書櫃</button>')});
