@@ -337,12 +337,14 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 @media(hover:hover){.bk:hover{transform:translateY(-7px)}.bk.on:hover{transform:translateY(-12px)}}
 .sit{display:none}
 .bkn{display:grid;gap:8px;margin-top:16px}.bkn button{display:flex;width:100%;align-items:baseline;gap:12px;padding:11px 14px;min-height:48px;border-radius:12px;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c)}.bkn b{flex:none}.bkn span{color:var(--soft);font-size:15px}
-#v-find>section{margin-top:18px;padding-top:16px;border-top:8px solid var(--c);border-radius:10px 10px 0 0;scroll-margin-top:12px}
-#v-find>section.pull{animation:pull .5s var(--out)}@keyframes pull{from{opacity:0;clip-path:inset(0 calc(100% - var(--ox)) 100% var(--ox));transform:translateY(-30px)}to{opacity:1;clip-path:inset(0);transform:none}}
-#bkup{display:block;position:sticky;z-index:18;margin:16px 0 0 auto;width:fit-content;bottom:calc(84px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 18px rgba(8,30,28,.3)}
-@media(min-width:760px){.case{padding:18px 22px 0}.books{height:232px;gap:5px}.bk{height:calc(210px*var(--h))}.bk b{font-size:20px}.bk .em{width:48px;height:42px}.bk:after{bottom:56px}.bkn{grid-template-columns:1fr 1fr}#v-find>section{scroll-margin-top:80px}#bkup{bottom:24px}}
+.lib>section{margin-top:18px;padding-top:16px;border-top:8px solid var(--c);border-radius:10px 10px 0 0;scroll-margin-top:12px}
+.lib>section.pull{animation:pull .5s var(--out)}@keyframes pull{from{opacity:0;clip-path:inset(0 calc(100% - var(--ox)) 100% var(--ox));transform:translateY(-30px)}to{opacity:1;clip-path:inset(0);transform:none}}
+.bkup{display:block;position:sticky;z-index:18;margin:16px 0 0 auto;width:fit-content;bottom:calc(84px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 18px rgba(8,30,28,.3)}
+@media(min-width:760px){.case{padding:18px 22px 0}.books{height:232px;gap:5px}.bk{height:calc(210px*var(--h))}.bk b{font-size:20px}.bk .em{width:48px;height:42px}.bk:after{bottom:56px}.bkn{grid-template-columns:1fr 1fr}.lib>section{scroll-margin-top:80px}.bkup{bottom:24px}}
 @media(min-width:1000px){.sit{display:block;width:120px;margin:0 auto;align-self:flex-end}.sit img,.sit svg{width:100%}}
 @media(prefers-reduced-motion:reduce){.bk{transition:none}}
+.lib{margin-top:18px;scroll-margin-top:12px}.lib>.bkh{margin-top:6px}@media(min-width:760px){.lib{scroll-margin-top:80px}}@media(max-width:759px){.bk{max-width:calc(100%/var(--n))}}
+@media(min-width:760px){.books[style*="--n:6"] .bk{max-width:122px}}
 </style>
 </head>
 <body>
@@ -372,26 +374,30 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <div class="box"><h3>左邊給魂印</h3><p>想用誰的招式，就一直把牠放左邊。魂印不會因為貼貼而改變。</p></div>
 <div class="box"><h3>右邊給性格</h3><p>小孩的性格一定跟右邊一樣。右邊要挑性格對、又有你缺的特性的那隻。</p></div>
 <div class="box"><h3>特性六成遺傳</h3><p>遊戲說明是 60% 遺傳、40% 全新。統計 59 隻小孩的 212 條特性，實際繼承了 58%。</p></div>
+</div>
+<div class="lib">
+<section id="gene" hidden><h2>條數、顏色和世代</h2><div class="rules">
 <div class="box"><h3>條數跟少的那隻</h3><p>小孩的條數跟著特性比較少的父母，有機會多長一條，最多 4 條。兩隻都有 4 條時，小孩也會有 4 條。</p></div>
 <div class="box"><h3>新特性的顏色</h3><p>實測 77 條全新特性：綠色 30%、藍色 47%、粉色 23%。繼承來的會保留原本的顏色。</p></div>
 <div class="box"><h3>世代只加不減</h3><p>小孩的世代是父母中較高的加 1。世代不影響血量，所以不用為了低世代重養。</p></div>
-</div>
-<section><h2>魂印的秒數看性格的速度</h2><p class="lead">同一個魂印，性格的速度越高，秒數越短。性格一定跟右邊一樣，所以想要出手快，右邊就放速度高的那隻。</p><div class="box tb" style="margin-top:14px"><label class="f" for="ivs" style="max-width:360px;margin-bottom:8px">魂印<select id="ivs"></select></label><table class="stack"><thead><tr><th>性格的速度</th><th>幾秒一次</th><th>有哪些性格</th></tr></thead><tbody id="ivt"></tbody></table></div><p class="note" style="margin-top:10px">魂印說明裡，秒數旁邊有閃電圖示的才會跟著速度變。撞牆、環繞和部分衝撞類不是照秒數出手，所以選單裡沒有。遊戲只顯示到小數第一位，所以秒數很短的魂印看起來會一樣，實際快慢看旁邊的小字。</p></section>
-<section><h2>配種時，每隻都有自己的工作</h2><div class="rules">
+</div></section>
+<section id="secs" hidden><h2>魂印的秒數看性格的速度</h2><p class="lead">同一個魂印，性格的速度越高，秒數越短。性格一定跟右邊一樣，所以想要出手快，右邊就放速度高的那隻。</p><div class="box tb" style="margin-top:14px"><label class="f" for="ivs" style="max-width:360px;margin-bottom:8px">魂印<select id="ivs"></select></label><table class="stack"><thead><tr><th>性格的速度</th><th>幾秒一次</th><th>有哪些性格</th></tr></thead><tbody id="ivt"></tbody></table></div><p class="note" style="margin-top:10px">魂印說明裡，秒數旁邊有閃電圖示的才會跟著速度變。撞牆、環繞和部分衝撞類不是照秒數出手，所以選單裡沒有。遊戲只顯示到小數第一位，所以秒數很短的魂印看起來會一樣，實際快慢看旁邊的小字。</p></section>
+<section id="jobs" hidden><h2>配種時，每隻都有自己的工作</h2><div class="rules">
 <div class="box"><h3>本命</h3><p>你最喜歡的那隻，負責招式，永遠放左邊。每一代都用最新、最好的小孩接班。</p></div>
 <div class="box"><h3>特性父母</h3><p>放右邊，負責帶來你缺的特性。牠的魂印和外觀都不重要，好友的蘇摩也可以當。</p></div>
 <div class="box"><h3>性格父母</h3><p>放右邊，負責最後把性格換對。特性最好有 4 條，才不會讓小孩的條數變少。</p></div>
 </div></section>
-<section><h2>一代一代怎麼排</h2><div class="box tb" style="margin-top:14px"><table class="stack"><thead><tr><th>階段</th><th>左邊</th><th>右邊</th><th>什麼時候停</th></tr></thead><tbody>
+<section id="steps" hidden><h2>一代一代怎麼排</h2><div class="box tb" style="margin-top:14px"><table class="stack"><thead><tr><th>階段</th><th>左邊</th><th>右邊</th><th>什麼時候停</th></tr></thead><tbody>
 <tr><td data-l="階段"><b>長條數</b></td><td data-l="左邊">領養的本命</td><td data-l="右邊">同種或特性條數一樣多的</td><td data-l="停止">小孩有 2 到 3 條特性</td></tr>
 <tr><td data-l="階段"><b>湊核心</b></td><td data-l="左邊">上一階段的小孩</td><td data-l="右邊">有你缺的特性的父母，一次追一條</td><td data-l="停止">打法要的核心特性都有了</td></tr>
 <tr><td data-l="階段"><b>換性格</b></td><td data-l="左邊">核心齊全的小孩</td><td data-l="右邊">性格對、特性多的父母</td><td data-l="停止">性格對，核心特性還在</td></tr>
 <tr><td data-l="階段"><b>補滿 4 條</b></td><td data-l="左邊">主力</td><td data-l="右邊">特性很像的兄弟姊妹</td><td data-l="停止">4 條都有用，粉色越多越好</td></tr>
 </tbody></table></div><p class="note" style="margin-top:10px">借到高世代的好友蘇摩時，世代會一下子跳很多。例如第 10 世代跟第 30 世代貼貼，小孩就是第 31 世代。</p></section>
-<section><h2>貼貼試算</h2><p class="lead">選兩隻，看看小孩可能長什麼樣子。可以把模擬小孩放回去，一代一代往下貼。</p><div class="lab" id="lab"></div></section>
-<section><h2>想留住本命的外觀，就多跟純種本命貼</h2><p class="lead">小孩的每個部位各有一半機率像左邊或右邊。下面是本命外觀平均會剩多少。跟純種本命貼時，把帶魂印的小孩放左邊，純種放右邊。</p>
+<section id="looks" hidden><h2>想留住本命的外觀，就多跟純種本命貼</h2><p class="lead">小孩的每個部位各有一半機率像左邊或右邊。下面是本命外觀平均會剩多少。跟純種本命貼時，把帶魂印的小孩放左邊，純種放右邊。</p>
 <div class="lab"><div class="box"><h3>一直跟別種貼</h3><div class="gens" style="margin-top:14px"><div>50%<i style="height:80px"></i>第 1 次</div><div>25%<i style="height:40px"></i>第 2 次</div><div>13%<i style="height:20px"></i>第 3 次</div><div>6%<i style="height:10px"></i>第 4 次</div></div></div><div class="box"><h3>第 2 次起跟純種本命貼</h3><div class="gens b" style="margin-top:14px"><div class="b">50%<i style="height:80px;background:var(--teal)"></i>第 1 次</div><div>75%<i style="height:120px;background:var(--teal)"></i>第 2 次</div><div>88%<i style="height:140px;background:var(--teal)"></i>第 3 次</div><div>94%<i style="height:150px;background:var(--teal)"></i>第 4 次</div></div></div></div><p class="note" style="margin-top:10px">這是平均值。蘇摩大多只有 5 到 7 個部位，單一隻小孩會差很多。</p></section>
-<section><h2>同一對父母，小孩可以差很多</h2><p class="lead">以兩隻純種、看得見的部位都是 5 個來算，小孩的外觀比例大概是這樣。遊戲畫面最多列出三種主要來源。</p><div class="box" style="margin-top:14px"><div class="bars mixb" id="ex"></div></div></section>
+<section id="ratio" hidden><h2>同一對父母，小孩可以差很多</h2><p class="lead">以兩隻純種、看得見的部位都是 5 個來算，小孩的外觀比例大概是這樣。遊戲畫面最多列出三種主要來源。</p><div class="box" style="margin-top:14px"><div class="bars mixb" id="ex"></div></div></section>
+</div>
+<section><h2>貼貼試算</h2><p class="lead">選兩隻，看看小孩可能長什麼樣子。可以把模擬小孩放回去，一代一代往下貼。</p><div class="lab" id="lab"></div></section>
 </div>
 <div id="v-sim" hidden><h1 style="font-size:clamp(26px,4vw,36px)">模擬對戰 <em class="beta">Beta 測試版</em></h1><p class="lead">選好兩隻蘇摩的種類、性格和四條特性，看牠們打一場，再看連打 320 場的勝率。</p><p class="note">模擬對戰還在測試，招式和勝率會繼續修正，結果先當參考。</p>
 <div class="simg"><div class="box side s0" id="sim0"></div><div class="box side s1" id="sim1"></div>
@@ -419,7 +425,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 </div>
 <div id="v-find" hidden>
 <div class="hv2"><h1 style="font-size:clamp(26px,4vw,36px)">查詢</h1><button class="btn s" data-vt="find" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.9l11-6.800a1 1 0 0 0 0-1.800l-11-6.800A1 1 0 0 0 8 5.200z" fill="currentColor"/></svg>看這一段影片</button></div>
-<p class="lead" id="bkh" style="margin-top:6px"></p><div class="case"><div class="books" id="books"></div></div><ul class="bkn" id="bkn"></ul>
+<div class="lib">
 <section id="food" hidden><h2>手上的食物能養誰</h2><p class="lead" id="beT"></p><div class="box" style="margin-top:12px;display:grid;gap:14px"><div class="bench" id="bench"></div><div class="shelf" id="shelf"></div><div class="row"><button class="btn s" data-bx>清空六格</button></div></div><div class="res" id="res" style="margin-top:12px"></div></section>
 <section id="mats" hidden><h2>材料清單</h2><div class="box" id="want" style="margin-top:12px"></div></section>
 <section id="wash" hidden><h2>這條特性去哪裡洗</h2><div class="box" style="margin-top:12px;display:grid;gap:14px"><label class="f" for="tsel">特性<select id="tsel"></select></label><div id="tout"></div></div></section>
@@ -428,7 +434,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <section id="vals" hidden><h2>特性數值</h2><p class="lead">同一條特性的綠、藍、粉三個等級差多少，可以直接對照。</p><div class="box natb vt"><table class="nat v4"><thead><tr><th scope="col">特性</th><th scope="col">I 級</th><th scope="col">II 級</th><th scope="col">III 級</th></tr></thead><tbody id="valt"></tbody></table></div></section>
 <section id="dmg" hidden><h2>傷害判定</h2><p class="lead">先分清楚紅傷和粉傷，就知道老頑摩和反傷甲擋得住什麼。</p><div class="box dfs"><p><b class="rd">紅傷</b>攻擊打中的傷害。</p><p><b class="pk">粉傷</b>中毒、燃燒這類效果扣的血。</p><p><b>真實傷害</b>無法減免的傷害，蘇摩的特性裡沒有這一種。</p><p><b>減傷</b>防禦越高，受到的紅傷越低。屏障會減少下一次紅傷。</p></div><div class="box natb vt"><table class="nat v3"><thead><tr><th scope="col">傷害種類</th><th scope="col">老頑摩<small>會分攤嗎</small></th><th scope="col">反傷甲<small>會反彈嗎</small></th></tr></thead><tbody id="dmgt"></tbody></table></div><p class="note" style="margin-top:10px">○ 會　✕ 不會　？ 測試中</p><p class="note">反傷甲每 3 秒最多彈一次。和老頑摩一起帶時，彈回去的傷害會變少。</p></section>
 <section id="seer" hidden><h2>特性效果詳解</h2><p class="lead">三個數字依序是 I、II、III 級。</p><div id="seerl" style="margin-top:12px"></div></section>
-<button class="btn" id="bkup" hidden>回書櫃</button>
+</div>
 </div>
 </main>
 <section class="chan" aria-label="頻道介紹"><div class="w"><div class="tx"><h2>軟Q的阿光</h2><p>想看更多蘇摩和《賽爾號：巔峰之戰》的影片，歡迎到 YouTube 頻道找我。</p><a class="btn" href="https://www.youtube.com/@ericson1617" target="_blank" rel="noopener">到 YouTube 看影片</a></div><img src="img/aguang.webp" alt="軟Q的阿光，綠色頭髮、黃色圍巾，頭上趴著一隻白貓" loading="lazy" width="500" height="525"></div></section>
@@ -531,7 +537,7 @@ const TIER=[
 ['T4','較弱',[
 ['感染吸血',[51,68,63],[6,26,23],'純種就能養，打護盾隊很穩。','派傷害最高的先打，不要拖時間。','leech'],
 ['護盾耐打',[40,39,35],[45,19,42],'撐得久，但傷害太低，常常拖到最後還是輸。','照平常的順序打就好。']]]];
-const LOG=[['2026/12/29','查詢頁加入傷害判定和 65 條特性的效果詳解，可以查老頑摩和反傷甲擋得住哪些傷害。狀態和特性名稱加上說明，指到或點一下就會彈出來。查詢頁改成書櫃，選一本就會打開。模擬對戰改為 Beta 測試版，招式大修：範圍招式改成遊戲裡的大小，出招前會有紅色預告；魯斯王、霍德爾、格斯塔絲、聖諭邪魘、英卡洛斯、聖甲·蓋亞、莫伊萊、至序聖華、列奧尼達換成遊戲裡的特效；譜尼的雷射線會顯示了。'],['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+const LOG=[['2026/12/29','查詢頁加入傷害判定和 65 條特性的效果詳解，可以查老頑摩和反傷甲擋得住哪些傷害。狀態和特性名稱加上說明，指到或點一下就會彈出來。查詢頁和貼貼頁改成書櫃，選一本就會打開。模擬對戰改為 Beta 測試版，招式大修：範圍招式改成遊戲裡的大小，出招前會有紅色預告；魯斯王、霍德爾、格斯塔絲、聖諭邪魘、英卡洛斯、聖甲·蓋亞、莫伊萊、至序聖華、列奧尼達換成遊戲裡的特效；譜尼的雷射線會顯示了。'],['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -1001,23 +1007,24 @@ const simClick=e=>{let b;
  if(b=D(e,'srd')){simEdit(+b.dataset.srd,o=>{o.sp=1+rnd(S.length);const s=sp(o.sp);o.nat=o.mix?rnd(40):s[8][rnd(s[8].length)];const p=o.mix?T.map((_,i)=>i):[...s[9]];o.tr=[];while(o.tr.length<4&&p.length)o.tr.push([p.splice(rnd(p.length),1)[0],1+rnd(3)])});return 1}};
 const simChange=t=>{const m=/^s([snac])([01])$/.exec(t.id);if(!m||t.value==='')return m;const k=+m[2],v=+t.value;simEdit(k,o=>{if(m[1]==='s'){if(o.mix)o.sp=v;else Object.assign(o,preset(v))}if(m[1]==='n')o.nat=v;if(m[1]==='a'&&o.tr.length<4&&!o.tr.some(x=>x[0]===v))o.tr.push([v,2]);if(m[1]==='c'){const c=st.cards.find(c=>c.id===v);if(c)Object.assign(o,{sp:c.sp,mix:1,nat:c.nat>=0?c.nat:sp(c.sp)[8][0],tr:c.tr.map(x=>[...x])})}});return 1};
 
-// 查詢頁的書櫃：[編號, 書名, 這本查什麼, 書皮顏色, 書背圖, 高度]
-const BK=[['food','食物配方','手上的食物能養誰',['#e4572e','#fff'],()=>food('J'),.94],['mats','材料清單','想養的蘇摩總共要多少食物',['#f2a93b','#3a2400'],()=>'<img src="img/bag.webp" alt="">',.86],['wash','特性出處','一條特性去哪裡洗',['#3f9d5a','#fff'],()=>pic(9,0),1],['nats','性格一覽','40 種性格的五項數值',['#2f8fb3','#fff'],()=>pic(35,0),.9],['caps','能力上限','每一格加多少',['#6d5bb8','#fff'],()=>pic(28,0),.97],['vals','特性數值','三個等級差多少',['#d2568b','#fff'],()=>pic(50,0),.88],['dmg','傷害判定','老頑摩、反傷甲擋得住什麼',['#b23a3a','#fff'],()=>pic(11,0),1],['seer','特性詳解','65 條特性的完整效果',['#1f6f64','#fff'],()=>pic(30,0),.92]],BI=BK.map(b=>b[0]);
-let bkO=null;
-$('books').innerHTML=BK.map(([k,n,d,[c,t],im,h])=>`<button class="bk" data-bk="${k}" aria-expanded="false" aria-controls="${k}" aria-label="${n}，${d}" style="--c:${c};--t:${t};--h:${h}"><b>${n}</b><span class="em">${im()}</span></button>`).join('')+`<span class="sit" aria-hidden="true">${pic(1,0)}</span>`;
-const openBk=(k,mv)=>{bkO=k;BK.forEach(([i,,,[c]],x)=>{const s=$(i),o=i===k,b=$('books').children[x];s.hidden=!o;s.style.setProperty('--c',c);b.classList.toggle('on',o);b.setAttribute('aria-expanded',o)});$('bkn').hidden=!!k;$('bkh').textContent=k?'再點一次，把書放回去。':'想查什麼，就抽哪一本。';
- if(k){const s=$(k),r=$('books').children[BI.indexOf(k)].getBoundingClientRect(),w=$('books').getBoundingClientRect();s.style.setProperty('--ox',(w.width?(r.left+r.width/2-w.left)/w.width*100:50)+'%');s.classList.add('seen');if(mv&&!CALM){s.classList.remove('pull');void s.offsetWidth;s.classList.add('pull')}}
+// 書櫃：每一頁一座。[編號, 書名, 這本寫什麼, 書皮顏色, 書背圖, 高度]
+const W5='#fff',SHF={find:{sit:1,hint:'想查什麼，就抽哪一本。',b:[['food','食物配方','手上的食物能養誰',['#e4572e',W5],()=>food('J'),.94],['mats','材料清單','想養的蘇摩總共要多少食物',['#f2a93b','#3a2400'],()=>'<img src="img/bag.webp" alt="">',.86],['wash','特性出處','一條特性去哪裡洗',['#3f9d5a',W5],()=>pic(9,0),1],['nats','性格一覽','40 種性格的五項數值',['#2f8fb3',W5],()=>pic(35,0),.9],['caps','能力上限','每一格加多少',['#6d5bb8',W5],()=>pic(28,0),.97],['vals','特性數值','三個等級差多少',['#d2568b',W5],()=>pic(50,0),.88],['dmg','傷害判定','老頑摩、反傷甲擋得住什麼',['#b23a3a',W5],()=>pic(11,0),1],['seer','特性詳解','65 條特性的完整效果',['#1f6f64',W5],()=>pic(30,0),.92]]},
+breed:{sit:15,hint:'想多了解哪一件事，就抽哪一本。',b:[['steps','配種步驟','一代一代怎麼排，什麼時候停',['#e4572e',W5],()=>pic(10,0),1],['jobs','父母分工','本命、特性父母、性格父母',['#2f8fb3',W5],()=>pic(3,0),.9],['gene','條數世代','條數、新特性的顏色和世代',['#3f9d5a',W5],()=>pic(9,0),.95],['secs','魂印秒數','每種性格幾秒出手一次',['#6d5bb8',W5],()=>pic(11,0),.88],['looks','留住外觀','怎麼貼才會像本命',['#d2568b',W5],()=>pic(1,0),.98],['ratio','外觀比例','同一對父母，小孩差多少',['#f2a93b','#3a2400'],()=>pic(35,0),.91]]}};
+const BV={};Object.entries(SHF).forEach(([v,s])=>s.b.forEach(b=>BV[b[0]]=v));
+const lib=v=>document.querySelector('#v-'+v+' .lib'),qs=(v,s)=>lib(v).querySelector(s);
+Object.entries(SHF).forEach(([v,s])=>{const L=lib(v);L.insertAdjacentHTML('afterbegin',`<p class="lead bkh"></p><div class="case"><div class="books" style="--n:${s.b.length}">${s.b.map(([k,n,d,[c,t],im,h])=>`<button class="bk" data-bk="${k}" aria-expanded="false" aria-controls="${k}" aria-label="${n}，${d}" style="--c:${c};--t:${t};--h:${h}"><b>${n}</b><span class="em">${im()}</span></button>`).join('')}<span class="sit" aria-hidden="true">${pic(s.sit,0)}</span></div></div><ul class="bkn">${s.b.map(([k,n,d,[c]])=>`<li><button data-bk="${k}" style="--c:${c}"><b>${n}</b><span>${d}</span></button></li>`).join('')}</ul>`);L.insertAdjacentHTML('beforeend','<button class="btn bkup" hidden>回書櫃</button>')});
+const openBk=(v,k,mv)=>{const s=SHF[v];s.o=k;s.b.forEach(([i,,,[c]])=>{const n=$(i),o=i===k,b=qs(v,`.bk[data-bk="${i}"]`);n.hidden=!o;n.style.setProperty('--c',c);b.classList.toggle('on',o);b.setAttribute('aria-expanded',o)});qs(v,'.bkn').hidden=!!k;qs(v,'.bkh').textContent=k?'再點一次，把書放回去。':s.hint;
+ if(k){const n=$(k),r=qs(v,'.bk.on').getBoundingClientRect(),w=qs(v,'.books').getBoundingClientRect();n.style.setProperty('--ox',(w.width?(r.left+r.width/2-w.left)/w.width*100:50)+'%');n.classList.add('seen');if(mv&&!CALM){n.classList.remove('pull');void n.offsetWidth;n.classList.add('pull')}}
  bkTop()};
-const bkTop=()=>{$('bkup').hidden=!bkO||$('v-find').hidden||$('books').getBoundingClientRect().bottom>60};
-$('bkn').innerHTML=BK.map(([k,n,d,[c]])=>`<li><button data-bk="${k}" style="--c:${c}"><b>${n}</b><span>${d}</span></button></li>`).join('');
+const bkTop=()=>Object.entries(SHF).forEach(([v,s])=>qs(v,'.bkup').hidden=!s.o||$('v-'+v).hidden||qs(v,'.books').getBoundingClientRect().bottom>60);
 addEventListener('scroll',bkTop,{passive:true});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b){const k=b.dataset.bk,n=bkO===k&&b.classList.contains('bk')?null:k;history.replaceState(null,'','#'+(n||'find'));openBk(n,1);if(!b.classList.contains('bk'))$('books').querySelector(`[data-bk="${k}"]`).focus({preventScroll:true});return}
- if(e.target.closest('#bkup')){$('v-find').scrollIntoView({behavior:CALM?'auto':'smooth'});$('books').querySelector('.on')?.focus({preventScroll:true})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b){const k=b.dataset.bk,v=BV[k],sp=b.classList.contains('bk'),n=sp&&SHF[v].o===k?null:k;history.replaceState(null,'','#'+(n||v));openBk(v,n,1);if(!sp)qs(v,'.bk.on').focus({preventScroll:true});return}
+ const u=e.target.closest('.bkup');if(u){const L=u.closest('.lib');L.scrollIntoView({behavior:CALM?'auto':'smooth'});L.querySelector('.bk.on')?.focus({preventScroll:true})}});
 
 /* ── 切換頁面 ── */
-const V=['pick','raise','breed','sim','arena','find'],view=()=>{const h=location.hash.slice(1);return BI.includes(h)?'find':h==='tasks'||h==='tier'?'arena':V.includes(h)?h:'pick'};
+const V=['pick','raise','breed','sim','arena','find'],view=()=>{const h=location.hash.slice(1);return BV[h]?BV[h]:h==='tasks'||h==='tier'?'arena':V.includes(h)?h:'pick'};
 const show=(top=1)=>{const v=view();V.forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('hero').hidden=v!=='pick';
- ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,sim:drawSim,arena(){}})[v]();const nt=[...BI,'tasks','tier'].find(k=>location.hash==='#'+k);if(v==='find')openBk(BI.includes(nt)?nt:null);else $('bkup').hidden=true;if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
+ ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,sim:drawSim,arena(){}})[v]();const nt=[...Object.keys(BV),'tasks','tier'].find(k=>location.hash==='#'+k);if(SHF[v])openBk(v,BV[nt]?nt:null);if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
 const enter=(n,ms=900)=>{if(CALM)return;n.classList.remove('in');void n.offsetWidth;n.classList.add('in');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('in'),ms)};
 const rv=CALM?null:new IntersectionObserver(r=>r.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');rv.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
 if(rv)document.querySelectorAll('.rules .box,.line,#v-pick section,#v-breed section,#v-find section,#v-arena section,.chan .tx,.chan img').forEach(n=>{n.classList.add('rv');rv.observe(n)});
