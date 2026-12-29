@@ -348,6 +348,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 .fch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.fch button{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 10px 4px 6px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:15px;line-height:1.35;transition:background-color .25s}.fch .im{width:44px;height:44px;flex:none;display:grid;place-items:center}.fch button[aria-pressed=true]{background:var(--tealf);border-color:var(--tealf);color:#fff}@media(min-width:760px){.fch{grid-template-columns:repeat(3,1fr)}.fch button{font-size:16px}}
 .lib .foes{grid-template-columns:1fr;margin-top:12px}.lib .foes dd{max-width:46em}@media(min-width:760px){.r2{grid-template-columns:1fr 1fr}.books[style*="--n:4"] .bk{max-width:122px}}
 .lgf{margin-top:6px}.lgf summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}.lgf #log{padding:4px 0 8px;max-width:60em}@media(max-width:759px){.books[style*="--n:4"] .bk{max-width:78px}}
+.shb .btn{flex:1 1 0}.shd{display:grid;gap:14px}.shd>h2{padding-right:52px}.shc{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border:2px solid var(--line);border-radius:18px;background:var(--sub)}.shc .im{height:88px;display:grid;place-items:end center}.shc .im :is(img,svg,canvas){height:88px;margin:0}.shc .ts{margin-top:6px}#shu{font-size:14px}
 </style>
 </head>
 <body>
@@ -405,7 +406,7 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 <div id="v-sim" hidden><h1 style="font-size:clamp(26px,4vw,36px)">模擬對戰 <em class="beta">Beta 測試版</em></h1><p class="lead">選好兩隻蘇摩的種類、性格和四條特性，看牠們打一場，再看連打 320 場的勝率。</p><p class="note">模擬對戰還在測試，招式和勝率會繼續修正，結果先當參考。</p>
 <div class="simg"><div class="box side s0" id="sim0"></div><div class="box side s1" id="sim1"></div>
 <div class="box stg" id="sims"><div class="hud"><div id="hp0"><p><b></b><span></span></p><i><i></i><i></i></i></div><div id="hp1"><p><b></b><span></span></p><i><i></i><i></i></i></div></div><canvas id="simc" width="670" height="640" role="img" aria-label="對戰畫面"></canvas>
-<div class="row"><button class="btn" id="simg" data-sg>開始對戰</button><button class="btn s" data-sr>直接看勝率</button><button class="btn s" data-sx>左右對調</button></div><div class="seg" role="group" aria-label="播放速度"><button data-sv="0.5" aria-pressed="false">慢</button><button data-sv="1" aria-pressed="true">正常</button><button data-sv="3" aria-pressed="false">快</button></div><div id="simo" aria-live="polite"></div></div></div>
+<div class="row"><button class="btn" id="simg" data-sg>開始對戰</button><button class="btn s" data-sr>直接看勝率</button><button class="btn s" data-sx>左右對調</button><button class="btn s" data-sho="2">分享這一場</button></div><div class="seg" role="group" aria-label="播放速度"><button data-sv="0.5" aria-pressed="false">慢</button><button data-sv="1" aria-pressed="true">正常</button><button data-sv="3" aria-pressed="false">快</button></div><div id="simo" aria-live="polite"></div></div></div>
 <section><h2>看懂模擬</h2><div class="rules"><div class="box"><h3>畫面怎麼看</h3><p>紅色半透明的範圍是出招預告，待在裡面會被打到。紅色大數字是有加成的重擊。血條淡色的部分，是老頑摩擋下來、還會慢慢扣的傷害。</p></div><div class="box"><h3>勝率怎麼來</h3><p>用 10 種大小的場地各打 32 場，起點每場都不同。一場最多 60 秒，時間到就比剩下的血量比例。</p></div><div class="box"><h3>可以相信多少</h3><p>血量、特性數值照遊戲說明。場地大小、招式範圍和勢能守恆的倍率遊戲沒有公布，是估計的。適合用來比較哪一套比較好，不代表實戰一定會贏。</p></div></div></section></div>
 <div id="v-arena" hidden>
 <div class="hv2"><h1 style="font-size:clamp(26px,4vw,36px)">競技場怎麼打</h1><button class="btn s" data-vt="arena" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.9l11-6.800a1 1 0 0 0 0-1.800l-11-6.800A1 1 0 0 0 8 5.200z" fill="currentColor"/></svg>看這一段影片</button></div><p class="lead">一隊 5 隻，三戰兩勝，同一隻一場只能出一次。</p>
@@ -543,7 +544,7 @@ const TIER=[
 ['T4','較弱',[
 ['感染吸血',[51,68,63],[6,26,23],'純種就能養，打護盾隊很穩。','派傷害最高的先打，不要拖時間。','leech'],
 ['護盾耐打',[40,39,35],[45,19,42],'撐得久，但傷害太低，常常拖到最後還是輸。','照平常的順序打就好。']]]];
-const LOG=[['2026/12/29','查詢頁加入傷害判定和 65 條特性的效果詳解，可以查老頑摩和反傷甲擋得住哪些傷害。狀態和特性名稱加上說明，指到或點一下就會彈出來。查詢、貼貼和上場頁改成書櫃，選一本就會打開。模擬對戰改為 Beta 測試版，招式大修：範圍招式改成遊戲裡的大小，出招前會有紅色預告；魯斯王、霍德爾、格斯塔絲、聖諭邪魘、英卡洛斯、聖甲·蓋亞、莫伊萊、至序聖華、列奧尼達換成遊戲裡的特效；譜尼的雷射線會顯示了。'],['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+const LOG=[['2026/12/29','查詢頁加入傷害判定和 65 條特性的效果詳解，可以查老頑摩和反傷甲擋得住哪些傷害。狀態和特性名稱加上說明，指到或點一下就會彈出來。查詢、貼貼和上場頁改成書櫃，選一本就會打開。模擬對戰改為 Beta 測試版，招式大修：範圍招式改成遊戲裡的大小，出招前會有紅色預告；魯斯王、霍德爾、格斯塔絲、聖諭邪魘、英卡洛斯、聖甲·蓋亞、莫伊萊、至序聖華、列奧尼達換成遊戲裡的特效；譜尼的雷射線會顯示了。'],['2026/12/29','模擬對戰可以分享蘇摩了。產生連結傳給朋友，點開或貼上就能直接帶入，也可以把整場兩隻一起分享。'],['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -906,7 +907,8 @@ const simSide=k=>{const o=st.sim[k],s=sp(o.sp),pool=o.mix?T.map((_,i)=>i):s[9],f
  <ul class="st5">${NL[o.nat].map((l,j)=>`<li><span>${STN[j]}</span><i><i style="width:${(l-1)/.2}%;background:${SC[k]}"></i></i><b>${grid5(l)}</b></li>`).join('')}</ul>
  <div class="str">${o.tr.map(([t,l],x)=>`<div class="slot"><div class="row" style="gap:8px;flex-wrap:nowrap"><button class="btn s" style="min-width:44px;padding:0 12px" data-sdl="${k},${x}" aria-label="移除${T[t][0]}">✕</button><b>${T[t][0]}</b></div><div class="lv" role="group" aria-label="${T[t][0]}等級">${LV.map((v,z)=>`<button data-slv="${k},${x},${z+1}" aria-pressed="${l===z+1}">${v}</button>`).join('')}</div></div>`).join('')}
  ${o.tr.length<4&&free.length?`<label class="f" for="sa${k}">加一條特性（目前 ${o.tr.length} 條，最多 4 條）<select id="sa${k}"><option value="">選擇特性</option>${op(free)}</select></label>`:''}</div>
- <div class="row"><button class="btn s" data-srd="${k}">隨機一隻</button>${st.cards.length?`<label class="f" for="sc${k}" style="flex:1 1 170px"><select id="sc${k}" aria-label="帶入我養的蘇摩"><option value="">帶入我養的蘇摩</option>${st.cards.map(c=>`<option value="${c.id}">${esc(c.nick||nm(c.sp))}</option>`).join('')}</select></label>`:''}</div>`};
+ <div class="row"><button class="btn s" data-srd="${k}">隨機一隻</button>${st.cards.length?`<label class="f" for="sc${k}" style="flex:1 1 170px"><select id="sc${k}" aria-label="帶入我養的蘇摩"><option value="">帶入我養的蘇摩</option>${st.cards.map(c=>`<option value="${c.id}">${esc(c.nick||nm(c.sp))}</option>`).join('')}</select></label>`:''}</div>
+ <div class="row shb"><button class="btn s" data-sho="${k}">產生連結</button><button class="btn s" data-shn="${k}">帶入連結</button></div>`};
 const op2=(t,cur)=>S.map((s,i)=>i+1).filter(i=>sp(i)[5]===t).map(i=>`<option value="${i}"${i===cur?' selected':''}>${nm(i)}</option>`).join('');
 const drawSim=()=>{for(const k of[0,1])$('sim'+k).innerHTML=simSide(k);if(!run)simIdle()};
 // 改了設定就停掉正在打的那場，舊的勝率也不留
@@ -1012,6 +1014,28 @@ const simClick=e=>{let b;
  if(b=D(e,'slv')){const[k,x,l]=b.dataset.slv.split(',').map(Number);simEdit(k,o=>o.tr[x][1]=l);return 1}
  if(b=D(e,'srd')){simEdit(+b.dataset.srd,o=>{o.sp=1+rnd(S.length);const s=sp(o.sp);o.nat=o.mix?rnd(40):s[8][rnd(s[8].length)];const p=o.mix?T.map((_,i)=>i):[...s[9]];o.tr=[];while(o.tr.length<4&&p.length)o.tr.push([p.splice(rnd(p.length),1)[0],1+rnd(3)])});return 1}};
 const simChange=t=>{const m=/^s([snac])([01])$/.exec(t.id);if(!m||t.value==='')return m;const k=+m[2],v=+t.value;simEdit(k,o=>{if(m[1]==='s'){if(o.mix)o.sp=v;else Object.assign(o,preset(v))}if(m[1]==='n')o.nat=v;if(m[1]==='a'&&o.tr.length<4&&!o.tr.some(x=>x[0]===v))o.tr.push([v,2]);if(m[1]==='c'){const c=st.cards.find(c=>c.id===v);if(c)Object.assign(o,{sp:c.sp,mix:1,nat:c.nat>=0?c.nat:sp(c.sp)[8][0],tr:c.tr.map(x=>[...x])})}});return 1};
+// 分享蘇摩：#sim=種類-性格-混種-特性，兩隻用 _ 隔開。特性是編號加等級，a、b、c 是 I、II、III
+const enS=o=>[o.sp,o.nat,o.mix?1:0,...o.tr.map(([t,l])=>t+'abc'[l-1])].join('-');
+const deS=x=>{const a=x.split('-');if(a.length<3)return null;const o={sp:+a[0],nat:+a[1],mix:+a[2]?1:0,tr:a.slice(3).map(v=>[parseInt(v),'abc'.indexOf(v.slice(-1))+1])};if(!okSim(o)||new Set(o.tr.map(v=>v[0])).size!==o.tr.length)return null;const s=sp(o.sp);if(!s[8].includes(o.nat)||o.tr.some(v=>!s[9].includes(v[0])))o.mix=1;return o};
+const deL=t=>{const m=/sim=((?:\d+-\d+-[01](?:-\d+[abc])*)(?:_\d+-\d+-[01](?:-\d+[abc])*)?)(?![\w-])/.exec(t);if(!m)return null;const r=m[1].split('_').map(deS);return r.every(Boolean)?r:null};
+const shU=l=>location.href.split(/[?#]/)[0]+'#sim='+l.map(enS).join('_');
+const shC=(o,b='')=>`<div class="shc"><div class="im">${pic(o.sp,0)}</div><div><h3>${nm(o.sp)}</h3><p class="note">${sp(o.sp)[7]}・${N[o.nat]}・${o.mix?'混種':'純種'}</p><div class="ts">${o.tr.map(([t,l])=>chip(t,l)).join('')||'<span class="note">沒有特性</span>'}</div>${b}</div></div>`;
+const shD=(h,b)=>{dlg.innerHTML=`<div class="dx"><button data-x aria-label="關閉">✕</button></div><div class="db shd"><h2 id="dn">${h}</h2>${b}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+const shCopy=async()=>{const i=$('shu');try{await navigator.clipboard.writeText(i.value)}catch{i.focus();i.select();let k=0;try{k=document.execCommand('copy')}catch{}if(!k){dlg.querySelector('[data-shc]').textContent='請長按連結複製';return}}const b=dlg.querySelector('[data-shc]');b.textContent='已複製';setTimeout(()=>{if(b.isConnected)b.textContent='複製連結'},1800)};
+const shOut=l=>shD(l.length>1?'分享這一場':'分享這隻蘇摩',`<p>把連結傳給朋友，點開就能帶進模擬對戰。</p>${l.map(o=>shC(o)).join('')}<label class="f" for="shu">連結<input id="shu" readonly value="${shU(l)}"></label><div class="row"><button class="btn" data-shc>複製連結</button>${navigator.share?'<button class="btn s" data-shs>傳給朋友</button>':''}</div>`);
+let shL=null;const shPut=k=>l=>shC(l,`<div class="row" style="margin-top:10px">${[0,1].map(i=>`<button class="btn${k===i?'':' s'}" data-shp="${shL.indexOf(l)},${i}">放${SN[i]}</button>`).join('')}</div>`);
+const shBody=k=>shL.length>1?`<button class="btn" data-shb>兩隻都帶入</button>${shL.map(shPut(-1)).join('')}`:shPut(k)(shL[0]);
+const shGet=l=>{shL=l;shD(l.length>1?'收到一場對戰':'收到一隻蘇摩',`<p>${l.length>1?'可以整場帶入，也可以只選一隻。':'選牠要站哪一邊，會換掉那邊原本的蘇摩。'}</p>${shBody(1)}`)};
+const shIn=k=>shD('帶入蘇摩',`<label class="f" for="shi">貼上朋友給的連結<input id="shi" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在這裡貼上"></label><div id="shr" class="shd" aria-live="polite"></div>`);
+const simPut=f=>{f();st.sim=st.sim.map(o=>({sp:o.sp,mix:o.mix,nat:o.nat,tr:o.tr.map(v=>[...v])}));save();run=0;pend++;$('simo').innerHTML='';dlg.close();drawSim()};
+// 從連結進來：先問要放哪邊，網址換回 #sim，重新整理才不會再問一次
+const shOpen=()=>{if(!location.hash.startsWith('#sim='))return;const l=deL(location.hash);history.replaceState(null,'','#sim');l?shGet(l):toast('這個連結不完整，請朋友重新分享')};
+document.addEventListener('input',e=>{if(e.target.id!=='shi')return;const v=e.target.value.trim(),l=v&&deL(v);if(l)shL=l;$('shr').innerHTML=l?shBody(+e.target.dataset.k):v?'<p>找不到蘇摩，請確認連結有貼完整。</p>':''});
+document.addEventListener('click',e=>{let b;const q=k=>b=e.target.closest(`[data-${k}]`);
+ if(q('sho'))return shOut(b.dataset.sho==='2'?st.sim:[st.sim[+b.dataset.sho]]);if(q('shn'))return shIn(+b.dataset.shn);if(q('shc'))return shCopy();
+ if(q('shs'))return navigator.share({title:'蘇摩模擬對戰',url:$('shu').value}).catch(()=>{});
+ if(q('shb'))return simPut(()=>{st.sim=shL.slice(0,2)}),toast('兩隻都帶入了');
+ if(q('shp')){const[i,k]=b.dataset.shp.split(',').map(Number);simPut(()=>{st.sim[k]=shL[i]});toast(`${nm(shL[i].sp)}已放到${SN[k]}`)}});
 
 // 書櫃：每一頁一座。[編號, 書名, 這本寫什麼, 書皮顏色, 書背圖, 高度]
 const W5='#fff',SHF={find:{sit:1,hint:'想查什麼，就抽哪一本。',b:[['food','食物配方','手上的食物能養誰',['#e4572e',W5],()=>food('J'),.94],['mats','材料清單','想養的蘇摩總共要多少食物',['#f2a93b','#3a2400'],()=>'<img src="img/bag.webp" alt="">',.86],['wash','特性出處','一條特性去哪裡洗',['#3f9d5a',W5],()=>pic(9,0),1],['nats','性格一覽','40 種性格的五項數值',['#2f8fb3',W5],()=>pic(35,0),.9],['caps','能力上限','每一格加多少',['#6d5bb8',W5],()=>pic(28,0),.97],['vals','特性數值','三個等級差多少',['#d2568b',W5],()=>pic(50,0),.88],['dmg','傷害判定','老頑摩、反傷甲擋得住什麼',['#b23a3a',W5],()=>pic(11,0),1],['seer','特性詳解','65 條特性的完整效果',['#1f6f64',W5],()=>pic(30,0),.92]]},
@@ -1029,9 +1053,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b
  const u=e.target.closest('.bkup');if(u){const L=u.closest('.lib');L.scrollIntoView({behavior:CALM?'auto':'smooth'});L.querySelector('.bk.on')?.focus({preventScroll:true})}});
 
 /* ── 切換頁面 ── */
-const V=['pick','raise','breed','sim','arena','find'],view=()=>{const h=location.hash.slice(1);return BV[h]?BV[h]:V.includes(h)?h:'pick'};
+const V=['pick','raise','breed','sim','arena','find'],view=()=>{const h=location.hash.slice(1).split('=')[0];return BV[h]?BV[h]:V.includes(h)?h:'pick'};
 const show=(top=1)=>{const v=view();V.forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('hero').hidden=v!=='pick';
- ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,sim:drawSim,arena(){}})[v]();const nt=Object.keys(BV).find(k=>location.hash==='#'+k);if(SHF[v])openBk(v,BV[nt]?nt:null);if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
+ ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,sim:drawSim,arena(){}})[v]();const nt=Object.keys(BV).find(k=>location.hash==='#'+k);if(SHF[v])openBk(v,BV[nt]?nt:null);if(v==='sim')shOpen();if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
 const enter=(n,ms=900)=>{if(CALM)return;n.classList.remove('in');void n.offsetWidth;n.classList.add('in');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('in'),ms)};
 const rv=CALM?null:new IntersectionObserver(r=>r.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');rv.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
 if(rv)document.querySelectorAll('.rules .box,.line,#v-pick section,#v-breed section,#v-find section,#v-arena section,.chan .tx,.chan img').forEach(n=>{n.classList.add('rv');rv.observe(n)});
