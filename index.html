@@ -357,6 +357,35 @@ button.shc{width:100%;text-align:left}button.shc:hover{border-color:var(--teal)}
 .code{display:flex;justify-content:center;gap:10px}.code b{width:62px;height:74px;display:grid;place-items:center;border-radius:16px;background:var(--gold);color:var(--goldi);font-size:40px;line-height:1}.ctr{text-align:center}#shi{font-size:18px}#shi::placeholder{opacity:.7}
 .tsr{display:grid;gap:4px}.tsl{max-height:264px;overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--line);border-radius:15px;background:var(--card)}.tsl button{display:block;width:100%;min-height:48px;padding:7px 13px}.tsl button+button{border-top:1px solid var(--line)}.tsl b{display:block;line-height:1.35}.tsl span{display:block;font-size:14px;line-height:1.4;color:var(--soft)}.tsl button:hover,.tsl [aria-selected=true]{background:var(--sub)}.tsl .note{padding:12px 13px;margin:0}
 
+/* 模擬宇宙 */
+#v-find .bk .em{max-width:100%}
+#dispatch .workBox,.workZone{border-radius:18px;background:var(--card);border:1px solid var(--line);margin-top:14px;overflow:hidden}
+#dispatch .workBox{padding:14px}
+#workQuery{width:100%;background:var(--sub);color:var(--ink);border:1px solid var(--line);padding:10px 14px;font-size:16px;border-radius:12px}
+#workAreas,.workLoot,.workHead,.workZone header{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#workAreas{margin:12px 0}
+#workAreas button{text-align:center;padding:8px 13px;min-height:42px;background:var(--sub);border-radius:24px;font-size:15px;font-weight:700}
+#workAreas button[aria-pressed=true]{background:var(--teal);color:var(--card)}
+#workStatus,.workIntro,.workHelp{font-size:15px;color:var(--soft)}
+#dispatch .workIntro,.workHelp{margin:12px 2px 0}
+.workHelp summary,.workHelp a{cursor:pointer;color:var(--teal);font-weight:700}
+.workZone header{justify-content:space-between;background:var(--sub);padding:12px 16px}
+.workZone h3{font-size:20px;margin:0}
+.workLoot span{display:inline-flex;align-items:center;gap:4px;font-size:14px}
+#dispatch .workLoot img{width:26px;height:26px;object-fit:contain}
+.workGroup{padding:12px 16px 16px;border-top:1px solid var(--line)}
+.workHead{margin-bottom:10px}
+.workHead label{margin-left:auto;font-size:14px;color:var(--soft)}
+.workHead input{border-radius:9px;border:1px solid var(--line);color:var(--ink);padding:6px 2px;margin:0 4px;width:72px;font-size:16px;text-align:center;background:var(--sub);appearance:textfield}
+.workHead input::-webkit-inner-spin-button{appearance:none}
+.workBest:not(:empty){font-size:14px;background:var(--gold);color:var(--goldi);font-weight:800;padding:3px 9px;border-radius:16px}
+.workTop{box-shadow:inset 4px 0 var(--gold)}
+.workPets{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px}
+.workPets button{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--sub);border-radius:13px;padding:7px 2px;font-size:15px;line-height:1.4}
+.workPets button:hover,#workAreas button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.workPets img{width:74px;height:66px;object-fit:contain}
+@media(max-width:759px){#v-find .books{gap:2px}#v-find .bk{min-width:0}#v-find .bk .em{width:100%}#v-find .bk .em>*{max-width:100%}.workGroup,.workZone header{padding:11px}.workPets{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px}.workPets button{font-size:14px}#workAreas{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#workAreas button{padding:6px 0;font-size:14px}}@media(max-width:355px){#workAreas{grid-template-columns:repeat(2,1fr)}}
+
 /* 混種模擬 */
 @media(max-width:759px){nav .w{grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding-inline:2px}nav .beta{font-size:8px;padding:2px 3px;top:2px;left:calc(50% + 4px)}nav a{font-size:12px}}
 @media(min-width:760px) and (max-width:1050px){nav .w{gap:2px}nav a{font-size:15px;gap:4px;padding:0 8px}nav .logo{font-size:16px}}
@@ -655,6 +684,21 @@ button.mxshow .mxart{overflow:visible}
 <div id="v-find" hidden>
 <div class="hv2"><h1 style="font-size:clamp(26px,4vw,36px)">查詢</h1><button class="btn s" data-vt="find" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.9l11-6.800a1 1 0 0 0 0-1.800l-11-6.800A1 1 0 0 0 8 5.200z" fill="currentColor"/></svg>看這一段影片</button></div>
 <div class="lib">
+<section id="dispatch" hidden>
+<h2>模擬宇宙 · 打工加成</h2>
+<p class="lead">想拿袋裝友誼？先看茫茫宇宙。每區可派一隊，最多 5 隻，同一隻不能同時派往兩區。</p>
+<div class="workBox">
+<input id="workQuery" type="search" aria-label="搜尋全部區域或蘇摩" placeholder="搜尋全部區域或蘇摩，例如雷伊">
+<div id="workAreas" role="group" aria-label="選擇派遣地點"></div>
+<div id="workStatus" role="status"></div>
+</div>
+<p class="workIntro">公開派遣表只列加成分組，沒有百分比。填入遊戲顯示的單隻加成，同區各組填齊後會標出最高值，並列也會顯示。<span id="workSave">數字只存在這個瀏覽器。</span></p>
+<details class="workHelp"><summary>怎麼看分組和混種加成？</summary>
+<p>第 1 組和第 2 組對應派遣表的 bonus1 和 bonus2，編號不代表高低。卡蘭、羅格、裂空與上古戰場各只有一個加成組。聖光靈神 sp 同時出現在茫茫宇宙的第 2、3 欄，單獨記錄一次，兩欄不相加。</p>
+<p>請用純種蘇摩比對各組，輸入 10 代表 +10%。混種要看實際派遣畫面，外觀比例不能直接當成打工加成。點選區域會清空搜尋，打字則重新搜尋全部七區。</p>
+<a href="https://github.com/oldml/seer-config-dump/blob/c2273e17a5d0ad06db3b5383568fcab076515f06/config/SomuaDispatchConfig.json" target="_blank" rel="noopener">公開派遣表 ↗</a> · <a href="https://github.com/oldml/seer-config-dump/blob/c2273e17a5d0ad06db3b5383568fcab076515f06/config/SomuaModelConfig.json" target="_blank" rel="noopener">角色對照表 ↗</a></details>
+<div id="workList"></div>
+</section>
 <section id="food" hidden><h2>手上的食物能養誰</h2><p class="lead" id="beT"></p><div class="box" style="margin-top:12px;display:grid;gap:14px"><div class="bench" id="bench"></div><div class="shelf" id="shelf"></div><div class="row"><button class="btn s" data-bx>清空六格</button></div></div><div class="res" id="res" style="margin-top:12px"></div></section>
 <section id="mats" hidden><h2>材料清單</h2><div class="box" id="want" style="margin-top:12px"></div></section>
 <section id="wash" hidden><h2>這條特性去哪裡洗</h2><div class="box" style="margin-top:12px;display:grid;gap:14px"><label class="f" for="tsel">特性<select id="tsel"></select></label><div id="tout"></div></div></section>
@@ -1295,9 +1339,60 @@ document.addEventListener('click',e=>{let b;const q=k=>b=e.target.closest(`[data
  if(q('shp')){const[i,k]=b.dataset.shp.split(',').map(Number);simPut(()=>{st.sim[k]=shL[i]});toast(`${nm(shL[i].sp)}已放到${SN[k]}`)}});
 
 // 書櫃：每一頁一座。[編號, 書名, 這本寫什麼, 書皮顏色, 書背圖, 高度]
-const W5='#fff',SHF={find:{sit:1,hint:'想查什麼，就抽哪一本。',b:[['food','食物配方','手上的食物能養誰',['#e4572e',W5],()=>food('J'),.94],['mats','材料清單','想養的蘇摩總共要多少食物',['#f2a93b','#3a2400'],()=>'<img src="img/bag.webp" alt="">',.86],['wash','特性出處','一條特性去哪裡洗',['#3f9d5a',W5],()=>pic(9,0),1],['nats','性格一覽','40 種性格的五項數值',['#2f8fb3',W5],()=>pic(35,0),.9],['caps','能力上限','每一格加多少',['#6d5bb8',W5],()=>pic(28,0),.97],['vals','特性數值','三個等級差多少',['#d2568b',W5],()=>pic(50,0),.88],['dmg','傷害判定','老頑摩、反傷甲擋得住什麼',['#b23a3a',W5],()=>pic(11,0),1],['seer','特性詳解','65 條特性的完整效果',['#1f6f64',W5],()=>pic(30,0),.92]]},
+const W5='#fff',SHF={find:{sit:1,hint:'想查什麼，就抽哪一本。',b:[['food','食物配方','手上的食物能養誰',['#e4572e',W5],()=>food('J'),.94],['dispatch','打工加成','七區加成名單與產出道具',['#3755a2',W5],()=>pic(67,0),.96],['mats','材料清單','想養的蘇摩總共要多少食物',['#f2a93b','#3a2400'],()=>'<img src="img/bag.webp" alt="">',.86],['wash','特性出處','一條特性去哪裡洗',['#3f9d5a',W5],()=>pic(9,0),1],['nats','性格一覽','40 種性格的五項數值',['#2f8fb3',W5],()=>pic(35,0),.9],['caps','能力上限','每一格加多少',['#6d5bb8',W5],()=>pic(28,0),.97],['vals','特性數值','三個等級差多少',['#d2568b',W5],()=>pic(50,0),.88],['dmg','傷害判定','老頑摩、反傷甲擋得住什麼',['#b23a3a',W5],()=>pic(11,0),1],['seer','特性詳解','65 條特性的完整效果',['#1f6f64',W5],()=>pic(30,0),.92]]},
 breed:{sit:15,hint:'想多了解哪一件事，就抽哪一本。',b:[['steps','配種步驟','一代一代怎麼排，什麼時候停',['#e4572e',W5],()=>pic(10,0),1],['jobs','父母分工','本命、特性父母、性格父母',['#2f8fb3',W5],()=>pic(3,0),.9],['gene','條數世代','條數、新特性的顏色和世代',['#3f9d5a',W5],()=>pic(9,0),.95],['secs','魂印秒數','每種性格幾秒出手一次',['#6d5bb8',W5],()=>pic(11,0),.88],['looks','留住外觀','怎麼貼才會像本命',['#d2568b',W5],()=>pic(1,0),.98],['ratio','外觀比例','同一對父母，小孩差多少',['#f2a93b','#3a2400'],()=>pic(35,0),.91]]},
 arena:{sit:28,hint:'排行、對手和獎勵都在這裡，點一本打開。',b:[['tier','T 度排行','哪一隊強，怎麼對付',['#e03c3c',W5],()=>pic(TIER[0][2][0][1][0],0),1],['foe','對手打法','遇到六種對手怎麼打',['#2f8fb3',W5],()=>pic(30,0),.92],['tasks','每週任務','每週固定拿 36 袋裝友誼',['#3f9d5a',W5],()=>'<img src="img/bag.webp" alt="">',.97],['once','一次獎勵','圖鑑和段位，共 100 袋',['#f2a93b','#3a2400'],()=>'<img src="img/gold.webp" alt="">',.88]]}};
+
+// 模擬宇宙：以 petID 對照派遣表。93311 同時列在 bonus2 和 bonus3，獨立顯示一次。
+(()=>{
+const zones=[["帕諾星系","kA-",[[2,[70,50,4706,4761]],[1,[108,62,10]]]],["卡蘭星系","wJ-",[[2,[215,1633,2652,3667]]]],["羅格星系","bF-",[[2,[261]]]],["裂空星系","gE-",[[2,[798,875]]]],["賽爾號","yK-",[[2,[3577,3328,3437]],[1,[4647,4648,4649]]]],["上古戰場","pr-",[[2,[3613,3740,3711,3456,3529,3467,3886,3697,4676,3627,4467,3516,4186,3200,4004,4327,3807,3393,4125]]]],["茫茫宇宙","",[[3,[93311]],[2,[3311,2987,3291,3550,3788,4762,5000,3414,4717,4554]],[1,[3986,4169,4321,4450,3673,3541,4377,4500,4510,4636,4586,4515,4643,4644,4853,3056,4275]]]]];
+const byPet=new Map(S.map((s,i)=>[s[2],i+1])), root=$('dispatch'), key='suma-dispatch-rates-1';
+let rates={},area=-1;
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')rates=saved}catch{}
+const valid=v=>Number.isFinite(v)&&v>=0&&v<=10000;
+const row=(z,g)=>z+'-'+g;
+const normalize=t=>t.normalize('NFKC').toLowerCase().replace(/[·．.\s]/g,'');
+const names=(ids)=>ids.map(id=>byPet.get(id)).filter(Boolean);
+const rewards=f=>f?[...f].map(c=>'<span>'+food(c)+FOOD[c][0]+'</span>').join(''):'<span><img src="img/bag.webp" alt="">袋裝友誼</span><span><img src="img/gold.webp" alt="">金色奇蹟</span>';
+const options=$('workAreas'), search=$('workQuery'), results=$('workList');
+options.innerHTML=['全部',...zones.map(a=>a[0])].map((label,i)=>`<button data-area="${i-1}" aria-pressed="${!i}">${label}</button>`).join('');
+results.innerHTML=zones.map(([name,f,groups],z)=>`<article class="workZone">
+<header><h3>${name}</h3><span class="workLoot">${rewards(f)}</span></header>
+${groups.map(([g,ids])=>`<div class="workGroup"><div class="workHead"><strong>${groups.length===1?'加成名單':g===3?'SP 雙欄':g===2?'第 2 組':'第 1 組'}</strong><span class="workBest"></span>
+<label>加成 +<input type="number" min="0" max="10000" step="any" inputmode="decimal" placeholder="—" aria-label="${name} ${nm(byPet.get(ids[0]))}這組的加成百分比" data-rate="${row(z,g)}" value="${valid(rates[row(z,g)])?rates[row(z,g)]:''}">%</label></div>
+<div class="workPets">${names(ids).map(i=>`<button data-sp="${i}"><img loading="lazy" src="${src(i)}" alt=""><b>${nm(i)}</b></button>`).join('')}</div></div>`).join('')}</article>`).join('');
+function rank(z){
+ const groups=zones[z][2], vals=groups.map(([g])=>rates[row(z,g)]), full=vals.every(valid);
+ [...results.children[z].querySelectorAll('.workGroup')].forEach((el,i)=>{
+ const best=full&&vals[i]===Math.max(...vals);
+ el.classList.toggle('workTop',best||groups.length===1);
+ el.querySelector('.workBest').textContent=best?'★ 自填最高 +'+vals[i]+'%':groups.length===1?'★ 最高（唯一組）':'';
+ });
+}
+zones.forEach((_,z)=>rank(z));
+results.addEventListener('input',e=>{
+ const n=e.target,k=n.dataset.rate;if(!k)return;
+ if(valid(n.valueAsNumber))rates[k]=n.valueAsNumber;else delete rates[k];
+ rank(+k.split('-')[0]);
+ try{localStorage.setItem(key,JSON.stringify(rates))}catch{$('workSave').textContent='目前只能在這次開啟頁面時保留數值。'}
+});
+function filter(){
+ const q=normalize(search.value);let count=0;
+ [...options.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.area===area)));
+ [...results.children].forEach((el,z)=>{
+ const all=normalize(zones[z][0]).includes(q);let hits=0;
+ el.querySelectorAll('.workGroup').forEach(group=>{
+ let n=0;group.querySelectorAll('button[data-sp]').forEach(b=>{
+ const s=sp(+b.dataset.sp);b.hidden=!(all||[s[0],s[1]].some(t=>normalize(t).includes(q)));if(!b.hidden)n++;
+ });group.hidden=!n;hits+=n;
+ });
+ el.hidden=!hits||(area>=0&&area!==z);if(!el.hidden)count+=hits;
+ });
+ $('workStatus').textContent=count?'共 '+count+' 種蘇摩 · 點頭像看養成方式':q&&normalize('巨嬰蘇摩巨婴苏摩').includes(q)?'巨嬰蘇摩沒有獨立的加成分組。':'找不到符合的蘇摩，試試其他名字或選「全部」。';
+}
+options.addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(b){area=+b.dataset.area;search.value='';filter()}});
+search.addEventListener('input',()=>{area=-1;filter()});filter();
+})();
 const BV={};Object.entries(SHF).forEach(([v,s])=>s.b.forEach(b=>BV[b[0]]=v));
 const lib=v=>document.querySelector('#v-'+v+' .lib'),qs=(v,s)=>lib(v).querySelector(s);
 Object.entries(SHF).forEach(([v,s])=>{const L=lib(v);L.insertAdjacentHTML('afterbegin',`<p class="lead bkh"></p><div class="case"><div class="books" style="--n:${s.b.length}">${s.b.map(([k,n,d,[c,t],im,h])=>`<button class="bk" data-bk="${k}" aria-expanded="false" aria-controls="${k}" aria-label="${n}，${d}" style="--c:${c};--t:${t}${t===W5?"":";--o:"+t};--h:${h}"><b>${n.replace(" ","")}</b><span class="em">${im()}</span></button>`).join('')}<span class="sit" aria-hidden="true">${pic(s.sit,0)}</span></div></div><ul class="bkn">${s.b.map(([k,n,d,[c]])=>`<li><button data-bk="${k}" style="--c:${c}"><b>${n}</b><span>${d}</span></button></li>`).join('')}</ul>`);L.insertAdjacentHTML('beforeend','<button class="btn bkup" hidden>回書櫃</button>')});
