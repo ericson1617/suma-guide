@@ -356,6 +356,151 @@ dialog.in .food li{animation:pop .4s var(--spr) backwards}dialog.in .food li:nth
 button.shc{width:100%;text-align:left}button.shc:hover{border-color:var(--teal)}.shd h3{font-size:18px}.shc>span{display:block}.shc>.im{display:grid}
 .code{display:flex;justify-content:center;gap:10px}.code b{width:62px;height:74px;display:grid;place-items:center;border-radius:16px;background:var(--gold);color:var(--goldi);font-size:40px;line-height:1}.ctr{text-align:center}#shi{font-size:18px}#shi::placeholder{opacity:.7}
 .tsr{display:grid;gap:4px}.tsl{max-height:264px;overflow-y:auto;overscroll-behavior:contain;border:2px solid var(--line);border-radius:15px;background:var(--card)}.tsl button{display:block;width:100%;min-height:48px;padding:7px 13px}.tsl button+button{border-top:1px solid var(--line)}.tsl b{display:block;line-height:1.35}.tsl span{display:block;font-size:14px;line-height:1.4;color:var(--soft)}.tsl button:hover,.tsl [aria-selected=true]{background:var(--sub)}.tsl .note{padding:12px 13px;margin:0}
+
+/* 混種模擬 */
+@media(max-width:759px){nav .w{grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding-inline:2px}nav .beta{font-size:8px;padding:2px 3px;top:2px;left:calc(50% + 4px)}nav a{font-size:12px}}
+@media(min-width:760px) and (max-width:1050px){nav .w{gap:2px}nav a{font-size:15px;gap:4px;padding:0 8px}nav .logo{font-size:16px}}
+@media(min-width:760px) and (max-width:849px){nav a{padding:0 5px}}
+.mxshortcut{margin-top:12px}
+#v-mix,#mxd{--berry:light-dark(#bf3354,#ffafbc);--pale:light-dark(#fff2e4,#4d392d);--mint:light-dark(#ddf5e9,#184b43);--hot:light-dark(#c34f1b,#ffa97b)}
+.mxi{display:inline-block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.mxtop,.mxhead,.mxhead>div,.mxdhead,.mxundo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mxtop h1{font-size:clamp(26px,4vw,34px);line-height:1.3}
+#mxbook{font-size:15px;min-height:44px;padding:0 16px;gap:6px;background:var(--card)}
+#mxbook svg{color:var(--berry)}
+.mxlayout{display:grid;gap:16px;grid-template-columns:minmax(344px,4fr) minmax(0,6fr);grid-template-areas:"parents result" "filters result" "filters grid" "filters .";grid-template-rows:auto auto auto 1fr;align-items:start;margin-top:18px}
+.mxworkspace{display:contents}.mxlayout .box{min-width:0;box-shadow:0 4px 0 rgb(31 92 69/.06)}
+.mxpair{grid-area:parents}.mxhero{grid-area:result}.mxparts{grid-area:filters}.mxwall{grid-area:grid}
+.mxhead{min-height:38px;gap:4px;margin-bottom:10px}
+.mxhead h2{font-size:21px;display:flex;align-items:center;gap:9px}.mxhead>div{gap:8px}
+.mxtxt,.mxround,.mxpager button,.mxtabs button,.mxname{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:800}
+.mxtxt{min-height:40px;color:var(--teal);font-size:14px}.mxtxt svg{width:17px}.mxtxt:hover{text-decoration:underline}
+.mxround{flex-shrink:0;width:42px;height:42px;border-radius:50%;background:var(--card);box-shadow:0 2px 4px #17322f20;color:var(--ink)}
+.mxround:hover{transform:scale(1.06)}
+.mxlayout button:disabled{opacity:.4;cursor:default;transform:none}
+.mxparents{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+.mxparents>.mxround{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);border:2px solid var(--line);z-index:1}
+.mxparents>.mxround:hover{color:var(--teal);border-color:var(--teal)}
+.mx0{--color:var(--teal);--fill:var(--mint)}.mx1{--color:var(--hot);--fill:var(--pale)}
+.mxparent{position:relative;border:2px solid transparent;border-radius:17px;background:var(--fill);display:grid;gap:6px;justify-items:center;padding:12px 6px 8px;transition:border-color .15s}
+.mxparent:hover,.mxpart:hover,.mxpart[aria-pressed=true]{border-color:var(--color)}
+.mxside{font-weight:800;position:absolute;left:6px;top:6px;font-size:12px;background:var(--card);color:var(--color);border-radius:9px;padding:1px 7px}
+.mxart{display:grid;place-items:center;width:100%;overflow:hidden;line-height:1}
+.mxart canvas,.mxopt>img{display:block;object-fit:contain;width:100%;height:100%;min-height:0}
+.mxparent .mxart{height:clamp(84px,8.4vw,108px);width:77%;filter:drop-shadow(0 4px 0 #142f3214)}
+.mxname{font-size:16px;max-width:100%;background:var(--card);border-radius:22px;padding:5px 12px}
+.mxname b,.mxpart span:last-of-type,.mxopt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxname svg{width:15px;color:var(--color)}
+.mxhero.box{overflow:hidden;padding:0}
+.mxstage{position:relative;isolation:isolate;background:radial-gradient(ellipse 45% 75% at 50% 48%,#f8ffe4bf,transparent),linear-gradient(#84dce3,#d8f8e2 65%);height:clamp(264px,25vw,330px)}
+.mxscene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.mxstage::before{content:'';position:absolute;bottom:8%;height:17%;width:51%;left:24.5%;border-radius:50%;background:#effcb0;box-shadow:0 5px 0 #a0d670,0 11px 0 #619f7133}
+.mxstage::after{content:'';position:absolute;bottom:12%;height:7%;width:32%;left:34%;border-radius:50%;background:#86ab58;opacity:.45;filter:blur(3px);z-index:0}
+.mxstage .mxround,.mxflag{position:absolute;z-index:2;background:#fffef5ed;color:#184b43}
+.mxflag{top:15px;left:15px;font-size:14px;font-weight:800;padding:6px 12px;border-radius:40px;font-variant-numeric:tabular-nums}
+#mxheart{top:14px;right:14px;color:#c7375d}
+#mxheart[aria-pressed=true] svg{fill:currentColor}
+.mxshare{bottom:14px;right:14px}.mxflip{bottom:14px;left:14px}.mxflip[aria-pressed=true]{background:#165e54;color:white}
+.mxreverse :is(.mxshow,.mxthumb) .mxart,[data-facing="1"] .mxart{transform:scaleX(-1)}
+.mxprev,.mxnext{top:calc(50% - 21px)}.mxprev{left:14px}.mxnext{right:14px}
+.mxshow{position:absolute;inset:6% 20% 15%;z-index:1;pointer-events:none}
+.mxshow .mxart{height:100%;filter:drop-shadow(0 4px 1px #1f59461c)}
+.mxshow canvas{object-position:center bottom}
+@media(prefers-reduced-motion:no-preference){.mxshow canvas{animation:mxarrive .32s var(--spr);transform-origin:center bottom}@keyframes mxarrive{from{transform:translateY(-6px) scale(.94);opacity:.65}}}
+.mxactions{display:flex;align-items:center;gap:10px;justify-content:center}
+.mxhero>.mxactions{padding:14px 18px}
+.mxactions .btn{flex:1;padding-inline:8px;white-space:nowrap;gap:6px}
+.mxhero .mxactions .btn:last-child{flex:1.36}
+.mxcount{font-size:13px;padding:4px 9px;background:var(--sub);color:var(--teal);border-radius:99px}
+.mxwall.box,.mxparts.box,.mxpair.box{padding:12px 18px 18px}
+.mxfilter .note{margin-bottom:11px}
+.mxline{display:grid;grid-template-columns:64px 1fr 1fr;gap:7px;align-items:center;margin-top:7px;font-size:14px}
+.mxline>b{font-size:14px;line-height:1.2}
+.mxpart{display:flex;align-items:center;gap:6px;padding:5px 8px 5px 4px;border-radius:13px;min-height:48px;border:2px solid transparent;background:var(--fill);font-size:14px;font-weight:800;line-height:1.2}
+.mxpart .mxart{height:33px;width:34px;flex-shrink:0;color:var(--soft)}
+.mxpart i,.mxpart svg{margin-left:auto;color:var(--color);flex:none}
+.mxpart i{border-radius:50%;width:8px;height:8px}.mxpart.matches i{background:var(--color)}
+.mxpart svg{width:15px;height:15px}
+.mxodds{color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:11px;margin-top:14px}
+.mxodds strong{color:var(--ink)}
+.mxtoggle{display:none}
+.mxhead .mxpager{gap:3px;font-weight:800;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.mxpager button{width:40px;height:40px;color:var(--ink);border-radius:50%;background:var(--sub)}
+.mxpage{position:relative;display:grid;place-items:center;min-width:54px;height:40px;cursor:pointer}
+.mxpage span{border-bottom:1px dashed var(--line)}.mxpage select{position:absolute;inset:0;min-height:100%;height:100%;opacity:0;cursor:pointer;padding:0}.mxpage:focus-within{outline:2px solid var(--org);border-radius:8px}
+.mxthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.mxthumb{position:relative;background:var(--sub);border:2px solid transparent;border-radius:16px;padding:7px;display:grid;place-items:center}
+.mxthumb .mxart{height:clamp(80px,8vw,108px)}
+.mxthumb:hover,.mxopt:hover{border-color:var(--teal)}
+.mxthumb[aria-pressed=true],.mxopt[aria-pressed=true]{border-color:var(--teal);background:var(--mint);box-shadow:inset 0 0 0 1px var(--teal)}
+.mxthumb svg{position:absolute;top:4px;right:4px;background:var(--teal);color:var(--card);border-radius:50%;padding:3px;stroke-width:3}
+.mxwall .note{margin-top:10px}
+.mxnote{font-size:14px;color:var(--soft);margin:18px auto 0;max-width:60em;text-align:center}
+.mxundo{background:var(--card);border-radius:16px;padding:6px 14px;margin-bottom:8px}
+#mxd{width:min(670px,94vw);border-radius:24px;max-height:88dvh}
+.mxdhead{position:sticky;top:0;background:var(--card);padding:14px 18px 10px;z-index:2}
+.mxdhead h2{font-size:22px}.mxdhead .mxround{background:var(--sub);box-shadow:none}
+.mxbody{padding:0 18px 20px;display:grid;gap:14px}
+.mxmini{display:grid;place-items:center;border-radius:18px;background:var(--mint);padding:12px}.mxmini .mxart{height:148px}
+.mxpickbar{position:sticky;top:66px;background:var(--card);padding-bottom:8px;z-index:1}
+.mxtabs{display:flex;gap:4px;margin-top:10px;background:var(--sub);padding:4px;border-radius:24px}
+.mxtabs button{flex:1;font-size:15px;min-height:40px;border-radius:22px}
+.mxtabs [aria-pressed=true]{background:var(--teal);color:var(--card)}
+#mxchoices,.mxfavs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#mxchoices{min-height:36vh;align-content:start}
+#mxchoices>.note{grid-column:1/-1;text-align:center;margin:26px 0}
+.mxfavs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mxopt{background:var(--sub);border:2px solid transparent;padding:8px 5px;display:grid;gap:5px;text-align:center;border-radius:15px;font-size:14px}
+.mxopt .mxart,.mxopt>img{height:82px}
+.mxfavs .mxart{height:110px}
+.mxfavs b{white-space:normal}
+@media(min-width:841px) and (max-width:1000px){
+ .mxpair.box,.mxparts.box{padding-inline:12px}
+ .mxpart{padding-inline:3px;gap:3px;font-size:13px}.mxline{grid-template-columns:56px 1fr 1fr}
+ .mxlayout{gap:12px}.mxhero .btn{font-size:15px}
+}
+@media(max-width:840px){
+ .mxlayout{max-width:640px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"work" "grid";gap:12px;margin:12px auto 0}
+ .mxworkspace{display:grid;grid-area:work;grid-template-areas:"parents" "result" "filters";grid-template-columns:100%;gap:12px;align-items:start}
+ @media(min-height:560px){.mxworkspace:has(.expanded) .mxhero{position:sticky;top:0;z-index:2;scroll-margin-top:-76px}.mxworkspace:has(.expanded) .mxstage{height:min(205px,31dvh)}}
+ @media(min-width:760px){.mxworkspace:has(.expanded) .mxhero{top:64px;scroll-margin-top:-12px}}
+ .mxparts:not(.expanded) .mxfilter{display:none}.mxparts:not(.expanded) .mxhead{margin-bottom:0}.mxparts.expanded .mxtoggle svg{transform:rotate(180deg)}
+ .mxhead h2{font-size:19px}.mxhead{margin-bottom:6px}.mxhead>div{gap:7px}
+ .mxhead .mxtxt{font-size:14px}.mxhead .mxtxt svg{width:15px}
+ .mxtoggle{display:inline-flex}.mxparts h2{margin-right:auto}
+ .mxpair.box,.mxwall.box{padding:6px 12px 12px}.mxparts.box{padding:7px 12px}
+ .mxparent{padding:6px 5px;gap:4px}.mxparent .mxart{height:78px}
+ .mxname{font-size:14px;padding:4px 8px}.mxparents{gap:12px}
+ .mxparents>.mxround{top:45%;width:37px;height:37px}
+ .mxside{top:4px;left:4px}
+ .mxstage{height:clamp(216px,56vw,292px)}
+ .mxhero>.mxactions{padding:10px;gap:6px}
+ .mxhero .mxactions .btn{font-size:15px;min-height:45px;padding:4px 6px}
+ .mxhero .mxactions .btn:first-child{flex:.85}
+ .mxflag{font-size:12px;padding:4px 9px;left:9px;top:9px}
+ .mxprev{left:9px}.mxnext{right:9px}#mxheart{top:9px;right:9px}.mxshare{bottom:9px;right:9px}.mxflip{left:9px;bottom:9px}
+ .mxshow{inset:12% 18% 15%}
+ .mxthumbs{gap:6px}.mxthumb{border-radius:12px;padding:4px}.mxthumb .mxart{height:clamp(60px,17vw,98px)}
+ .mxpart{padding-inline:4px;gap:3px;font-size:13px}.mxline{grid-template-columns:56px 1fr 1fr;gap:4px}
+ .mxodds{margin-block:10px 5px}.mxnote{text-align:left}
+}
+@media(max-width:580px){
+ #v-mix .lead{font-size:14px}.mxtop{gap:4px}.mxtop h1{font-size:24px}.mxtop h1 .beta{font-size:12px;padding:5px 8px}
+ #mxbook{padding:0 12px;min-height:40px;font-size:14px}
+ .mxhero .mxactions .btn svg{display:none}
+ .mxdhead{padding-inline:12px}.mxbody{padding-inline:12px}#mxchoices{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mxfavs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mxopt>img,.mxopt .mxart{height:70px}
+}
+@media(max-width:374px){
+ nav .beta{left:auto;right:0;font-size:7px;top:1px}.mxwall .mxhead h2{font-size:15px}.mxhead .mxpager{gap:0;font-size:13px}.mxpager button{width:34px;height:38px}.mxpage{min-width:47px}.mxcount{padding:4px 6px;font-size:12px;white-space:nowrap}
+ .mxname{font-size:13px;padding-inline:5px}.mxside{padding-inline:4px}
+ .mxpart .mxart{width:26px}.mxpart{font-size:12px}
+ .mxhead h2{font-size:17px;gap:3px}.mxhead .mxtxt{font-size:13px}
+ .mxhero .mxactions .btn{font-size:13px}
+ .mxline{grid-template-columns:50px 1fr 1fr}
+ .mxparent .mxart{height:70px}
+}
+@media(prefers-reduced-motion:reduce){.mxlayout *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -364,7 +509,8 @@ button.shc{width:100%;text-align:left}button.shc:hover{border-color:var(--teal)}
 <a href="#pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5 0 7.500 4 7.500 9s-2 6.500-7.500 6.500S4.500 19 4.500 14 7 5 12 5M7 7 5.500 3 9.500 5M17 7l1.500-4-4 2M9.500 13v1M14.500 13v1"/></svg>選蘇摩</a>
 <a href="#raise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>養成</a>
 <a href="#breed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11"/></svg>貼貼</a>
-<a href="#sim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M4 4v4M4 4h4M20 4l-9 9M20 4v4M20 4h-4M7 13l4 4M17 13l-4 4M8 16l-4 4M16 16l4 4"/></svg>模擬<em class="beta">Beta</em></a>
+<a href="#mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2c0 11 12 9 12 20M18 2C18 13 6 11 6 22M6.5 5h11M9 9h6M9 15h6M6.5 19h11"/></svg>混種<em class="beta">Beta</em></a>
+<a href="#sim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M4 4v4M4 4h4M20 4l-9 9M20 4v4M20 4h-4M7 13l4 4M17 13l-4 4M8 16l-4 4M16 16l4 4"/></svg>對戰<em class="beta">Beta</em></a>
 <a href="#arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4.500 3 5M17 6h3c0 3-1 4.500-3 5M12 14v4M8 20h8"/></svg>上場</a>
 <a href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>查詢</a>
 </div></nav>
@@ -381,6 +527,7 @@ button.shc{width:100%;text-align:left}button.shc:hover{border-color:var(--teal)}
 <div id="v-raise" hidden><div class="hv2"><h1 style="font-size:clamp(26px,4vw,36px)">我的蘇摩</h1><button class="btn s" data-vt="raise" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.9l11-6.800a1 1 0 0 0 0-1.800l-11-6.800A1 1 0 0 0 8 5.200z" fill="currentColor"/></svg>看這一段影片</button></div><div id="raise"></div></div>
 <div id="v-breed" hidden>
 <div class="hv2"><h1 style="font-size:clamp(26px,4vw,36px)">貼貼怎麼貼</h1><button class="btn s" data-vt="breed" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.200v13.600a1 1 0 0 0 1.500.9l11-6.800a1 1 0 0 0 0-1.800l-11-6.800A1 1 0 0 0 8 5.200z" fill="currentColor"/></svg>看這一段影片</button></div><p class="lead">左邊決定招式，右邊決定性格。外表長得像誰，跟強不強沒有關係。</p>
+<button class="btn mxshortcut" data-mix="lab">用這一對試試混種外觀 →</button>
 <div class="rules">
 <div class="box"><h3>左邊給魂印</h3><p>想用誰的招式，就一直把牠放左邊。魂印不會因為貼貼而改變。</p></div>
 <div class="box"><h3>右邊給性格</h3><p>小孩的性格一定跟右邊一樣。右邊要挑性格對、又有你缺的特性的那隻。</p></div>
@@ -410,6 +557,10 @@ button.shc{width:100%;text-align:left}button.shc:hover{border-color:var(--teal)}
 </div>
 <section><h2>貼貼試算</h2><p class="lead">選兩隻，看看小孩可能長什麼樣子。可以把模擬小孩放回去，一代一代往下貼。</p><div class="lab" id="lab"></div></section>
 </div>
+<div id="v-mix" hidden>
+<div class="mxtop"><h1>混種模擬 <em class="beta">Beta</em></h1><button class="btn s" data-mix="book" id="mxbook">我的收藏</button></div>
+<p class="lead">選兩隻蘇摩，看看小孩可能長什麼樣子。喜歡的外觀可以放進養成卡。</p>
+<div id="mxstudio"></div></div>
 <div id="v-sim" hidden><h1 style="font-size:clamp(26px,4vw,36px)">模擬對戰 <em class="beta">Beta 測試版</em></h1><p class="lead">選好兩隻蘇摩的種類、性格和四條特性，看牠們打一場，再看連打 320 場的勝率。</p><p class="note">模擬對戰還在測試，招式和勝率會繼續修正，結果先當參考。</p>
 <div class="simg"><div class="box side s0" id="sim0"></div><div class="box side s1" id="sim1"></div>
 <div class="box stg" id="sims"><div class="hud"><div id="hp0"><p><b></b><span></span></p><i><i></i><i></i></i></div><div id="hp1"><p><b></b><span></span></p><i><i></i><i></i></i></div></div><canvas id="simc" width="670" height="640" role="img" aria-label="對戰畫面"></canvas>
@@ -454,6 +605,7 @@ button.shc{width:100%;text-align:left}button.shc:hover{border-color:var(--teal)}
 <section class="chan" aria-label="頻道介紹"><div class="w"><div class="tx"><h2>軟Q的阿光</h2><p>想看更多蘇摩和《賽爾號：巔峰之戰》的影片，歡迎到 YouTube 頻道找我。</p><a class="btn" href="https://www.youtube.com/@ericson1617" target="_blank" rel="noopener">到 YouTube 看影片</a></div><img src="img/aguang.webp" alt="軟Q的阿光，綠色頭髮、黃色圍巾，頭上趴著一隻白貓" loading="lazy" width="500" height="525"></div></section>
 <footer><div class="w"><p>玩家自製的非官方攻略，不營利。《賽爾號：巔峰之戰》與蘇摩的角色、圖片版權屬原權利人所有。</p><p>配方整理自玩家圖鑑。打法建議來自電腦試算，遊戲更新後可能改變。</p><details class="lgf"><summary>更新紀錄</summary><ul id="log"></ul></details></div></footer>
 <div id="gpop" role="tooltip" popover="manual"></div>
+<dialog id="mxd" aria-labelledby="mxdt"></dialog>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
 <dialog id="vdlg" class="vd" aria-label="網站介紹影片"></dialog>
 <aside class="tip" id="tip" aria-label="網站介紹" hidden></aside>
@@ -551,7 +703,7 @@ const TIER=[
 ['T4','較弱',[
 ['感染吸血',[51,68,63],[6,26,23],'純種就能養，打護盾隊很穩。','派傷害最高的先打，不要拖時間。','leech'],
 ['護盾耐打',[40,39,35],[45,19,42],'撐得久，但傷害太低，常常拖到最後還是輸。','照平常的順序打就好。']]]];
-const LOG=[['2026/12/29','選蘇摩的搜尋框可以查特性了：打「凍攻」或「吸血 凍傷」，列出自己洗得到這些特性的蘇摩。'],['2026/12/29','模擬對戰的阿克希亞和魔靈王換成遊戲裡的招式：冰稜會沿同一個方向連射，打到或撞牆時結霜；魔靈王每第 4 次撞擊，黑鱷會從漩渦張嘴咬下。'],['2026/12/29','模擬對戰選特性可以打字搜尋了。打「凍傷」或「凍攻」都找得到，也能用效果的關鍵字找。'],['2026/12/29','蘇摩的攻擊類型改成跟遊戲一樣的 7 類：遠程、近戰、光環、技能、陷阱、召喚、碰撞。'],['2026/12/29','查詢頁加入傷害判定和 65 條特性的效果詳解，可以查老頑摩和反傷甲擋得住哪些傷害。狀態和特性名稱加上說明，指到或點一下就會彈出來。查詢、貼貼和上場頁改成書櫃，選一本就會打開。模擬對戰改為 Beta 測試版，招式大修：範圍招式改成遊戲裡的大小，出招前會有紅色預告；魯斯王、霍德爾、格斯塔絲、聖諭邪魘、英卡洛斯、聖甲·蓋亞、莫伊萊、至序聖華、列奧尼達換成遊戲裡的特效；譜尼的雷射線會顯示了。'],['2026/12/29','模擬對戰可以分享蘇摩了。按「分享」把連結傳給朋友，點開就能帶進對戰，也可以按「帶入」貼上連結。'],['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
+const LOG=[['2026/12/30','混種模擬 Beta 開放了！選兩隻蘇摩，挑部位、看外觀，還可以收藏、繼續混種或做成養成卡。'],['2026/12/29','選蘇摩的搜尋框可以查特性了：打「凍攻」或「吸血 凍傷」，列出自己洗得到這些特性的蘇摩。'],['2026/12/29','模擬對戰的阿克希亞和魔靈王換成遊戲裡的招式：冰稜會沿同一個方向連射，打到或撞牆時結霜；魔靈王每第 4 次撞擊，黑鱷會從漩渦張嘴咬下。'],['2026/12/29','模擬對戰選特性可以打字搜尋了。打「凍傷」或「凍攻」都找得到，也能用效果的關鍵字找。'],['2026/12/29','蘇摩的攻擊類型改成跟遊戲一樣的 7 類：遠程、近戰、光環、技能、陷阱、召喚、碰撞。'],['2026/12/29','查詢頁加入傷害判定和 65 條特性的效果詳解，可以查老頑摩和反傷甲擋得住哪些傷害。狀態和特性名稱加上說明，指到或點一下就會彈出來。查詢、貼貼和上場頁改成書櫃，選一本就會打開。模擬對戰改為 Beta 測試版，招式大修：範圍招式改成遊戲裡的大小，出招前會有紅色預告；魯斯王、霍德爾、格斯塔絲、聖諭邪魘、英卡洛斯、聖甲·蓋亞、莫伊萊、至序聖華、列奧尼達換成遊戲裡的特效；譜尼的雷射線會顯示了。'],['2026/12/29','模擬對戰可以分享蘇摩了。按「分享」把連結傳給朋友，點開就能帶進對戰，也可以按「帶入」貼上連結。'],['2026/12/29','新增模擬對戰頁。選好兩隻蘇摩的種類、性格和四條特性，就能看對戰過程和勝率。冰封、護盾、尖塔、空元行者的法陣用遊戲裡的特效。'],['2026/12/29','補充反傷甲的說明：每 3 秒只會反彈一次，適合當第四條特性。'],['2026/12/29','修正 T 度排行。反衝鋒從 T1 調到 T2，燒毒減速放回 T3，也更新了對付高速衝撞的建議。'],['2026/12/29','上場頁加入蘇摩隊伍 T 度排行，從 T0 到 T4，附上每一隊強在哪、怎麼對付。'],['2026/12/28','查詢頁加入能力上限表，還有常用特性 I、II、III 級的數值對照。'],['2026/12/28','高速衝撞的性格建議改成認真、靈巧，並說明領養時會出現哪些性格。魂印秒數多顯示到小數第二位。'],['2026/12/28','上場頁加入任務與獎勵，可以查到每天、每週和一次性的袋裝友誼要從哪裡拿。'],['2026/12/27','加入反衝鋒隊，並補上遇到高速衝撞時的剋制方法，還有反傷甲各等級的反彈數值。'],['2026/12/27','查詢頁的性格一覽可以排序了。點攻擊、防禦、生命、暴擊或速度，就會從高排到低。'],['2026/12/27','貼貼頁加入魂印秒數對照。選一個魂印，就能看到每種性格幾秒出手一次。'],['2026/12/27','加入網站介紹影片，可以直接跳到想看的段落。'],['2026/12/27','網站試用版。加入五種陣容、68 種蘇摩的養法、貼貼試算和養成卡。貼貼試算會畫出混種小孩的樣子，也可以自己拼外觀放進養成卡。']];
 </script>
 <script>{
 const $=i=>document.getElementById(i),S=SUMA.S,T=SUMA.T,N=SUMA.N,NL=SUMA.NL,NT=SUMA.NT,LV=['I','II','III'];
@@ -670,7 +822,7 @@ const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTi
 const KEY='suma-guide-1';let st={cards:[],cur:0,want:{},own:[]};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.cards))st={...st,...d}}catch{}
 st.cards=st.cards.filter(c=>S[c.sp-1]&&BUILD[c.b]);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));return true}catch{return false}};
 const cur=()=>st.cards.find(c=>c.id===st.cur)||st.cards[0];
 
 /* ── 選蘇摩 ── */
@@ -686,7 +838,7 @@ const drawPick=()=>{
  const r=S.map((s,i)=>i+1).filter(i=>{const s=sp(i),txt=[s[0],s[1],s[5],s[7],s[3]].join(' ').toLowerCase();return(ty==='全部'||s[5]===ty)&&ks.every((k,n)=>txt.includes(k)||tm[n].some(j=>s[9].includes(j)))});
  const hit=[...new Set(tm.flat())];if(hit.length)$('tyT').textContent=`特性：${hit.slice(0,6).map(j=>T[j][0]).join('、')}${hit.length>6?' 等':''}。${r.length?`下面是自己洗得到的蘇摩，共 ${r.length} 種。`:'沒有一種能自己洗到全部，要靠混種貼貼湊。'}`;
  $('grid').innerHTML=r.map((i,k)=>tile(i,st.own.includes(i)?'<span class="hv">已擁有</span>':'',k)).join('')||'';
- $('none').hidden=!!r.length;const c=cur(),k5=c?c.id+'|'+(c.sl||''):'0';if($('s5').dataset.k!==k5){$('s5').dataset.k=k5;$('s5').innerHTML=fifth(c?cp(c):pic(11))}
+ $('none').hidden=!!r.length;const c=cur(),k5=c?c.id+'|'+(c.sl||'')+!!c.mxFlip:'0';if($('s5').dataset.k!==k5){$('s5').dataset.k=k5;$('s5').innerHTML=fifth(c?cp(c):pic(11))}
 };
 $('lines').innerHTML=LINEUP.map((L,x)=>`<article class="box line"><header><h3>${L.n}</h3><span class="tag hot">${L.tag}</span><span class="tag">難度：${L.lv}</span></header><div class="in"><p>${L.t}</p><div class="mem">${L.m.map(([i,b,r])=>`<button class="sp" data-sp="${i}" data-b="${b}"><span class="im">${pic(i)}</span><b>${nm(i)}</b><small>${r}</small></button>`).join('')}</div><div><b>每隻都要湊的特性</b><div class="ts" style="margin-top:6px">${BUILD[L.k].core.map(t=>chip(t,0)).join('')}</div></div><dl class="pm"><div><dt>擅長</dt><dd>${L.good}</dd></div><div><dt>要小心</dt><dd>${L.bad}</dd></div><div><dt>養的時候</dt><dd>${L.tip}</dd></div></dl><div class="row"><button class="btn" data-ln="${x}">照這隊開始養</button></div></div></article>`).join('');
 
@@ -709,9 +861,9 @@ const openSp=(i,b)=>{dsp=i;db=b||best(i)[0];const s=sp(i),w=st.want[i]||0;
  <div class="db"><div><h3>領養配方</h3><p class="note" style="margin-bottom:8px">照第 1 格到第 6 格的順序餵。</p>${recipe(i)}</div>
  <div><h3>適合的打法</h3><div class="pick" style="margin-top:8px">${[...new Set([db,...best(i)])].slice(0,3).map(k=>`<button class="opt" data-db="${k}" aria-pressed="${k===db}"><b>${BUILD[k].n}</b><span class="d">${BUILD[k].t}</span></button>`).join('')}</div></div>
  <div><h3>牠自己洗得到的特性</h3><div class="ts" style="margin-top:8px">${s[9].map(t=>chip(t,0)).join('')}</div></div>
- <div class="row"><button class="btn" data-go>選牠，開始養</button><button class="btn s" data-own="${i}">${st.own.includes(i)?'取消已擁有':'標記已擁有'}</button><button class="btn s" data-want="${i}">${w?`材料清單已有 ${w} 隻`:'加入材料清單'}</button></div></div>`;
+ <div class="row"><button class="btn" data-go>選牠，開始養</button><button class="btn s" data-mix="species">試試混種</button><button class="btn s" data-own="${i}">${st.own.includes(i)?'取消已擁有':'標記已擁有'}</button><button class="btn s" data-want="${i}">${w?`材料清單已有 ${w} 隻`:'加入材料清單'}</button></div></div>`;
  if(!dlg.open){dlg.showModal();enter(dlg,1200);setTimeout(()=>joy(dlg.querySelector('.dh')),420)}dlg.scrollTop=0};
-const start=(i,b)=>{const c={id:Date.now(),sp:i,b:b||best(i)[0],nick:'',own:st.cards.at(-1)?.own||'',bg:st.cards.length%BG.length,nat:-1,tr:[],ok:{},kid:0,gen:1,w:0,l:0,n:3};st.cards.push(c);st.cur=c.id;kid={nat:-1,tr:[]};save();go('raise');setTimeout(()=>{const n=document.querySelector('.next .im');joy(n);burst(n)},380)};
+const start=(i,b,shape,flip=false)=>{const c={id:Date.now(),sp:i,b:b||best(i)[0],nick:'',own:st.cards.at(-1)?.own||'',bg:st.cards.length%BG.length,nat:-1,tr:[],ok:{},kid:0,gen:1,w:0,l:0,n:3};if(shape)c.sl=shape.slice();if(flip)c.mxFlip=true;st.cards.push(c);st.cur=c.id;kid={nat:-1,tr:[]};const stored=save();go('raise');if(shape&&!stored)toast("空間不足，小卡只保留到關閉網頁");setTimeout(()=>{const n=document.querySelector('.next .im');joy(n);burst(n)},380)};
 
 /* ── 養成 ── */
 let kid={nat:-1,tr:[]},openS=null;
@@ -758,8 +910,8 @@ const drawRaise=()=>{const c=cur(),R=$('raise');
  ${step(5,'放進隊伍','5 隻組隊，三戰兩勝',`<ul class="li"><li>5 隻裡先養好 3 隻主力，其他 2 隻當替補。</li><li>最強的放第一個出，第二強的第二個出。同一隻一場只能出一次。</li><li>開打前可以長按看對手的特性。看到勢能守恆，先派血最多、有老頑摩的那隻。</li><li>同一種魂印可以放好幾隻。</li></ul><div class="show5">${fifth(cp(c,0))}<div><h3>平常對戰也看得到牠</h3><p>精靈對戰時，養好的蘇摩會站在第五技能的按鈕上陪你。</p></div></div><div class="row"><a class="btn s" href="#arena">看各種對手怎麼打</a></div>`)}
  ${step(6,'打完檢討',`目前 ${c.w} 勝 ${c.l} 敗`,`<div class="two"><div class="row"><b>贏</b><span class="num"><button data-wl="w,-1" aria-label="少一勝">−</button><output>${c.w}</output><button data-wl="w,1" aria-label="多一勝">＋</button></span></div><div class="row"><b>輸</b><span class="num"><button data-wl="l,-1" aria-label="少一敗">−</button><output>${c.l}</output><button data-wl="l,1" aria-label="多一敗">＋</button></span></div></div><label class="f" for="hurt">輸的那場，對手帶了什麼？<select id="hurt"><option value="">選擇對手的特性</option>${Object.keys(HURT).map(t=>`<option value="${t}"${+hurt===+t&&hurt!==''?' selected':''}>${T[t][0]}</option>`).join('')}</select></label>${hurt!==''?`<div class="ans"><h3>${T[hurt][0]}</h3><p>${HURT[hurt]}</p></div>`:''}<p class="note">打滿 10 場贏不到 4 場，就換打法或換一隻主力。連輸 3 場先停下來補特性。</p>`)}
  </div></div>
- <aside class="side"><canvas id="card" width="1080" height="1500" role="img" aria-label="${esc(c.nick||nm(c.sp))}的養成卡"></canvas><div class="box" style="display:grid;gap:12px;margin-top:12px"><div class="two"><label class="f" for="nick">牠的名字<input id="nick" maxlength="10" value="${esc(c.nick)}" placeholder="${nm(c.sp)}"></label><label class="f" for="own">你的暱稱<input id="own" maxlength="12" value="${esc(c.own)}" placeholder="可以不填"></label></div><div class="bgs" role="group" aria-label="卡片底色">${BG.map((g,k)=>`<button data-bg="${k}" aria-pressed="${c.bg===k}" aria-label="${g[3]}" style="background:linear-gradient(135deg,${g[0]} 50%,${g[1]} 50%)"></button>`).join('')}</div>
- <div class="row"><input type="file" id="ph" accept="image/*" hidden><button class="btn s" data-diy>拼混種外觀</button><button class="btn s" data-ph>${c.ph?'換一張截圖':'放自己的截圖'}</button>${c.ph||c.sl?'<button class="btn s" data-phx>用回原圖</button>':''}</div>${c.ph?`<label class="f" for="pz">放大截圖<input type="range" id="pz" min="1" max="5" step=".05" value="${c.pz||1}"></label><p class="note">直接在卡片上拖曳，可以移動截圖位置。</p>`:''}
+ <aside class="side">${studio.undoCard(c)}<canvas id="card" width="1080" height="1500" role="img" aria-label="${esc(c.nick||nm(c.sp))}的養成卡"></canvas><div class="box" style="display:grid;gap:12px;margin-top:12px"><div class="two"><label class="f" for="nick">牠的名字<input id="nick" maxlength="10" value="${esc(c.nick)}" placeholder="${nm(c.sp)}"></label><label class="f" for="own">你的暱稱<input id="own" maxlength="12" value="${esc(c.own)}" placeholder="可以不填"></label></div><div class="bgs" role="group" aria-label="卡片底色">${BG.map((g,k)=>`<button data-bg="${k}" aria-pressed="${c.bg===k}" aria-label="${g[3]}" style="background:linear-gradient(135deg,${g[0]} 50%,${g[1]} 50%)"></button>`).join('')}</div>
+ <div class="row"><input type="file" id="ph" accept="image/*" hidden><button class="btn s" data-mix="mine">混種模擬</button><button class="btn s" data-diy>自由拼外觀</button><button class="btn s" data-ph>${c.ph?'換一張截圖':'放自己的截圖'}</button>${c.ph||c.sl?'<button class="btn s" data-phx>用回原圖</button>':''}</div>${c.ph?`<label class="f" for="pz">放大截圖<input type="range" id="pz" min="1" max="5" step=".05" value="${c.pz||1}"></label><p class="note">直接在卡片上拖曳，可以移動截圖位置。</p>`:''}
  <button class="btn" data-save>存成圖片</button><div class="row"><button class="btn s" data-copy>複製文字版</button><button class="btn s" data-rm>移除這張卡</button></div><p class="note">卡片和進度存在這台裝置的瀏覽器裡，換裝置不會同步。</p></div></aside></div>`;
  paint(R);const pg=R.querySelector('.prog i'),was=seenP[c.id]??0;if(!CALM&&was!==pct(c)){pg.style.width=was+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>pg.style.width=pct(c)+'%'))}seenP[c.id]=pct(c);drawCard()};
 const seenP={};let moreB=0,hurt='';
@@ -768,9 +920,9 @@ const seenP={};let moreB=0,hurt='';
 const BG=[['#2f9f89','#ee672a','#fffdf4','競技場綠橘'],['#2b4c9b','#ffc83a','#f4f8ff','夜空藍黃'],['#d9548e','#8fd0f2','#fff6fb','糖果粉藍'],['#5b3f9e','#7fdcc0','#f8f5ff','魔法紫綠'],['#c23b2e','#ffd98a','#fff9ef','火焰紅黃'],['#33413f','#b2db4a','#f6faf3','墨黑亮綠']];
 const FF='"Chiron GoRound TC",Huninn,"PingFang TC","Microsoft JhengHei",sans-serif',ic={};
 const bmp=u=>ic[u]??=(async()=>{try{if(u.startsWith('img/')){const r=await fetch(u);if(!r.ok)throw 0;return await createImageBitmap(await r.blob())}}catch{}
- const im=new Image();im.decoding='async';im.src=u;await im.decode();return im})().catch(()=>null);
+ const im=new Image();im.decoding='async';im.src=u;await im.decode();return im})().catch(()=>{delete ic[u];return null});
 // 混種外觀：把每個部位的圖層依前後順序疊起來
-const PN=['身體','表情','頭髮','耳朵','手','上衣','尾巴','背部','環繞'],mxc={};let PT=null;
+const PN=['身體','表情','側飾','耳朵／角','手','頭飾','尾巴','背部','環繞'],mxc={};let PT=null;
 const parts=()=>PT??=fetch('img/p/parts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{PT=null;return null});
 const layers=async sl=>{const J=await parts();if(!J)return null;const L=[],im={};
  (typeof sl==='number'?J.L[sp(sl)[2]].map(l=>[l[1],l[0],sl,l]):sl.flatMap((i,z)=>i?(J.L[sp(i)[2]]||[]).filter(l=>l[0]===z).map(l=>[l[1],z,i,l]):[])).forEach(l=>L.push(l));if(!L.length)return null;
@@ -802,7 +954,7 @@ new MutationObserver(r=>r.forEach(m=>m.addedNodes.forEach(wake))).observe(docume
 const joy=(n,t=1.1)=>{const cv=n?.matches?.('canvas[data-su]')?n:n?.querySelector?.('canvas[data-su]'),e=cv&&inst.get(cv);if(!e||now()<e.joy)return;e.joy=now()+t;cv.classList.remove('pop','hop');void cv.offsetWidth;cv.classList.add('hop')};
 const burst=n=>{if(CALM||!n)return;const r=n.getBoundingClientRect(),b=document.createElement('div');b.className='burst';b.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;b.innerHTML=Array.from({length:12},(_,k)=>`<i style="--a:${k*30+Math.random()*16}deg;--d:${54+Math.random()*52}px;--c:${['var(--gold)','var(--p)','var(--b)','var(--g)'][k%4]}"></i>`).join('');(dlg.open?dlg:document.body).append(b);setTimeout(()=>b.remove(),900)};
 const okSl=a=>Array.isArray(a)&&a.length===9&&a.every(i=>i===0||S[i-1])&&a[0]>0;
-const cp=(c,lazy=1)=>!c.ph&&okSl(c.sl)?mx(c.sl,c.nick||nm(c.sp)):pic(c.sp,lazy);
+const cp=(c,lazy=1)=>!c.ph&&okSl(c.sl)?mx(c.sl,c.nick||nm(c.sp)).replace('<img ',c.mxFlip?'<img style="scale:-1 1" ':'<img '):pic(c.sp,lazy);
 const artOf=c=>c.ph||(HAS.has(sp(c.sp)[2])?src(c.sp):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(blob(c.sp)));
 let seq=0;
 const drawCard=async()=>{const c=cur(),cv=$('card');if(!c||!cv)return;const me=++seq,s=sp(c.sp),b=BUILD[c.b],[A,B,P]=BG[c.bg]||BG[0];
@@ -816,7 +968,7 @@ const drawCard=async()=>{const c=cur(),cv=$('card');if(!c||!cv)return;const me=+
  x.fillStyle=B;x.beginPath();x.ellipse(540,1010,900,310,0,0,7);x.fill();x.fillRect(0,1000,W,500);
  // 照片或立繪
  if(im){const iw=im.width||360,ih=im.height||300;if(c.ph){x.save();rr(60,200,960,580,48);x.clip();const z=Math.max(960/iw,580/ih)*(c.pz||1),mxx=(iw*z-960)/2,my=(ih*z-580)/2;c.px=Math.max(-mxx,Math.min(mxx,c.px||0));c.py=Math.max(-my,Math.min(my,c.py||0));x.drawImage(im,540-iw*z/2+c.px,490-ih*z/2+c.py,iw*z,ih*z);x.restore();x.lineWidth=10;x.strokeStyle=P;rr(60,200,960,580,48);x.stroke()}
-  else{x.fillStyle='rgba(30,10,0,.2)';x.beginPath();x.ellipse(540,790,250,34,0,0,7);x.fill();const z=Math.min(800/iw,590/ih);x.drawImage(im,540-iw*z/2,800-ih*z,iw*z,ih*z)}}
+  else{x.fillStyle='rgba(30,10,0,.2)';x.beginPath();x.ellipse(540,790,250,34,0,0,7);x.fill();const z=Math.min(800/iw,590/ih);x.save();if(c.mxFlip&&okSl(c.sl)){x.translate(1080,0);x.scale(-1,1)}x.drawImage(im,540-iw*z/2,800-ih*z,iw*z,ih*z);x.restore()}}
  // 名字
  const name=c.nick||s[0];tx(name,64,122,84,'#fff','left',800,680);tx(c.nick?`${s[0]}・${s[5]}型`:`${s[5]}型`,66,176,36,'#fff','left',500,660);
  x.fillStyle=P;rr(790,52,232,92,46);x.fill();tx(`${pct(c)}%`,906,116,54,'#17322f','center');tx('養成進度',906,180,30,'#fff','center',500);
@@ -851,12 +1003,12 @@ const odds=(L,R)=>{const K=[...new Set([...L.sl,...R.sl])].filter(Boolean),o=K.m
  return K.map((k,x)=>{const a=o[x].sort((p,q)=>p-q),g=f=>a[Math.floor(f*(a.length-1))];return[k,a.reduce((p,q)=>p+q,0)/a.length,g(.1),g(.9),a.filter(v=>!v).length/a.length]}).sort((p,q)=>q[1]-p[1])};
 let P=[pure(10,2),pure(11,2)],K=null;
 const PC=v=>Math.round(v*100)+'%';
-const side=(k)=>{const a=P[k],w=k?'右邊':'左邊';return`<div class="nest" style="gap:8px"><em>${w}${k?'給性格':'給魂印'}</em><div class="im">${isMix(a.sl)?mx(a.sl):pic(look(a)[0][0])}</div><label class="f" for="ps${k}" style="width:100%;text-align:left">蘇摩<select id="ps${k}">${a.gen>1?`<option value="0" selected>第 ${a.gen} 世代混種</option>`:''}${S.map((s,i)=>`<option value="${i+1}"${a.gen===1&&a.soul===i+1?' selected':''}>${s[0]}</option>`).join('')}</select></label>${a.gen===1?`<label class="f" for="pt${k}" style="width:100%;text-align:left">特性條數<select id="pt${k}">${[0,1,2,3,4].map(n=>`<option${a.tr.length===n?' selected':''} value="${n}">${n} 條</option>`).join('')}</select></label>`:''}<div class="note" style="text-align:center">${k?`性格：${N[a.nat]}`:`魂印：${sp(a.soul)[7]}`}</div><div class="ts" style="justify-content:center">${a.tr.map(t=>chip(t[0],t[1])).join('')||'<span class="note">沒有特性</span>'}</div></div>`};
+const side=(k)=>{const a=P[k],w=k?'右邊':'左邊';return`<div class="nest" style="gap:8px"><em>${w}${k?'給性格':'給魂印'}</em><div class="im">${a.gen>1?mx(a.sl):pic(look(a)[0][0])}</div><label class="f" for="ps${k}" style="width:100%;text-align:left">蘇摩<select id="ps${k}">${a.gen>1?`<option value="0" selected>第 ${a.gen} 世代混種</option>`:''}${S.map((s,i)=>`<option value="${i+1}"${a.gen===1&&a.soul===i+1?' selected':''}>${s[0]}</option>`).join('')}</select></label>${a.gen===1?`<label class="f" for="pt${k}" style="width:100%;text-align:left">特性條數<select id="pt${k}">${[0,1,2,3,4].map(n=>`<option${a.tr.length===n?' selected':''} value="${n}">${n} 條</option>`).join('')}</select></label>`:''}<div class="note" style="text-align:center">${k?`性格：${N[a.nat]}`:`魂印：${sp(a.soul)[7]}`}</div><div class="ts" style="justify-content:center">${a.tr.map(t=>chip(t[0],t[1])).join('')||'<span class="note">沒有特性</span>'}</div></div>`};
 const drawLab=()=>{const [L,R]=P,mn=Math.min(L.tr.length,R.tr.length);
- $('lab').innerHTML=`<div class="box" style="display:grid;gap:14px;align-content:start"><div class="pair">${side(0)}<span class="plus">＋</span>${side(1)}</div><div class="row"><button class="btn" data-lab="go">貼一次看看</button><button class="btn s" data-lab="sw">左右對調</button><button class="btn s" data-lab="re">重來</button></div>
+ $('lab').innerHTML=`<div class="box" style="display:grid;gap:14px;align-content:start"><div class="pair">${side(0)}<span class="plus">＋</span>${side(1)}</div><div class="row"><button class="btn" data-lab="go">貼一次看看</button><button class="btn s" data-lab="sw">左右對調</button><button class="btn s" data-mix="lab">看所有外觀</button><button class="btn s" data-lab="re">重來</button></div>
  <div><h3>這一對會生出什麼</h3><ul class="li" style="display:grid;gap:4px;margin-top:6px"><li>魂印一定是<b>${sp(L.soul)[7]}</b>，性格一定是<b>${N[R.nat]}</b></li>${IV[L.soul]?`<li>魂印每 <b>${secs(L.soul,NL[R.nat][4])}</b> 秒出手一次，由右邊的性格決定</li>`:''}<li>第 <b>${Math.max(L.gen,R.gen)+1}</b> 世代，特性 <b>${mn>=4?'4':`${mn} 或 ${mn+1}`}</b> 條</li></ul></div></div>
  <div class="box" style="display:grid;gap:16px;align-content:start"><div><h3>外觀比例</h3><p class="note">長條是平均值，右邊是最常見的範圍。</p><div class="bars" style="margin-top:10px">${odds(L,R).slice(0,5).map(([i,a,lo,hi])=>`<div class="bar"><span>${nm(i)}</span><i><i style="width:${PC(a)}"></i></i><span>${PC(lo)}～${PC(hi)}</span></div>`).join('')}</div></div>
- ${K?`<div class="ans"><div class="kid"><div class="im">${isMix(K.sl)?mx(K.sl):pic(look(K)[0][0])}</div><div><h3>第 ${K.gen} 世代</h3><p>${sp(K.soul)[7]}・${N[K.nat]}</p><p class="note">${look(K).slice(0,3).map(([i,v])=>`${nm(i)} ${+(v*100).toFixed(1)}%`).join('、')}</p></div></div><div class="ts" style="margin-top:10px">${K.tr.map(t=>chip(t[0],t[1],`<small>${t[2]?'繼承':'新'}</small>`)).join('')||'<span class="note">沒有特性</span>'}</div><div class="row" style="margin-top:12px"><button class="btn s" data-lab="l">放到左邊繼續</button><button class="btn s" data-lab="r">放到右邊繼續</button>${cur()?'<button class="btn s" data-lab="card">外觀放進養成卡</button>':''}</div></div>`:`<p class="note">按「貼一次看看」會依照下面的規則抽出一隻模擬小孩，每次結果都不同，不會用到遊戲裡的袋子。</p>`}</div>`;paint($('lab'))};
+ ${K?`<div class="ans"><div class="kid"><div class="im">${mx(K.sl)}</div><div><h3>第 ${K.gen} 世代</h3><p>${sp(K.soul)[7]}・${N[K.nat]}</p><p class="note">${look(K).slice(0,3).map(([i,v])=>`${nm(i)} ${+(v*100).toFixed(1)}%`).join('、')}</p></div></div><div class="ts" style="margin-top:10px">${K.tr.map(t=>chip(t[0],t[1],`<small>${t[2]?'繼承':'新'}</small>`)).join('')||'<span class="note">沒有特性</span>'}</div><div class="row" style="margin-top:12px"><button class="btn s" data-lab="l">放到左邊繼續</button><button class="btn s" data-lab="r">放到右邊繼續</button>${cur()?'<button class="btn s" data-lab="card">外觀放進養成卡</button>':''}</div></div>`:`<p class="note">按「貼一次看看」會依照下面的規則抽出一隻模擬小孩，每次結果都不同，不會用到遊戲裡的袋子。</p>`}</div>`;paint($('lab'))};
 // 自己拼外觀
 let diy=[];const base=i=>PN.map((_,z)=>sp(i)[13]>>z&1?i:0);
 const openDiy=c=>{diy=okSl(c.sl)?[...c.sl]:base(c.sp);dlg.innerHTML=`<div class="dx"><button data-x aria-label="關閉">✕</button></div><div class="dh diyh"><h2 id="dn">拼混種外觀</h2><div class="im" id="dyp"></div></div><div class="db"><p>照著遊戲裡小孩的樣子選部位，拼好會換到養成卡上。</p><div class="row"><button class="btn" data-dy="ok">用這個外觀</button><button class="btn s" data-dy="rd">隨機混一隻</button><button class="btn s" data-dy="re">重來</button></div><div class="two dys" id="dys"></div></div>`;dlg.showModal();dlg.scrollTop=0;drawDiy()};
@@ -1093,10 +1245,302 @@ addEventListener('scroll',bkTop,{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b){const k=b.dataset.bk,v=BV[k],sp=b.classList.contains('bk'),n=sp&&SHF[v].o===k?null:k;history.replaceState(null,'','#'+(n||v));openBk(v,n,1);if(!sp)qs(v,'.bk.on').focus({preventScroll:true});return}
  const u=e.target.closest('.bkup');if(u){const L=u.closest('.lib');L.scrollIntoView({behavior:CALM?'auto':'smooth'});L.querySelector('.bk.on')?.focus({preventScroll:true})}});
 
+// 混種模擬：只用部件編號，與養成進度、對戰資料分開。
+const studio=(()=>{
+const root=$('mxstudio'),modal=$('mxd'),size=8,storeKey='suma-mix-favorites-1';
+const paths={
+ flip:'M12 3v3m0 5v2m0 5v3M8 6v12H2ZM16 6v12h6Z',
+ heart:'M12 21 4 13C-2 6 6 0 12 7 18 0 26 6 20 13Z',
+ shuffle:'M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3',
+ left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',chev:'m6 9 6 6 6-6',
+ card:'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3',
+ cross:'m6 6 12 12M18 6 6 18',check:'m4 12 5 5L20 6',
+ swap:'M3 8h17l-4-4m5 12H4l4 4',share:'M9 8 12 5l3 3m-3-3v11m-5-6H4v11h16V10h-3',
+ arrow:'M4 12h16m-6-6 6 6-6 6',undo:'m8 5-5 5 5 5M3 10h11a6 6 0 0 1 0 12',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2',
+ dice:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M8 8h.1M12 12h.1M16 16h.1M8 16h.1M16 8h.1'
+};
+const icon=k=>`<svg class="mxi" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+const art=sl=>`<span class="mxart" data-parts="${sl.join()}"></span>`;
+const label=sl=>look({sl}).map(([i])=>nm(i)).slice(0,2).join('・');
+const equals=(a,b)=>a.join()===b.join();
+const valid=a=>okSl(a)&&a.every((v,z)=>Number.isInteger(v)&&v>=0&&v<=S.length&&(v?(sp(v)[13]>>z)&1:z>=2));
+const validSet=s=>Array.isArray(s)&&s.length===3&&s.every(valid)&&s[2].every((v,z)=>v===s[0][z]||v===s[1][z]);
+let fav=[],mask,parents,child,locks={},candidates=[],options=[],historyList=[],page=0,entry,previous,cardTarget,epoch=0,expanded=false,flip=false;
+try{const f=JSON.parse(localStorage.getItem(storeKey));if(Array.isArray(f))fav=f.filter(o=>Array.isArray(o)&&validSet(o.slice(0,3)))}catch{}
+const clean=sl=>sl.map((v,z)=>v&&mask[v]>>z&1?v:0);
+const snapshot=()=>[...parents,child].map(a=>a.slice());
+const favIndex=()=>fav.findIndex(f=>!!f[3]===flip&&equals(clean(f[2]),child));
+const book=()=>$('mxbook').innerHTML=icon('heart')+'收藏 <b>'+fav.length+'</b>';
+const remember=()=>{if(child){historyList.push([snapshot(),{...locks},flip]);if(historyList.length>24)historyList.shift()}};
+const describe=sl=>sl.map((v,z)=>v?PN[z]+'取自'+nm(v):'').filter(Boolean).join('，');
+const chosen=()=>candidates.findIndex(a=>equals(a,child));
+
+const listOptions=()=>{
+ const [l,r]=parents;
+ options=PN.map((_,z)=>z).filter(z=>l[z]!==r[z]);
+ const open=options.filter(z=>locks[z]===undefined);
+ candidates=Array.from({length:1<<open.length},(_,i)=>{
+  const sl=l.slice();
+  // 以固定順序打散相鄰組合，方便一眼比較不同部位。
+  let b=(i*149+Math.floor((1<<open.length)/3))&((1<<open.length)-1);
+  b^=b>>3;
+  open.forEach((z,j)=>sl[z]=parents[b>>j&1][z]);
+  for(const [z,k] of Object.entries(locks))sl[z]=parents[k][z];
+  return sl
+ });
+ if(!child||chosen()<0)child=candidates[0];
+ const first=chosen();
+ if(first>0)[candidates[0],candidates[first]]=[candidates[first],candidates[0]];
+ page=0;
+};
+const pair=(a,b,c=null,fix={},facing=flip)=>{
+ flip=facing;
+ parents=[clean(a),clean(b)];child=c?clean(c):null;locks=fix;listOptions();draw()
+};
+const goMix=(a,b,c,f=false)=>{entry=[a,b,c,{},f];if(dlg.open)dlg.close();go('mix')};
+const open=async()=>{
+ const t=++epoch;
+ if(!mask){
+  root.innerHTML='<p class="box">正在準備蘇摩的外觀部件…</p>';
+  const j=await parts();if(t!==epoch)return;
+  if(!j){root.innerHTML='<p class="box">無法載入部件。<button class="btn s" data-mix="retry">再試一次</button></p>';return}
+  mask=[0,...S.map(s=>j.L[s[2]].reduce((m,l)=>l[8]?m:m|1<<l[0],0))];
+ }
+ if(location.hash.startsWith('#mix=')){
+  const a=location.hash.slice(5).replace(/-r$/,'').split('_').map(v=>v.split('.').map(Number));
+  const facing=location.hash.endsWith('-r');history.replaceState(null,'','#mix');
+  if(validSet(a))entry=[...a,{},facing];else toast('外觀連結不完整，請重新複製')
+ }
+ if(entry){remember();const v=entry;entry=null;pair(...v)}
+ else if(!child)pair(base(18),base(52),[18,18,18,52,18,18,0,52,0]);
+ else draw();
+};
+const renderArt=area=>{
+ for(const el of area.querySelectorAll('[data-parts]')){
+  const sl=el.dataset.parts.split(',').map(Number);
+  mix(sl).then(cv=>{
+   if(!el.isConnected)return;
+   if(!cv){el.textContent='載入失敗';if(el.closest('.mxshow')){$('mxflag').innerHTML='<button data-mix="retry">重新載入</button>';root.querySelector('[data-mix="card"]').disabled=true}return}
+   if(!el.closest('.mxshow')&&cv.width>280){
+    const small=document.createElement('canvas'),d=el.closest('.mxpart')?86:270;
+    small.width=d;small.height=Math.max(1,Math.round(d*cv.height/cv.width));
+    const ctx=small.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(cv,0,0,small.width,small.height);cv=small
+   }
+   el.replaceChildren(cv)
+  })
+ }
+};
+const scene=`<svg class="mxscene" viewBox="0 0 680 320" preserveAspectRatio="none" aria-hidden="true">
+ <path fill="#fff" opacity=".64" d="M0 128v-27q17-26 39-14 13-35 41-28 22 3 28 30 37-8 47 39ZM680 115H527q3-20 26-19 4-23 29-21 12-37 54-18 18 10 17 35 19-8 27 4Z"/>
+ <path fill="#97dcc0" d="M0 186Q83 132 206 193T466 202Q595 139 680 160V320H0Z"/>
+ <path fill="#71c898" d="M0 161Q44 162 58 199Q59 176 79 187Q109 200 111 223L526 254Q531 205 555 219Q566 172 600 191Q622 132 680 144V320H0Z"/>
+ <path fill="#c6eb8f" d="M0 232Q170 209 344 222Q531 241 680 200V320H0Z"/>
+ <path fill="#a0dc80" d="M0 244Q150 303 356 281T680 245V320H0Z"/>
+ <path fill="#79c983" d="M0 259q22-13 40 16 10-20 32-11 9 3 17 20 34-11 51 36H0ZM680 251q-25 1-35 24-28-31-52 18-23-13-56 27H680Z"/>
+ <g fill="none" stroke="#5aaf74" stroke-linecap="round" stroke-width="4"><path d="m95 246 6 6 4-12m43 49 3 6 8-9m373-22 5 7 5-11m47-23 5 7 6-7"/></g>
+ <g fill="#fffde1"><path id="mxfl" d="M-3-4Q0-14 3-4Q14-5 5 3Q8 12 0 6Q-9 12-5 2Q-14-5-3-4Z"/><use href="#mxfl" x="67" y="246"/><use href="#mxfl" x="110" y="284"/><use href="#mxfl" x="560" y="285"/><use href="#mxfl" x="620" y="227"/></g>
+ <g fill="#ffc044"><circle cx="67" cy="246" r="3"/><circle cx="110" cy="284" r="3"/><circle cx="560" cy="285" r="3"/><circle cx="620" cy="227" r="3"/></g>
+ </svg>`;
+const parent=(sl,k)=>`<button class="mxparent mx${k}" data-mix="pick" data-k="${k}" aria-label="更換${k?'右':'左'}邊的蘇摩，目前是${label(sl)}"><span class="mxside">${k?'右':'左'}</span>${art(sl)}<span class="mxname"><b>${label(sl)}</b>${icon('chev')}</span></button>`;
+const draw=()=>{
+ book();
+ root.innerHTML=`<div class="mxlayout"><div class="mxworkspace">
+ <div class="mxpair box"><div class="mxhead"><h2>選兩隻蘇摩</h2><div><button data-mix="undo" class="mxtxt" ${historyList.length?'':'hidden'}>${icon('undo')}上一步</button>
+ <button class="mxtxt" data-mix="random">${icon('shuffle')}隨機配對</button></div></div>
+ <div class="mxparents">${parent(parents[0],0)}<button class="mxround" aria-label="左右對調" title="左右對調" data-mix="swap">${icon('swap')}</button>${parent(parents[1],1)}</div></div>
+ <div class="mxhero box">
+ <div class="mxstage">${scene}<span class="mxflag" role="status" id="mxflag"></span><button class="mxround" data-mix="heart" id="mxheart"></button>
+ <button class="mxround mxprev" aria-label="上一個外觀" data-mix="prev">${icon('left')}</button>
+ <div id="mxshow" class="mxshow"></div>
+ <button class="mxround mxnext" aria-label="下一個外觀" data-mix="next">${icon('right')}</button>
+ <button class="mxround mxflip" data-mix="flip" aria-label="左右翻轉預覽與小卡" title="左右翻轉預覽與小卡">${icon('flip')}</button><button class="mxround mxshare" data-mix="share" aria-label="複製外觀連結" title="複製外觀連結">${icon('share')}</button></div>
+ <div class="mxactions"><button class="btn s" data-mix="roll">${icon('dice')}隨機挑</button><button class="btn s" data-mix="continue">繼續混種</button><button class="btn" data-mix="card">${icon('card')}放進養成卡</button></div>
+ </div>
+ <div class="mxparts box" id="mxparts"></div></div>
+ <div class="mxwall box" id="mxwall"></div></div>
+ <p class="mxnote">依遊戲素材模擬外觀，每個部位各有一半機會來自左邊或右邊。沒有圖層的部位會合併計算，部分組合可能因遮擋而看起來相同。結果僅供參考，不消耗袋裝友誼。</p>`;
+ renderArt(root.querySelector('.mxpair'));update()
+};
+const showChild=()=>{
+ const n=candidates.length,idx=chosen(),box=$('mxshow');
+ root.classList.toggle('mxreverse',flip);
+ root.querySelector('.mxflip').setAttribute('aria-pressed',flip);
+ $('mxflag').textContent=`外觀 ${idx+1} / ${n}`;
+ root.querySelector('[data-mix="card"]').disabled=false;
+ box.innerHTML=art(child);box.setAttribute('role','img');box.setAttribute('aria-label',describe(child));renderArt(box);
+ const active=favIndex()>=0,btn=$('mxheart');
+ btn.innerHTML=icon('heart');btn.setAttribute('aria-pressed',active);
+ btn.title=active?'取消收藏':'收藏外觀';btn.setAttribute('aria-label',btn.title);
+ for(const b of root.querySelectorAll('.mxprev,.mxnext,[data-mix="roll"]'))b.disabled=n===1;
+};
+const wall=()=>{
+ const n=candidates.length,pages=Math.ceil(n/size),start=page*size,idx=chosen();
+ const el=$('mxwall');
+ el.innerHTML=`<div class="mxhead"><h2>可能的外觀 <span class="mxcount">${n} 種</span></h2>
+ <div class="mxpager" ${pages<2?'hidden':''}><button data-mix="back" aria-label="上一頁">${icon('left')}</button><label class="mxpage"><span>${page+1} / ${pages}</span><select aria-label="跳到第幾頁" id="mxjump">${Array.from({length:pages},(_,i)=>`<option value="${i}" ${i===page?'selected':''}>第 ${i+1} 頁</option>`).join('')}</select></label><button data-mix="more" aria-label="下一頁">${icon('right')}</button></div></div>
+ <div class="mxthumbs">${candidates.slice(start,start+size).map((sl,i)=>`<button class="mxthumb" data-mix="choose" data-k="${i+start}" aria-label="外觀 ${start+i+1}，${describe(sl)}" aria-pressed="${idx===start+i}">${art(sl)}${idx===start+i?icon('check'):''}</button>`).join('')}</div>
+ ${n===1?`<p class="note">${options.length?'已指定所有部位。放開幾個部位，就能看更多組合。':'兩邊的外觀相同。換一隻蘇摩，就能看到更多組合。'}</p>`:''}`;
+ $('mxjump').onchange=e=>{page=+e.target.value;wall();$('mxjump').focus({preventScroll:true})};
+ renderArt(el)
+};
+const filter=()=>{
+ const count=Object.keys(locks).length,el=$('mxparts');
+ el.classList.toggle('expanded',expanded);
+ el.innerHTML=`<div class="mxhead"><h2>指定部位 <span class="mxcount">${count?'已選 '+count:'不限'}</span></h2>
+ <button class="mxtxt" data-mix="clear" ${count?'':'hidden'}>清除</button><button class="mxtxt mxtoggle" data-mix="expand" aria-expanded="${expanded}">${expanded?'收起':'展開'}${icon('chev')}</button></div>
+ <div class="mxfilter"><p class="note">點一下保留，點同一格取消。小圓點標出預覽中每個部位的來源。</p>
+ ${options.map(z=>`<div class="mxline"><b>${PN[z]}</b>${parents.map((p,k)=>{
+ const v=p[z],nmv=v?nm(v):'無',active=locks[z]===k;
+ return `<button class="mxpart mx${k}" data-mix="part" data-k="${z*2+k}" aria-label="${PN[z]}選${k?'右':'左'}邊，${nmv}" aria-pressed="${active}">${v?art(p.map((x,j)=>z===j?x:0)):'<span class="mxart">—</span>'}<span>${nmv}</span>${active?icon('lock'):'<i></i>'}</button>`}).join('')}</div>`).join('')}
+ ${options.length?`<p class="mxodds">符合條件的組合 <strong>${candidates.length} / ${1<<options.length}</strong>${count?`（模型估計 ${+(100/2**count).toFixed(2)}%）`:''}</p>`:'<p>兩邊沒有可替換的部位。</p>'}</div>`;
+ renderArt(el)
+};
+const dots=()=>root.querySelectorAll('.mxpart').forEach(b=>{const i=+b.dataset.k,z=i>>1;b.classList.toggle('matches',parents[i%2][z]===child[z])});
+const update=()=>{showChild();wall();filter();dots()};
+const select=i=>{
+ const old=page;child=candidates[i];page=Math.floor(i/size);showChild();dots();
+ if(old!==page)return wall();
+ for(const b of root.querySelectorAll('.mxthumb')){
+  const active=+b.dataset.k===i;b.setAttribute('aria-pressed',active);
+  if(!active)b.querySelector('svg')?.remove();
+  else if(!b.querySelector('svg'))b.insertAdjacentHTML('beforeend',icon('check'))
+ }
+};
+const dialog=(title,body)=>{
+ modal.innerHTML=`<div class="mxdhead"><h2 id="mxdt">${title}</h2><button class="mxround" aria-label="關閉" data-mix="close">${icon('cross')}</button></div><div class="mxbody">${body}</div>`;
+ if(!modal.open)modal.showModal();modal.scrollTop=0;renderArt(modal)
+};
+const close=()=>modal.close();
+const picker=k=>{
+ const cards=st.cards.filter(c=>!c.ph).map(c=>[valid(c.sl)?c.sl:base(c.sp),c.nick||nm(c.sp)]);
+ const choices=[...S.map((s,i)=>[base(i+1),s[0],s[1],0]),...cards.map(([sl,n])=>[sl,n,label(sl),1]),...fav.map(f=>[f[2],label(f[2]),'',2])];
+ dialog('選'+(k?'右':'左')+'邊的蘇摩',`<div class="mxpickbar"><input type="search" id="mxf" placeholder="搜尋蘇摩名稱" aria-label="搜尋蘇摩名稱" autocomplete="off">
+ <div class="mxtabs">${['圖鑑 '+S.length,'我的小卡','收藏'].map((s,j)=>`<button data-group="${j}" aria-pressed="${!j}">${s}</button>`).join('')}</div></div><div id="mxchoices"></div>`);
+ let group=0;const input=$('mxf'),out=$('mxchoices');
+ const list=()=>{
+  const term=input.value.trim().toLowerCase();
+  out.innerHTML=choices.map(([sl,n,alias,g],j)=>group===g&&(n+' '+alias+' '+describe(sl)).toLowerCase().includes(term)?
+   `<button class="mxopt" aria-pressed="${equals(clean(sl),parents[k])}" data-choice="${j}">${g?art(sl):`<img loading="lazy" alt="" src="${src(j+1)}">`}<b>${esc(n)}</b></button>`:'').join('')||
+   `<p class="note">${term?'沒有符合的蘇摩，試試其他名字。':group===1?'尚無可用的小卡。自訂截圖無法拆成部位。':'點預覽右上角的愛心，就能把外觀收藏在這裡。'}</p>`;
+  renderArt(out);modal.scrollTop=0
+ };
+ input.oninput=list;
+ modal.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{group=+b.dataset.group;input.value='';modal.querySelectorAll('[data-group]').forEach(n=>n.setAttribute('aria-pressed',n===b));list()});
+ out.onclick=e=>{const b=e.target.closest('[data-choice]');if(!b)return;
+  const p=parents.slice();p[k]=choices[+b.dataset.choice][0];close();
+  if(!equals(clean(p[k]),parents[k])){remember();pair(...p)}
+ };
+ list()
+};
+const saveFav=()=>{
+ try{localStorage.setItem(storeKey,JSON.stringify(fav));return true}
+ catch{toast('此瀏覽器無法儲存，收藏只保留到關閉網頁');return false}
+};
+const heart=()=>{
+ const i=favIndex();
+ if(i<0)fav.unshift([...snapshot(),flip]);else fav.splice(i,1);
+ if(saveFav())toast(i<0?'已收藏在這台裝置':'已取消收藏');
+ book();showChild()
+};
+const collection=()=>dialog('我的收藏',`<p class="note">${fav.length?'選一個外觀，帶回當時的配對。收藏只存在這個瀏覽器。':'還沒有收藏。遇到喜歡的外觀，點預覽右上角的愛心就能留下來。'}</p>
+ <div class="mxfavs">${fav.map(([a,b,c],i)=>`<button class="mxopt" data-mix="saved" data-k="${i}" data-facing="${+!!fav[i][3]}">${art(c)}<b>${label(a)} × ${label(b)}</b></button>`).join('')}</div>`);
+const share=async()=>{
+ const u=location.origin+location.pathname+'#mix='+snapshot().map(sl=>sl.join('.')).join('_')+(flip?'-r':'');
+ try{await navigator.clipboard.writeText(u);toast('已複製配對和外觀連結')}
+ catch{dialog('分享外觀',`<p>複製連結，朋友就能看到這一對和選好的外觀。</p><input id="mxlink" readonly aria-label="外觀連結" value="${esc(u)}">`);$('mxlink').select()}
+};
+const useNext=()=>dialog('用這隻小孩繼續混種',`<div class="mxmini" data-facing="${+flip}">${art(child)}</div><p>先選小孩要放哪邊，再點另一邊換蘇摩。可以按「上一步」回到這一對。</p>
+ <div class="mxactions"><button class="btn s" data-mix="use" data-k="0">放到左邊</button><button class="btn s" data-mix="use" data-k="1">放到右邊</button></div>`);
+const cardDialog=()=>{
+ const list=st.cards.slice().reverse().sort((a,b)=>(b===cur())-(a===cur()));
+ const init=parents[0][0];
+ dialog('放進養成卡',`<div class="mxmini" data-facing="${+flip}">${art(child)}</div>
+ <label class="f">選一張卡<select id="mxtarget"><option value="-1">建立新卡</option>${list.map((c,i)=>`<option value="${i}" ${!i?'selected':''}>${esc(c.nick||nm(c.sp))}${i?'':'（目前）'} · 第 ${st.cards.indexOf(c)+1} 張</option>`).join('')}</select></label>
+ <label class="f" id="mxspecies">新卡要用誰的魂印？<select id="mxbase">${S.map((s,k)=>`<option value="${k+1}" ${k+1===init?'selected':''}>${s[0]} · ${s[7]}</option>`).join('')}</select></label>
+ <p class="note" id="mxexplain"></p><button class="btn" data-mix="apply" id="mxapply"></button>`);
+ const change=()=>{cardTarget=list[+$('mxtarget').value];
+  $('mxspecies').hidden=!!cardTarget;
+  $('mxexplain').textContent=cardTarget?`只會替換這張卡的${cardTarget.ph?'自訂截圖':'外觀'}，保留名字、性格、特性與戰績。套用後可立即復原。`:'建立一張新卡，原本的卡片都會保留。';
+  $('mxapply').textContent=cardTarget?'套用外觀':'建立養成卡'
+ };
+ $('mxtarget').onchange=change;change()
+};
+const scrollCard=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+ const cv=$('card');if(!cv||view()!=='raise')return;
+ const side=cv.closest('.side');side.scrollTop=0;
+ (side.querySelector('.mxundo')||cv).scrollIntoView({block:'start'})
+}));
+const apply=()=>{
+ const c=cardTarget,spId=+$('mxbase').value;
+ close();
+ if(!c){start(spId,null,child,flip)}
+ else{
+  previous={c,sl:c.sl,ph:c.ph,mxFlip:c.mxFlip,applied:child.slice()};
+  if(st.cur!==c.id)kid={nat:-1,tr:[]};
+  st.cur=c.id;c.sl=child.slice();delete c.ph;if(flip)c.mxFlip=true;else delete c.mxFlip;
+  if(!save())toast('儲存空間不足，這次變更只會暫時保留');
+  go('raise')
+ }
+ if(view()==='raise'&&!$('v-raise').hidden)scrollCard();
+ else window.addEventListener('hashchange',scrollCard,{once:true})
+};
+const undoCard=c=>previous?.c===c&&c.sl&&!c.ph&&equals(c.sl,previous.applied)?
+ `<div class="mxundo">已換上混種外觀<button class="mxtxt" data-mix="restore">${icon('undo')}復原</button></div>`:'';
+const restore=()=>{
+ const c=cur();if(!undoCard(c))return;
+ for(const k of ['sl','ph','mxFlip'])if(previous[k])c[k]=previous[k];else delete c[k];
+ previous=null;const ok=save();drawRaise();scrollCard();toast(ok?'已復原原本的外觀':'儲存空間不足，復原僅在本次瀏覽有效')
+};
+const action=(a,k)=>{
+ const n=candidates.length,i=child?chosen():0;
+ if(!mask&&a==='book')return toast('請等外觀部件載入');
+ switch(a){
+ case 'mine':{const c=cur();if(c.ph)toast('截圖無法拆成部件，先用蘇摩原圖');return goMix(!c.ph&&valid(c.sl)?c.sl:base(c.sp),base(c.sp===10?18:10),null,!!c.mxFlip)}
+ case 'species':return goMix(base(dsp),base(dsp===10?18:10));
+ case 'lab':return goMix(P[0].sl,P[1].sl,K?.sl);
+ case 'retry':return open();
+ case 'close':return close();
+ case 'restore':return restore();
+ case 'book':return collection();
+ case 'saved':remember();close();return pair(...fav[k].slice(0,3),{},!!fav[k][3]);
+ case 'flip':flip=!flip;showChild();toast(flip?'已翻轉預覽與小卡方向':'已恢復原本方向');return;
+ case 'heart':return heart();
+ case 'share':return share();
+ case 'card':return cardDialog();
+ case 'apply':return apply();
+ case 'continue':return useNext();
+ case 'use':{remember();close();const p=parents.slice();p[k]=child;pair(...p);return}
+ case 'pick':return picker(k);
+ case 'undo':{const last=historyList.pop();if(last)pair(...last[0],last[1],last[2]);return}
+ case 'swap':{remember();const fix={};for(const z in locks)fix[z]=1-locks[z];return pair(parents[1],parents[0],child,fix)}
+ case 'random':{remember();const l=1+rnd(S.length),r=1+rnd(S.length-1);return pair(base(l),base(r>=l?r+1:r))}
+ case 'part':{const z=k>>1,b=k%2;if(locks[z]===b)delete locks[z];else{locks[z]=b;child=child.slice();child[z]=parents[b][z]}
+  listOptions();update();return}
+ case 'clear':locks={};listOptions();update();return;
+ case 'expand':expanded=!expanded;filter();dots();
+  if(expanded&&matchMedia('(max-width:840px)').matches)root.querySelector('.mxhero').scrollIntoView({behavior:CALM?'instant':'smooth',block:'start'});
+  return;
+ case 'choose':select(k);if(root.querySelector('.mxstage').getBoundingClientRect().top<0)root.querySelector('.mxstage').scrollIntoView({block:'center',behavior:CALM?'instant':'smooth'});return;
+ case 'prev':case 'next':case 'roll':return select((i+(a==='next'?1:a==='prev'?n-1:1+rnd(n-1)))%n);
+ case 'back':case 'more':{const pages=Math.ceil(n/size);page=(page+(a==='more'?1:pages-1))%pages;wall();return}
+ }
+};
+document.addEventListener('click',e=>{
+ if(e.target===modal)return close();
+ const b=e.target.closest('[data-mix]');if(!b)return;
+ const a=b.dataset.mix,k=b.dataset.k,focus=document.activeElement===b;
+ action(a,+k);
+ if(focus&&!b.isConnected&&!modal.open&&view()==='mix')root.querySelector(`[data-mix="${a}"]${k===undefined?'':'[data-k="'+k+'"]'}`)?.focus({preventScroll:true})
+});
+window.addEventListener('hashchange',()=>{if(modal.open)close()});
+return {open,undoCard}
+})();
+
 /* ── 切換頁面 ── */
-const V=['pick','raise','breed','sim','arena','find'],view=()=>{const h=location.hash.slice(1).split('=')[0].replace(/^c$/,'sim');return BV[h]?BV[h]:V.includes(h)?h:'pick'};
+const V=['pick','raise','breed','mix','sim','arena','find'],view=()=>{const h=location.hash.slice(1).split('=')[0].replace(/^c$/,'sim');return BV[h]?BV[h]:V.includes(h)?h:'pick'};
 const show=(top=1)=>{const v=view();V.forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('hero').hidden=v!=='pick';
- ({pick:drawPick,raise:drawRaise,breed:drawLab,find:drawFind,sim:drawSim,arena(){}})[v]();const nt=Object.keys(BV).find(k=>location.hash==='#'+k);if(SHF[v])openBk(v,BV[nt]?nt:null);if(v==='sim')shOpen();if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
+ ({pick:drawPick,raise:drawRaise,breed:drawLab,mix:studio.open,find:drawFind,sim:drawSim,arena(){}})[v]();const nt=Object.keys(BV).find(k=>location.hash==='#'+k);if(SHF[v])openBk(v,BV[nt]?nt:null);if(v==='sim')shOpen();if(nt)$(nt).scrollIntoView();else if(top)scrollTo(0,0);enter($('v-'+v));if(v==='pick')enter($('grid'),1500)};
 const enter=(n,ms=900)=>{if(CALM)return;n.classList.remove('in');void n.offsetWidth;n.classList.add('in');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('in'),ms)};
 const rv=CALM?null:new IntersectionObserver(r=>r.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');rv.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
 if(rv)document.querySelectorAll('.rules .box,.line,#v-pick section,#v-breed section,#v-find section,#v-arena section,.chan .tx,.chan img').forEach(n=>{n.classList.add('rv');rv.observe(n)});
@@ -1134,16 +1578,16 @@ document.addEventListener('click',e=>{let b;
  if(b=D(e,'wl')){const [k,d]=b.dataset.wl.split(',');c[k]=Math.max(0,c[k]+ +d);save();return drawRaise()}
  if(b=D(e,'bg')){c.bg=+b.dataset.bg;save();return drawRaise()}
  if(D(e,'ph'))return $('ph').click();
- if(D(e,'phx')){delete c.ph;delete c.sl;save();return drawRaise()}
+ if(D(e,'phx')){delete c.ph;delete c.sl;delete c.mxFlip;save();return drawRaise()}
  if(D(e,'diy'))return openDiy(c);
- if(b=D(e,'dy')){const k=b.dataset.dy;if(k==='ok'){c.sl=isMix(diy)||diy.some((v,z)=>v!==base(c.sp)[z])?[...diy]:undefined;if(!c.sl)delete c.sl;delete c.ph;save();dlg.close();drawRaise();return toast('已換上新外觀')}
+ if(b=D(e,'dy')){const k=b.dataset.dy;if(k==='ok'){c.sl=isMix(diy)||diy.some((v,z)=>v!==base(c.sp)[z])?[...diy]:undefined;if(!c.sl)delete c.sl;delete c.ph;delete c.mxFlip;save();dlg.close();drawRaise();return toast('已換上新外觀')}
   if(k==='re')diy=base(c.sp);if(k==='rd'){const o=1+rnd(S.length),t=base(o),m=base(c.sp);diy=m.map((v,z)=>Math.random()<.5?v:t[z]);if(!diy[0])diy[0]=m[0]}return drawDiy()}
  if(D(e,'save'))return saveCard();
  if(D(e,'copy'))return navigator.clipboard?.writeText(textCard()).then(()=>toast('已複製'),()=>toast('瀏覽器不允許複製'));
  if(b=D(e,'rm')){if(b.dataset.rm!=='1'){b.dataset.rm='1';b.textContent='再按一次就移除';return}st.cards=st.cards.filter(x=>x!==c);openS=null;save();return drawRaise()}
  // 貼貼
  if(b=D(e,'foe')){const k=+b.dataset.foe;drawFoe(k);$('fch').children[k].focus({preventScroll:true});return enter($('foes'),500)}
- if(b=D(e,'lab')){const k=b.dataset.lab;if(k==='go'){const L=$('lab').querySelector('.pair');if(!CALM&&L){if(L.classList.contains('kiss'))return;L.classList.add('kiss');L.querySelectorAll('.im').forEach(n=>joy(n));setTimeout(()=>burst(L.querySelector('.plus')||L),300);setTimeout(()=>{K=cross(...P);drawLab();enter($('lab'),1200);joy($('lab').querySelector('.kid .im'))},760);return}K=cross(...P)}if(k==='sw'){P.reverse();K=null}if(k==='re'){P=[pure(10,2),pure(11,2)];K=null}if(k==='card'){if(!c)return go('pick');c.sl=[...K.sl];delete c.ph;save();return toast(`已放進${c.nick||nm(c.sp)}的養成卡`)}if(k==='l'){P[0]=K;K=null}if(k==='r'){P[1]=K;K=null}return drawLab()}
+ if(b=D(e,'lab')){const k=b.dataset.lab;if(k==='go'){const L=$('lab').querySelector('.pair');if(!CALM&&L){if(L.classList.contains('kiss'))return;L.classList.add('kiss');L.querySelectorAll('.im').forEach(n=>joy(n));setTimeout(()=>burst(L.querySelector('.plus')||L),300);setTimeout(()=>{K=cross(...P);drawLab();enter($('lab'),1200);joy($('lab').querySelector('.kid .im'))},760);return}K=cross(...P)}if(k==='sw'){P.reverse();K=null}if(k==='re'){P=[pure(10,2),pure(11,2)];K=null}if(k==='card'){if(!c)return go('pick');c.sl=[...K.sl];delete c.ph;delete c.mxFlip;save();return toast(`已放進${c.nick||nm(c.sp)}的養成卡`)}if(k==='l'){P[0]=K;K=null}if(k==='r'){P[1]=K;K=null}return drawLab()}
  // 查詢
  if(b=D(e,'be')){const k=+b.dataset.be;if(k===bi)be[k]='';bi=k;return drawFind()}
  if(b=D(e,'f')){be[bi]=b.dataset.f;const n=be.findIndex(x=>!x);if(n>=0)bi=n;return drawFind()}
