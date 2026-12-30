@@ -403,10 +403,10 @@ button.shc{width:100%;text-align:left}button.shc:hover{border-color:var(--teal)}
 .mxshare{bottom:14px;right:14px}.mxflip{bottom:14px;left:14px}.mxflip[aria-pressed=true]{background:#165e54;color:white}
 .mxreverse :is(.mxshow,.mxthumb) .mxart,[data-facing="1"] .mxart{transform:scaleX(-1)}
 .mxprev,.mxnext{top:calc(50% - 21px)}.mxprev{left:14px}.mxnext{right:14px}
-.mxshow{position:absolute;inset:6% 20% 15%;z-index:1;pointer-events:none}
+.mxshow{position:absolute;inset:6% 20% 15%;z-index:1;pointer-events:auto}
 .mxshow .mxart{height:100%;filter:drop-shadow(0 4px 1px #1f59461c)}
 .mxshow canvas{object-position:center bottom}
-@media(prefers-reduced-motion:no-preference){.mxshow canvas{animation:mxarrive .32s var(--spr);transform-origin:center bottom}@keyframes mxarrive{from{transform:translateY(-6px) scale(.94);opacity:.65}}}
+@media(prefers-reduced-motion:no-preference){.mxshow canvas:not(.hop){animation:mxarrive .32s var(--spr);transform-origin:center bottom}@keyframes mxarrive{from{transform:translateY(-6px) scale(.94);opacity:.65}}}
 .mxactions{display:flex;align-items:center;gap:10px;justify-content:center}
 .mxhero>.mxactions{padding:14px 18px}
 .mxactions .btn{flex:1;padding-inline:8px;white-space:nowrap;gap:6px}
@@ -557,6 +557,14 @@ button.shc{width:100%;text-align:left}button.shc:hover{border-color:var(--teal)}
  .mxcustom .mxedit{gap:4px;padding-inline:5px}
  .mxcustom .mxhead>div{gap:6px}.mxcustom .mxhead h2{font-size:16px}
 }
+
+.mxstage .mxflag{display:flex;align-items:center;gap:4px;padding:0 11px 0 0;line-height:1.25}
+#mxplay{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#185e54;color:#fff}
+#mxplay svg{width:18px;height:18px;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#mxplay:hover{background:#10483e}
+button.mxshow{display:block;pointer-events:auto;width:auto;height:auto}
+button.mxshow .mxart{overflow:visible}
+@media(max-width:580px){#mxplay{width:32px;height:32px}#mxplay svg{width:15px;height:15px}.mxstage .mxflag{padding-right:7px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -993,9 +1001,9 @@ const paint=root=>root.querySelectorAll('img[data-mx]').forEach(async e=>{const 
 // 會動的蘇摩：每個部位照遊戲裡的待機或走路動作擺動。看得到的才畫，離開畫面就停
 const ACT={await:[0,12,2],move:[12,8,.667]},rigs={},live=new Set();
 const at=(m,[o,n,d],t,out)=>{const f=(t/d%1)*n,i=f|0,u=f-i,p=k=>(o+(k+n)%n)*6,A=p(i-1),B=p(i),C=p(i+1),E=p(i+2);for(let k=0;k<6;k++){const a=m[A+k],b=m[B+k],c=m[C+k],e=m[E+k];out[k]=(b+.5*u*(c-a+u*(2*a-5*b+4*c-e+u*(3*(b-c)+e-a))))/(k<4?500:4)}return out};
-const rig=async k=>{const L=await layers(k.includes(',')?k.split(',').map(Number):+k);if(!L)return rigs[k]=0;const o={L},v=[];
+const rig=async (k,cache=true)=>{const L=await layers(k.includes(',')?k.split(',').map(Number):+k);if(!L)return cache?(rigs[k]=0):null;const o={L},v=[];
  for(const a in ACT){let b=[1e9,1e9,-1e9,-1e9];for(const {l,m} of L)for(let f=0;f<ACT[a][1];f++){at(m,ACT[a],f/ACT[a][1]*ACT[a][2],v);for(const X of [l[6],l[6]+l[4]])for(const Y of [l[7],l[7]+l[5]]){const x=v[0]*X+v[2]*Y+v[4],y=v[1]*X+v[3]*Y+v[5];b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)]}}o[a]=[b[0]-2,b[1]-2,b[2]-b[0]+4,b[3]-b[1]+4]}
- return rigs[k]=o};
+ if(cache)rigs[k]=o;return o};
 const tv=[],draw=(e,t)=>{const o=e.o,[x0,y0]=o[e.act],x=e.x,s=e.s,j=t<e.joy||t%e.bl<.13;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.cv.width,e.cv.height);
  for(const {im,l,m} of o.L){if(l[1]===58&&!!l[8]!==j)continue;at(m,ACT[e.act],t*e.v+e.ph,tv);x.setTransform(tv[0]*s,tv[1]*s,tv[2]*s,tv[3]*s,(tv[4]-x0)*s,(tv[5]-y0)*s);x.drawImage(im,l[2],l[3],l[4],l[5],l[6],l[7],l[4],l[5])}};
 let raf=0,lt=0;const now=()=>performance.now()/1000,tick=()=>{raf=0;const t=now();if(t-lt>.03){lt=t;for(const e of live)e.cv.isConnected?draw(e,t):live.delete(e)}if(live.size)raf=requestAnimationFrame(tick)};
@@ -1301,6 +1309,47 @@ addEventListener('scroll',bkTop,{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b){const k=b.dataset.bk,v=BV[k],sp=b.classList.contains('bk'),n=sp&&SHF[v].o===k?null:k;history.replaceState(null,'','#'+(n||v));openBk(v,n,1);if(!sp)qs(v,'.bk.on').focus({preventScroll:true});return}
  const u=e.target.closest('.bkup');if(u){const L=u.closest('.lib');L.scrollIntoView({behavior:CALM?'auto':'smooth'});L.querySelector('.bk.on')?.focus({preventScroll:true})}});
 
+// 大圖沿用站內的部位骨架和繪製迴圈。隨機造型只保留目前這一隻。
+const previewMotion=(()=>{
+ let current=null,visible=false,playing=!CALM,stamp=0;
+ const sync=()=>{
+  if(!current)return;
+  if(!playing||!visible||!current.cv.isConnected){live.delete(current);return}
+  live.add(current);if(!raf)raf=requestAnimationFrame(tick)
+ };
+ const observer=new IntersectionObserver(items=>{
+  for(const item of items)if(current?.cv===item.target){visible=item.isIntersecting;sync()}
+ });
+ const button=()=>{
+  const b=$('mxplay');if(!b)return;
+  const name=playing?'暫停待機動畫':'播放待機動畫';
+  b.title=name;b.setAttribute('aria-label',name);
+  b.querySelector('path').setAttribute('d',playing?'M7 5v14M17 5v14':'M6 4l13 8-13 8Z')
+ };
+ const stop=()=>{
+  ++stamp;observer.disconnect();visible=false;
+  if(current){live.delete(current);current=null}
+ };
+ const show=async(el,sl)=>{
+  button();
+  const key=sl.join();
+  if(current&&el.contains(current.cv)&&current.cv.dataset.su===key)return;
+  stop();const id=stamp;
+  const o=await rig(key,false);
+  if(id!==stamp||!el.isConnected)return;
+  if(!o){
+   el.textContent='無法載入外觀';$('mxflag').innerHTML='<button data-mix="retry">重新載入</button>';
+   $('mxstudio').querySelector('[data-mix="card"]').disabled=true;return
+  }
+  const cv=document.createElement('canvas'),[,,w,h]=o.await;
+  const s=Math.min(1.25,Math.max(.6,Math.min(el.clientWidth/w,el.clientHeight/h)*Math.min(devicePixelRatio,2)));
+  cv.width=Math.ceil(w*s);cv.height=Math.ceil(h*s);cv.dataset.su=key;
+  const e={cv,x:cv.getContext('2d'),act:'await',o,s,ph:0,bl:3.25,joy:0,v:1};
+  e.x.imageSmoothingQuality='high';current=e;inst.set(cv,e);
+  draw(e,playing?now():1);el.replaceChildren(cv);observer.observe(cv)
+ };
+ return {show,stop,toggle(){playing=!playing;button();sync()},greet(){if(playing&&current)joy(current.cv,.65)}}
+})();
 // 混種模擬：只用部件編號，與養成進度、對戰資料分開。
 const studio=(()=>{
 const root=$('mxstudio'),modal=$('mxd'),size=8,storeKey='suma-mix-favorites-1';
@@ -1455,8 +1504,8 @@ const renderArt=area=>{
   const sl=el.dataset.parts.split(',').map(Number);
   mix(sl).then(cv=>{
    if(!el.isConnected)return;
-   if(!cv){el.textContent='載入失敗';if(el.closest('.mxshow')){$('mxflag').innerHTML='<button data-mix="retry">重新載入</button>';root.querySelector('[data-mix="card"]').disabled=true}return}
-   if(!el.closest('.mxshow')&&cv.width>280){
+   if(!cv){el.textContent='載入失敗';return}
+   if(cv.width>280){
     const small=document.createElement('canvas'),d=el.closest('.mxpart')?86:270;
     small.width=d;small.height=Math.max(1,Math.round(d*cv.height/cv.width));
     const ctx=small.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(cv,0,0,small.width,small.height);cv=small
@@ -1486,9 +1535,9 @@ const draw=()=>{
  <button class="mxtxt" data-mix="random">${icon('shuffle')}隨機配對</button></div></div>
  <div class="mxparents">${parent(parents[0],0)}<button class="mxround" aria-label="左右對調" title="左右對調" data-mix="swap">${icon('swap')}</button>${parent(parents[1],1)}</div></div>`}
  <div class="mxhero box">
- <div class="mxstage">${scene}<span class="mxflag" role="status" id="mxflag"></span><button class="mxround" data-mix="heart" id="mxheart"></button>
+ <div class="mxstage">${scene}<div class="mxflag"><button id="mxplay" data-mix="motion" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><span id="mxflag" role="status"></span></div><button class="mxround" data-mix="heart" id="mxheart"></button>
  <button class="mxround mxprev" aria-label="上一個外觀" data-mix="prev">${icon('left')}</button>
- <div id="mxshow" class="mxshow"></div>
+ <button type="button" id="mxshow" class="mxshow" data-mix="greet"></button>
  <button class="mxround mxnext" aria-label="下一個外觀" data-mix="next">${icon('right')}</button>
  <button class="mxround mxflip" data-mix="flip" aria-label="左右翻轉預覽與小卡" title="左右翻轉預覽與小卡">${icon('flip')}</button><button class="mxround mxshare" data-mix="share" aria-label="複製外觀連結" title="複製外觀連結">${icon('share')}</button></div>
  <div class="mxactions"><button class="btn s" data-mix="roll">${icon('dice')}${free?'隨機配':'隨機挑'}</button><button class="btn s" data-mix="continue">繼續混種</button><button class="btn" data-mix="card">${icon('card')}放進養成卡</button></div><div id="mxgenes"></div>
@@ -1504,7 +1553,8 @@ const showChild=()=>{
  root.querySelector('.mxflip').setAttribute('aria-pressed',flip);
  $('mxflag').textContent=`外觀 ${idx+1} / ${n}`;
  root.querySelector('[data-mix="card"]').disabled=false;
- box.innerHTML=art(child);box.setAttribute('role','img');box.setAttribute('aria-label',describe(child));renderArt(box);
+ if(box.firstElementChild?.dataset.parts!==child.join())box.innerHTML=art(child);
+ box.setAttribute('aria-label','和蘇摩打招呼。'+describe(child));previewMotion.show(box.firstElementChild,child);
  const active=favIndex()>=0,btn=$('mxheart');
  btn.innerHTML=icon('heart');btn.setAttribute('aria-pressed',active);
  btn.title=active?'取消收藏':'收藏外觀';btn.setAttribute('aria-label',btn.title);
@@ -1647,6 +1697,8 @@ const action=(a,k)=>{
  case 'restore':return restore();
  case 'book':return collection();
  case 'saved':remember();close();if(fav[k][4])return design(fav[k][2],{},!!fav[k][3]);return pair(...fav[k].slice(0,3),{},!!fav[k][3]);
+ case 'motion':return previewMotion.toggle();
+ case 'greet':return previewMotion.greet();
  case 'flip':flip=!flip;showChild();toast(flip?'已翻轉預覽與小卡方向':'已恢復原本方向');return;
  case 'heart':return heart();
  case 'share':return share();
@@ -1676,7 +1728,7 @@ document.addEventListener('click',e=>{
  action(a,+k);
  if(focus&&!b.isConnected&&!modal.open&&view()==='mix')root.querySelector(`[data-mix="${a}"]${k===undefined?'':'[data-k="'+k+'"]'}`)?.focus({preventScroll:true})
 });
-window.addEventListener('hashchange',()=>{if(modal.open)close()});
+window.addEventListener('hashchange',()=>{if(modal.open)close();if(view()!=='mix')previewMotion.stop()});
 return {open,undoCard}
 })();
 
