@@ -682,7 +682,7 @@ button.mxshow .mxart{overflow:visible}
 <div class="lib">
 <section id="dispatch" hidden>
 <h2>模擬宇宙 · 打工加成</h2>
-<p class="lead">★ 表示該區已收錄的最高收益，未標示的角色尚待確認。混種請以派遣畫面為準。</p>
+<p class="lead">★ 表示該區已知最高收益。斜線分隔同名蘇摩的不同實測值，未標示的角色尚待確認。</p>
 <div class="workBox">
 <input id="workQuery" type="search" aria-label="搜尋全部區域或蘇摩" placeholder="搜尋全部區域或蘇摩，例如雷伊">
 <div id="workAreas" role="group" aria-label="選擇派遣地點"></div>
@@ -1335,27 +1335,36 @@ breed:{sit:15,hint:'想多了解哪一件事，就抽哪一本。',b:[['steps','
 arena:{sit:28,hint:'排行、對手和獎勵都在這裡，點一本打開。',b:[['tier','T 度排行','哪一隊強，怎麼對付',['#e03c3c',W5],()=>pic(TIER[0][2][0][1][0],0),1],['foe','對手打法','遇到六種對手怎麼打',['#2f8fb3',W5],()=>pic(30,0),.92],['tasks','每週任務','每週固定拿 36 袋裝友誼',['#3f9d5a',W5],()=>'<img src="img/bag.webp" alt="">',.97],['once','一次獎勵','圖鑑和段位，共 100 袋',['#f2a93b','#3a2400'],()=>'<img src="img/gold.webp" alt="">',.88]]}};
 
 (()=>{
-const zones=[["帕諾星系","kA-",[70,50,4706,4761,108,62,10]],["卡蘭星系","wJ-",[215,1633,2652,3667]],["羅格星系","bF-",[261]],["裂空星系","gE-",[798,875]],["賽爾號","yK-",[3577,3328,3437,4647,4648,4649]],["上古戰場","pr-",[3613,3740,3711,3456,3529,3467,3886,3697,4676,3627,4467,3516,4186,3200,4004,4327,3807,3393,4125]],["茫茫宇宙","",[93311,3311,2987,3291,3550,3788,4762,5000,3414,4717,4554,3986,4169,4321,4450,3673,3541,4377,4500,4510,4636,4586,4515,4643,4644,4853,3056,4275]]];
+const zones=[
+["帕諾星系","kA-",[70,50,4706,4761,108,62,10],{"50":12,"4706":12,"4761":10,"70":[10,8],"10":5,"108":4}],
+["卡蘭星系","wJ-",[215,1633,2652,3667],{"2652":14,"3667":12,"1633":12,"215":10}],
+["羅格星系","bF-",[261],{"261":10}],
+["裂空星系","gE-",[798,875],{"798":12,"875":8}],
+["賽爾號","yK-",[3577,3328,3437,4647,4648,4649,875,108],{"3437":17,"3577":14,"3328":13,"4647":9,"4648":9,"4649":9,"875":5,"108":5}],
+["上古戰場","pr-",[3613,3740,3711,3456,3529,3467,3886,3697,4676,3627,4467,3516,4186,3200,4004,4327,3807,3393,4125],{"4186":16,"3200":14,"3393":14,"3456":14,"3613":14,"4125":14,"3467":14,"4676":14,"3516":12,"3627":12,"3697":12,"3886":12,"3529":12,"3711":12,"4467":12,"4004":12}],
+["茫茫宇宙","",[93311,3311,2987,3291,3550,3788,4762,5000,3414,4717,4554,3986,4169,4321,4450,3673,3541,4377,4500,4510,4636,4586,4515,4643,4644,4853,3056,4275],{}]
+];
 let area=-1;
 const normalize=t=>t.normalize('NFKC').toLowerCase().replace(/[·．.\s]/g,'');
-const rates={4706:12,50:12,70:10,4761:10,2652:14,1633:12,3667:12,215:10,798:12,875:8,3437:17,3577:14,3328:13,4648:9,4647:9,4649:9,4186:16,3200:14,3393:14,3456:14,3613:14,4125:14,3467:14,4676:14};
-function workCards(ids){
- const highest=Math.max(...ids.map(id=>rates[id]??-1));
- return ids.slice().sort((a,b)=>(rates[b]??-1)-(rates[a]??-1)).map(id=>{
-  const i=S.findIndex(s=>s[2]===id)+1, rate=rates[id], best=rate===highest;
+function workCards(ids,rates){
+ const score=id=>Array.isArray(rates[id])?Math.max(...rates[id]):rates[id]??-1;
+ const highest=Math.max(...ids.map(score));
+ return ids.slice().sort((a,b)=>score(b)-score(a)).map(id=>{
+  const i=S.findIndex(s=>s[2]===id)+1, rate=rates[id], best=rate!=null&&score(id)===highest;
   if(!i)return '';
-  const label=rate==null?'':'<span class="workRate">'+(best?'★ ':'')+'收益 +'+rate+'%</span>';
+  const values=Array.isArray(rate)?rate:[rate];
+  const label=rate==null?'':'<span class="workRate">'+(best?'★ ':'')+(values.length>1?'':'收益 ')+values.map(v=>'+'+v+'%').join('／')+'</span>';
   return `<button data-sp="${i}"${best?' class="workBest"':''}>${label}<img loading="lazy" src="${src(i)}" alt=""><b>${nm(i)}</b></button>`;
  }).join('');
 }
 const rewards=f=>f?[...f].map(c=>'<span>'+food(c)+FOOD[c][0]+'</span>').join(''):'<span><img src="img/bag.webp" alt="">袋裝友誼</span><span><img src="img/gold.webp" alt="">金色奇蹟</span>';
 const options=$('workAreas'), search=$('workQuery'), results=$('workList');
 options.innerHTML=['全部',...zones.map(a=>a[0])].map((label,i)=>`<button data-area="${i-1}" aria-pressed="${!i}">${label}</button>`).join('');
-results.innerHTML=zones.map(([name,f,ids])=>`<article class="workZone">
+results.innerHTML=zones.map(([name,f,ids,rates])=>`<article class="workZone">
 <header><h3>${name}</h3><span class="workLoot">${rewards(f)}</span></header>
-<div class="workGroup"><div class="workPets">${workCards(ids)}</div></div></article>`).join('');
+<div class="workGroup"><div class="workPets">${workCards(ids,rates)}</div></div></article>`).join('');
 function filter(){
- const q=normalize(search.value);let count=0;
+ const q=normalize(search.value), found=new Set();
  [...options.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.area===area)));
  [...results.children].forEach((el,z)=>{
  const all=normalize(zones[z][0]).includes(q);let hits=0;
@@ -1364,9 +1373,9 @@ function filter(){
  const s=sp(+b.dataset.sp);b.hidden=!(all||[s[0],s[1]].some(t=>normalize(t).includes(q)));if(!b.hidden)n++;
  });group.hidden=!n;hits+=n;
  });
- el.hidden=!hits||(area>=0&&area!==z);if(!el.hidden)count+=hits;
+ el.hidden=!hits||(area>=0&&area!==z);if(!el.hidden)el.querySelectorAll('button[data-sp]:not([hidden])').forEach(b=>found.add(b.dataset.sp));
  });
- $('workStatus').textContent=count?'共 '+count+' 種蘇摩 · 點頭像看養成方式':q&&normalize('巨嬰蘇摩巨婴苏摩').includes(q)?'加成名單裡沒有巨嬰蘇摩。':'找不到符合的蘇摩，試試其他名字或選「全部」。';
+ $('workStatus').textContent=found.size?'共 '+found.size+' 種蘇摩 · 點頭像看養成方式':'找不到符合的蘇摩，試試其他名字或選「全部」。';
 }
 options.addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(b){area=+b.dataset.area;search.value='';filter()}});
 search.addEventListener('input',()=>{area=-1;filter()});filter();
