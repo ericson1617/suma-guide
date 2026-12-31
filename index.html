@@ -375,6 +375,10 @@ button.shc{width:100%;text-align:left}button.shc:hover{border-color:var(--teal)}
 .workPets{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px}
 .workPets button{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--sub);border-radius:13px;padding:7px 2px;font-size:15px;line-height:1.4}
 .workPets button:hover,#workAreas button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.workPets .workRate{background:#ffebaf;color:#754609;font-size:13px;line-height:1.6;font-weight:800;border-radius:20px;padding:0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.workPets .workBest{box-shadow:inset 0 0 0 2px #edb541;background:linear-gradient(#ffd25735,transparent),var(--sub)}
+.workBest .workRate{background:#ffcb43;color:#643506}
+@media(max-width:520px){.workPets .workRate{font-size:12px;padding:0 4px}}
 .workPets img{width:74px;height:66px;object-fit:contain}
 @media(max-width:759px){#v-find .books{gap:2px}#v-find .bk{min-width:0}#v-find .bk .em{width:100%}#v-find .bk .em>*{max-width:100%}.workGroup,.workZone header{padding:11px}.workPets{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px}.workPets button{font-size:14px}#workAreas{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#workAreas button{padding:6px 0;font-size:14px}}@media(max-width:355px){#workAreas{grid-template-columns:repeat(2,1fr)}}
 
@@ -678,7 +682,7 @@ button.mxshow .mxart{overflow:visible}
 <div class="lib">
 <section id="dispatch" hidden>
 <h2>模擬宇宙 · 打工加成</h2>
-<p class="lead">想拿袋裝友誼？先看茫茫宇宙。每區可派一隊，最多 5 隻，同一隻不能同時派往兩區。</p>
+<p class="lead">★ 表示該區已收錄的最高收益，未標示的角色尚待確認。混種請以派遣畫面為準。</p>
 <div class="workBox">
 <input id="workQuery" type="search" aria-label="搜尋全部區域或蘇摩" placeholder="搜尋全部區域或蘇摩，例如雷伊">
 <div id="workAreas" role="group" aria-label="選擇派遣地點"></div>
@@ -1334,13 +1338,22 @@ arena:{sit:28,hint:'排行、對手和獎勵都在這裡，點一本打開。',b
 const zones=[["帕諾星系","kA-",[70,50,4706,4761,108,62,10]],["卡蘭星系","wJ-",[215,1633,2652,3667]],["羅格星系","bF-",[261]],["裂空星系","gE-",[798,875]],["賽爾號","yK-",[3577,3328,3437,4647,4648,4649]],["上古戰場","pr-",[3613,3740,3711,3456,3529,3467,3886,3697,4676,3627,4467,3516,4186,3200,4004,4327,3807,3393,4125]],["茫茫宇宙","",[93311,3311,2987,3291,3550,3788,4762,5000,3414,4717,4554,3986,4169,4321,4450,3673,3541,4377,4500,4510,4636,4586,4515,4643,4644,4853,3056,4275]]];
 let area=-1;
 const normalize=t=>t.normalize('NFKC').toLowerCase().replace(/[·．.\s]/g,'');
-const names=ids=>ids.map(id=>S.findIndex(s=>s[2]===id)+1).filter(Boolean);
+const rates={4706:12,50:12,70:10,4761:10,2652:14,1633:12,3667:12,215:10,798:12,875:8,3437:17,3577:14,3328:13,4648:9,4647:9,4649:9,4186:16,3200:14,3393:14,3456:14,3613:14,4125:14,3467:14,4676:14};
+function workCards(ids){
+ const highest=Math.max(...ids.map(id=>rates[id]??-1));
+ return ids.slice().sort((a,b)=>(rates[b]??-1)-(rates[a]??-1)).map(id=>{
+  const i=S.findIndex(s=>s[2]===id)+1, rate=rates[id], best=rate===highest;
+  if(!i)return '';
+  const label=rate==null?'':'<span class="workRate">'+(best?'★ ':'')+'收益 +'+rate+'%</span>';
+  return `<button data-sp="${i}"${best?' class="workBest"':''}>${label}<img loading="lazy" src="${src(i)}" alt=""><b>${nm(i)}</b></button>`;
+ }).join('');
+}
 const rewards=f=>f?[...f].map(c=>'<span>'+food(c)+FOOD[c][0]+'</span>').join(''):'<span><img src="img/bag.webp" alt="">袋裝友誼</span><span><img src="img/gold.webp" alt="">金色奇蹟</span>';
 const options=$('workAreas'), search=$('workQuery'), results=$('workList');
 options.innerHTML=['全部',...zones.map(a=>a[0])].map((label,i)=>`<button data-area="${i-1}" aria-pressed="${!i}">${label}</button>`).join('');
 results.innerHTML=zones.map(([name,f,ids])=>`<article class="workZone">
 <header><h3>${name}</h3><span class="workLoot">${rewards(f)}</span></header>
-<div class="workGroup"><div class="workPets">${names(ids).map(i=>`<button data-sp="${i}"><img loading="lazy" src="${src(i)}" alt=""><b>${nm(i)}</b></button>`).join('')}</div></div></article>`).join('');
+<div class="workGroup"><div class="workPets">${workCards(ids)}</div></div></article>`).join('');
 function filter(){
  const q=normalize(search.value);let count=0;
  [...options.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.area===area)));
